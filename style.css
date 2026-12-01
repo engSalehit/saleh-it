@@ -21,6 +21,17 @@ body {
   overflow-x: hidden;
 }
 
+/* Animated digital rain background */
+#digital-rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.55;
+}
+
 /* Subtle grid background */
 body::before {
   content: "";
@@ -108,7 +119,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Sections */
 .section { padding: 100px 0; }
-.section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+.section.alt { background: rgba(13, 15, 23, 0.72); border-block: 1px solid var(--line); }
 .section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin-bottom: 40px; }
 .intro { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin-bottom: 48px; }
 
