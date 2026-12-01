@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA — مراجعة ليلة الامتحان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1420; --panel:#161d2d; --panel2:#1c2538; --line:#2a3550;
+  --ink:#e8ecf4; --mute:#9aa6bf; --acc:#4fd1c5; --acc2:#7aa2ff; --warn:#ffb454; --bad:#ff6b81; --good:#5ee39a;
+  --code:#0b1019;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:16px}
+.en,code,.mono{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate}
+code{background:#0b1019;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.88em;color:#bfe9ff}
+a{color:var(--acc)}
+/* layout */
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;background:#0c111b;border-left:1px solid var(--line);padding:22px 16px}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--mute);font-size:13px;margin-bottom:16px}
+nav a.nl{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14.5px;margin-bottom:3px}
+nav a.nl:hover{background:var(--panel)}
+nav a.nl .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);font-size:12px;font-weight:700;flex:none}
+nav a.nl.done .n{background:var(--good);color:#06210f}
+.prog{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+main{padding:34px clamp(16px,4vw,56px) 120px;max-width:1080px}
+.hero{background:radial-gradient(1200px 300px at 80% -20%,rgba(79,209,197,.18),transparent),var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin-bottom:34px}
+.hero h2{margin:0 0 6px;font-size:28px}
+.hero p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mute)}
+section.ch{margin:0 0 56px;scroll-margin-top:20px}
+.chh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.chh .big{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:20px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#08131f;flex:none}
+.chh h2{margin:0;font-size:24px}
+.chh .src{color:var(--mute);font-size:13px}
+h3{font-size:19px;margin:28px 0 10px;color:#cfe0ff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini b{color:var(--acc)}
+.tip,.trap,.teach{border-radius:14px;padding:14px 16px;margin:14px 0;border:1px solid}
+.tip{background:rgba(79,209,197,.08);border-color:rgba(79,209,197,.35)}
+.trap{background:rgba(255,107,129,.08);border-color:rgba(255,107,129,.35)}
+.teach{background:rgba(122,162,255,.08);border-color:rgba(122,162,255,.35)}
+.tip::before{content:"💡 نقطة امتحان";display:block;font-weight:700;color:var(--acc);margin-bottom:4px}
+.trap::before{content:"⚠️ فخ شائع";display:block;font-weight:700;color:var(--bad);margin-bottom:4px}
+.teach::before{content:"👨‍🏫 الأستاذ بيحكيلك";display:block;font-weight:700;color:var(--acc2);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;overflow:hidden;border-radius:12px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--panel2);color:#cfe0ff;font-weight:600}
+td.en,th.en{text-align:right}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tw table{margin:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.7;color:#d6e2ff}
+pre .c{color:#6f7f9f}
+pre .k{color:var(--acc)}
+pre .p{color:var(--warn)}
+ul,ol{padding-right:22px;margin:6px 0}
+li{margin:3px 0}
+.done-btn{margin-top:18px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+.done-btn.on{background:var(--good);color:#06210f;border-color:var(--good);font-weight:700}
+/* steppers */
+.stepper{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stage{min-height:150px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr}
+.node{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;min-width:110px;font-size:13px;transition:.3s}
+.node.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,209,197,.15)}
+.arrow{font-family:"JetBrains Mono";font-size:13px;padding:6px 10px;border-radius:10px;background:#0b1019;border:1px dashed var(--line);min-width:180px;text-align:center;transition:.3s}
+.arrow.b{border-color:var(--warn);color:var(--warn)}
+.arrow.u{border-color:var(--acc2);color:var(--acc2)}
+.sdesc{background:var(--panel2);border-radius:12px;padding:12px 14px;margin-top:12px;min-height:56px}
+.ctrl{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--acc);color:#08131f;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+input,select{background:#0b1019;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit}
+input.mono{min-width:0}
+/* bits */
+.bits{display:flex;gap:6px;direction:ltr;flex-wrap:wrap;justify-content:center}
+.bit{width:62px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);text-align:center;padding:6px 0;cursor:pointer;user-select:none;transition:.15s}
+.bit .v{font-size:12px;color:var(--mute)}
+.bit .b{font-family:"JetBrains Mono";font-size:22px;font-weight:600}
+.bit.on{background:rgba(79,209,197,.18);border-color:var(--acc)}
+.bigval{font-family:"JetBrains Mono";font-size:30px;text-align:center;margin-top:10px;color:var(--acc)}
+/* cli */
+.cli{background:#05080e;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cli .bar{background:#111827;padding:6px 12px;font-size:12px;color:var(--mute);direction:ltr;text-align:left}
+.cli .out{height:280px;overflow:auto;padding:12px;font-family:"JetBrains Mono";font-size:13px;direction:ltr;text-align:left;white-space:pre-wrap;color:#c8f7d4}
+.cli .in{display:flex;border-top:1px solid var(--line);direction:ltr}
+.cli .in span{padding:10px 0 10px 12px;font-family:"JetBrains Mono";font-size:13px;color:var(--warn);white-space:nowrap}
+.cli .in input{flex:1;border:0;border-radius:0;background:transparent;font-family:"JetBrains Mono";font-size:13px;outline:none}
+.legend{font-size:13px;color:var(--mute)}
+.svgbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+svg text{font-family:"IBM Plex Sans Arabic",sans-serif}
+.final{background:linear-gradient(135deg,rgba(79,209,197,.15),rgba(122,162,255,.15));border:1px solid var(--acc);border-radius:20px;padding:24px;text-align:center}
+.final b{color:var(--acc)}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a href="../index.html" style="display:inline-block;margin-bottom:14px;font-size:13px;text-decoration:none;color:var(--acc);font-family:'JetBrains Mono',monospace;direction:ltr">← saleh.it</a>
+  <h1>📘 CCNA — ليلة الامتحان</h1>
+  <div class="sub">مراجعة مفصّلة لكل الملازم الثمانية</div>
+  <div class="legend">إنجازك: <span id="pct">0%</span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <a class="nl" href="#c1" data-c="c1"><span class="n">1</span>Network Basics</a>
+  <a class="nl" href="#c2" data-c="c2"><span class="n">2</span>Protocols</a>
+  <a class="nl" href="#c3" data-c="c3"><span class="n">3</span>IPv4 Addressing</a>
+  <a class="nl" href="#c4" data-c="c4"><span class="n">4</span>Subnetting</a>
+  <a class="nl" href="#c5" data-c="c5"><span class="n">5</span>IPv6 Addressing</a>
+  <a class="nl" href="#c6" data-c="c6"><span class="n">6</span>MAC &amp; ARP</a>
+  <a class="nl" href="#c7" data-c="c7"><span class="n">7</span>Cisco Devices &amp; IOS</a>
+  <a class="nl" href="#c8" data-c="c8"><span class="n">8</span>Site-to-Site VPN Lab</a>
+  <a class="nl" href="#c9" data-c="c9"><span class="n">★</span>الخلاصة النهائية</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h2>يلا نبلّش يا صالح 👋</h2>
+  <p>هاي مراجعة كاملة لكل المادة اللي بملف <span class="en">CCNA Sheets</span> — ملزمة ملزمة، بنفس الترتيب المنطقي: من الأساسيات للـ <span class="en">IP</span> للـ <span class="en">Subnetting</span> للأجهزة والأوامر. كل قسم فيه شرح، جداول، أدوات تفاعلية، "نقطة امتحان" و"فخ شائع". خلّص القسم واضغط ✅ عشان يتسجّل تقدّمك.</p>
+  <div class="chips"><span class="chip">8 ملازم</span><span class="chip">أدوات تفاعلية: Binary · Subnet · IPv6 · CLI</span><span class="chip">بدون أسئلة لهلأ — الكويز لما تقول quiz</span></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="c1">
+<div class="chh"><div class="big">1</div><div><h2>Network Basics — أساسيات الشبكات</h2><div class="src">من ملزمة 1.pdf</div></div></div>
+
+<h3>شو يعني Network؟</h3>
+<div class="card">جهازين <b>End Devices</b> أو أكثر، مربوطين ببعض (بنفس المكان أو بأماكن بعيدة) عن طريق <b>Network Devices</b> و<b>Network Medium</b> (كوابل أو موجات راديو) — والهدف: <b>Sharing Resources</b> (مشاركة الموارد).</div>
+<div class="grid3">
+  <div class="mini"><b>End Devices</b><br>أي جهاز بيبعث و/أو بيستقبل داتا. عادةً إله شاشة بيتعامل معها المستخدم.</div>
+  <div class="mini"><b>Network Devices</b><br><span class="en">Switch, Router, Firewall, AP, WLC</span></div>
+  <div class="mini"><b>Network Medium</b><br>Physical: <span class="en">Twisted Pair, Fiber</span><br>Non-Physical: <span class="en">Radio Signals</span></div>
+</div>
+
+<h3>End Devices: Client vs Server</h3>
+<div class="tw"><table>
+<tr><th></th><th>Client</th><th>Server</th></tr>
+<tr><td>Hardware</td><td>Basic — بسيط</td><td>Advanced — متقدم</td></tr>
+<tr><td>السعر</td><td>Inexpensive — رخيص</td><td>Expensive — غالي</td></tr>
+<tr><td>الوظيفة</td><td><b>Request</b> — بيطلب</td><td><b>Response</b> — بيرد</td></tr>
+<tr><td>أمثلة</td><td class="en">Desktop, Laptop, Smartphone, Tablet, IP Phone, IP Camera, Network Printer, Game console</td><td class="en">Tower Server, Rack Server, Blade Server</td></tr>
+</table></div>
+<div class="tip">أي جهاز ممكن يكون Server — <span class="en">"Any device can be a server"</span>. الـ Server تعريفه بوظيفته (بيرد على الطلبات) مش بشكله.</div>
+
+<h3>NIC — Network Interface Controller</h3>
+<div class="card">قطعة Hardware بتوصل الـ End Device بالشبكة.
+<div class="grid2" style="margin-top:10px">
+<div class="mini"><b>Wired NIC</b><br>Integrated (مدمج بالـ Motherboard) أو NIC card بتنركّب بالـ Slots.</div>
+<div class="mini"><b>Wireless NIC (WNIC)</b> = Wi-Fi adapter<br>Integrated WNIC (زي Wi-Fi IC بالموبايل) أو WNIC card.</div>
+</div></div>
+
+<h3>Network Devices</h3>
+<div class="grid2">
+<div class="mini"><b>Switch</b> — بيُستخدم بالـ <b>LAN</b>. الـ End Devices بتنربط عليه مباشرة.</div>
+<div class="mini"><b>Router</b> — بيُستخدم بالـ <b>LAN و WAN</b>.</div>
+<div class="mini"><b>Firewall</b>، <b>Wireless Access Point (AP)</b>، <b>Wireless LAN Controller (WLC)</b></div>
+</div>
+<div class="tip">ليش الـ Switch اسمه <b>Plug &amp; Play</b>؟ سببين:<br>1) بتوصل الأجهزة على أي Port → بصيروا reachable.<br>2) ما بتحتاج تعمل Configuration للسويتش عشان يصيروا reachable.</div>
+
+<h3>Physical Medium — الكوابل</h3>
+<div class="tw"><table>
+<tr><th>الكابل</th><th>Signaling</th><th>Distance</th><th>Connector</th></tr>
+<tr><td>Twisted Pair (Copper)</td><td>Electrical signal</td><td><b>100 m</b></td><td class="en">RJ45 (Registered Jack 45)</td></tr>
+<tr><td>Multimode Fiber</td><td>Light signal</td><td><b>2 km</b></td><td class="en">LC / SC</td></tr>
+<tr><td>Single-mode Fiber</td><td>Laser signal</td><td><b>70 km</b></td><td class="en">LC / SC</td></tr>
+</table></div>
+<div class="grid2">
+<div class="mini"><b>تركيب Twisted Pair</b>: Outer jacket (Plastic) ← Insulator (Plastic) ← Core (Copper)</div>
+<div class="mini"><b>تركيب Fiber</b>: Outer jacket ← Strengthening fiber ← <b>Cladding</b> (بيعكس الضوء للـ Core) ← <b>Core</b> (silica glass أو plastic)</div>
+<div class="mini"><b>LC</b> = Lucent / Little / Local connector</div>
+<div class="mini"><b>SC</b> = Subscriber / Square / Standard connector<br>وكل واحد فيهم Simplex أو Duplex.</div>
+</div>
+<div class="trap">الـ <b>Cladding</b> هو اللي بيعكس الضوء — مش الـ Core. والـ Single-mode بيستخدم <b>Laser</b> ومسافته أطول (70km)، الـ Multimode بيستخدم <b>Light</b> (2km).</div>
+
+<h3>Network Types: LAN vs WAN</h3>
+<div class="grid2">
+<div class="mini"><b>LAN</b> — بيربط End Devices بمنطقة جغرافية محدودة: بيت، مكتب، مدرسة، مستشفى، جامعة (حتى لو بأكثر من بناية).</div>
+<div class="mini"><b>WAN</b> — بيربط الـ LANs ببعض (HQ مع Branch).<br>• مملوك لـ <b>Service Provider</b><br>• الشركة بتدفع رسوم لتستخدمه.</div>
+</div>
+
+<h3>Ethernet</h3>
+<div class="card">عائلة تقنيات شبكات سلكية بالـ LAN والـ WAN. انطلقت تجارياً <b>1980</b>، وصارت standard سنة <b>1983</b> باسم <b class="en">IEEE 802.3</b>. حلّت مكان Token Ring و FDDI و ARCNET.</div>
+<div class="tw"><table>
+<tr><th>Type</th><th>Speed</th><th>Cable</th></tr>
+<tr><td class="en">Ethernet</td><td class="en">10 Mbps</td><td>Twisted Pair</td></tr>
+<tr><td class="en">FastEthernet</td><td class="en">100 Mbps</td><td>Twisted Pair</td></tr>
+<tr><td class="en">GigaEthernet</td><td class="en">1000 Mbps</td><td>Twisted Pair, Fiber (<b>SFP</b>)</td></tr>
+<tr><td class="en">10 GigaEthernet</td><td class="en">10,000 Mbps</td><td>Twisted Pair, Fiber (<b>SFP+</b>)</td></tr>
+<tr><td class="en">40 GigaEthernet</td><td class="en">40,000 Mbps</td><td>Fiber (<b>QSFP</b>)</td></tr>
+<tr><td class="en">100 GigaEthernet</td><td class="en">100,000 Mbps</td><td>Fiber (<b>CFP</b>)</td></tr>
+</table></div>
+<div class="tip">كل الـ Ethernet LAN interfaces لونها <b>أصفر</b>. الـ Modules: <span class="en">SFP=1G, SFP+=10G, QSFP=40G, CFP=100G</span>. احفظها كسلّم: S → S+ → Q → C.</div>
+<div class="grid2">
+<div class="mini"><b>Cisco Switches</b>: فيها LAN interfaces بس.</div>
+<div class="mini"><b>Cisco Routers</b>: فيها LAN + WAN interfaces (زي الـ <b>Serial</b>).</div>
+</div>
+
+<h3>Service Provider (Private) vs ISP (Public Internet)</h3>
+<div class="grid2">
+<div class="card"><b style="color:var(--acc)">SP — Private Data Connection</b>
+<ol class="en" style="text-align:left;direction:ltr;padding-left:22px;padding-right:0">
+<li>Leased Line (up to 8 Mbps, Serial)</li><li>Ethernet WAN (fiber, SFP/SFP+)</li><li>MPLS</li><li>VPLS</li><li>SD-WAN</li><li>Microwave</li></ol></div>
+<div class="card"><b style="color:var(--acc2)">ISP — Public Internet Connection</b>
+<ol class="en" style="text-align:left;direction:ltr;padding-left:22px;padding-right:0">
+<li>DSL (ADSL, SDSL, VDSL)</li><li>FTTH / FTTB</li><li>Cable</li><li>Satellite</li><li>Fixed Wireless</li><li>Mobile Broadband (4G, 5G)</li></ol></div>
+</div>
+<div class="grid2">
+<div class="mini"><b>Leased Line</b>: لحد <b>8 Mbps</b>، بيستخدم <b>Serial (WAN) interface</b>.</div>
+<div class="mini"><b>Ethernet WAN</b>: بيربط LANs باستخدام تقنية Ethernet العادية — سرعة عالية واعتمادية.</div>
+</div>
+<div class="card"><b>VPN — Virtual Private Network</b>: بيعمل اتصال <b>آمن ومشفّر فوق الإنترنت</b>. بالـ <b>Site-to-Site VPN</b> في Gateway (Peer) بكل طرف: واحد بيعمل <b>Encryption</b> والثاني <b>Decryption</b>. (التطبيق العملي بالفصل 8)</div>
+
+<h3>Data Rate (Speed)</h3>
+<div class="card">الوحدة: <b>bits per second (bps)</b>. حسب الملزمة كل درجة ×1024:<br>
+<span class="en">1 Gbps = 1,024 Mbps = 1,048,576 Kbps = 1,073,741,824 bps</span>
+<div class="mini" style="margin-top:10px">مثال الملزمة: داتا <span class="en">10101010</span> (8 bits). NIC سرعته <b>2bps</b> → 4 ثواني. NIC سرعته <b>4bps</b> → 2 ثانية. يعني: الزمن = عدد الـ bits ÷ السرعة.</div></div>
+<div class="teach">الملزمة بتحسبها ×1024، فامشِ عليها بامتحان الدورة. بس للعلم: بسرعات الشبكات بالعالم الحقيقي وبامتحان Cisco الرسمي الشائع إنه ×1000 (1 Gbps = 1000 Mbps — زي جدول Ethernet فوق). لو إجاك سؤال حسابي، شوف الأرقام بالخيارات.</div>
+
+<h3>Source / Destination — Upload / Download</h3>
+<div class="grid2">
+<div class="mini"><b>Source</b>: الجهاز اللي بيبعث. <b>Destination</b>: الجهاز اللي بيستقبل.</div>
+<div class="mini"><b>Upload</b>: من جهازك لجهاز ثاني. <b>Download</b>: من أي جهاز لجهازك.</div>
+</div>
+
+<h3>Wireless (Wi-Fi)</h3>
+<div class="card">Wi-Fi هو <b>Omni-directional</b> (بكل الاتجاهات). كل Host بدّه يتصل لازم يكون فيه <b>WNIC</b>.<br>الـ <b>Access Point (AP)</b> نقطة مركزية للأجهزة اللاسلكية — زي ما الـ Switch بالشبكة السلكية — وإله <b>Coverage area</b>.</div>
+<button class="done-btn" data-c="c1">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="c2">
+<div class="chh"><div class="big">2</div><div><h2>Protocols — البروتوكولات</h2><div class="src">من ملزمة 2.pdf</div></div></div>
+
+<h3>1. DHCP — Dynamic Host Configuration Protocol</h3>
+<div class="card">بيوزّع <b>IP address</b> ومعلومات ثانية بشكل <b>Dynamic</b>: <span class="en">Subnet mask, Default Gateway, Preferred DNS, Alternate DNS, Lease time</span>.</div>
+<div class="stepper" id="dora">
+  <div class="stage">
+    <div class="node" id="d-cl">💻<br><b>DHCP Client</b><br><span class="en">0.0.0.0</span></div>
+    <div class="arrow" id="d-ar">اضغط "التالي"</div>
+    <div class="node" id="d-sv">🖧<br><b>DHCP Server</b><br>(ex. Router)</div>
+  </div>
+  <div class="sdesc" id="d-desc">رح نمشي على الرسائل الأربع: <b>D-O-R-A</b>.</div>
+  <div class="ctrl"><button class="btn g" id="d-prev">السابق</button><button class="btn" id="d-next">التالي</button><div class="dots" id="d-dots"><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="tw" style="margin-top:12px"><table>
+<tr><th>#</th><th>Message</th><th>النوع</th><th>شو بيصير</th></tr>
+<tr><td>1</td><td class="en">Discover</td><td><b style="color:var(--warn)">Broadcast</b></td><td>الكلاينت بدوّر على أي DHCP server</td></tr>
+<tr><td>2</td><td class="en">Offer</td><td><b style="color:var(--acc2)">Unicast</b></td><td>السيرفر بيعرض IP</td></tr>
+<tr><td>3</td><td class="en">Request</td><td><b style="color:var(--warn)">Broadcast</b></td><td>الكلاينت بيطلب رسمياً يستخدم الـ IP المعروض</td></tr>
+<tr><td>4</td><td class="en">ACK</td><td><b style="color:var(--acc2)">Unicast</b></td><td>السيرفر بيأكّد ويثبّت</td></tr>
+</table></div>
+<div class="tip"><b>ليش الـ Request بيكون Broadcast مش Unicast؟</b><br>1) <b>No valid IP yet</b>: لسا ما عنده IP صالح يستخدمه كـ source.<br>2) <b>Multiple DHCP servers</b>: عشان كل السيرفرات تسمع — اللي انختار عرضه بيكمّل، والباقي بيعمل <b>Withdraw</b> لعرضه (بمثال الملزمة: Server 2 سحب 192.168.1.3).</div>
+<div class="grid2">
+<div class="mini"><b>DHCP Server</b> ممكن يكون: Router، Switch، Firewall، Server.</div>
+<div class="mini"><b>DHCP Client</b> ممكن يكون: أي End device، أو Network devices.</div>
+</div>
+<h3>DHCP Lease Time</h3>
+<div class="card">المدة اللي مسموح للكلاينت يستخدم فيها الـ IP قبل ما يجدد أو يحرر.</div>
+<div class="grid2">
+<div class="mini"><b>Case 1: Renewal</b><br>لما توصل المدة <b>50%</b> → بيجدد مباشرة مع السيرفر: <b>Request (Unicast)</b> ← <b>ACK (Unicast)</b>. رسالتين بس.</div>
+<div class="mini"><b>Case 2: Release/Expired</b><br>لو الجهاز طافي وخلصت الـ Lease → لما يشتغل بيعيد <b>DORA كاملة</b> من الأول.</div>
+</div>
+<div class="trap">بالـ Renewal الـ Request بيكون <b>Unicast</b> (لأنه صار عنده IP صالح ويعرف السيرفر) — بعكس الـ Request بالـ DORA الأصلية اللي هو Broadcast.</div>
+
+<h3>2. DNS — Domain Name System</h3>
+<div class="card">بيحوّل <b>Domain name → IP address</b>. مثال الملزمة: المتصفح (DNS Client) بيسأل DNS Server <span class="en">1.1.1.1</span> عن <span class="en">www.facebook.com</span> ← الجواب <span class="en">2.2.2.2</span>. بعدين بيفتح الصفحة بالـ HTTP/HTTPS.</div>
+
+<h3>3–4. HTTP / HTTPS</h3>
+<div class="tw"><table><tr><th>Protocol</th><th>الوظيفة</th><th>Encryption</th></tr>
+<tr><td class="en">HTTP</td><td>فتح صفحات الويب</td><td class="no">No</td></tr>
+<tr><td class="en">HTTPS</td><td>فتح صفحات الويب بأمان</td><td class="yes">Yes</td></tr></table></div>
+
+<h3>5–7. Email: SMTP / POP / IMAP</h3>
+<div class="grid3">
+<div class="mini"><b>SMTP</b>: <b>إرسال</b> الإيميل (Client → Server)</div>
+<div class="mini"><b>POP</b>: <b>توصيل</b> الإيميل (Server → Client)</div>
+<div class="mini"><b>IMAP</b>: <b>توصيل</b> الإيميل (Server → Client)</div>
+</div>
+<div class="tw"><table><tr><th></th><th>POP</th><th>IMAP</th></tr>
+<tr><td>Main function</td><td>بنزّل الإيميلات على جهازك وعادةً بيحذفها من السيرفر</td><td>بيخلّيها على السيرفر وبيعمل sync مع أجهزتك</td></tr>
+<tr><td>Multiple devices</td><td class="no">مش مناسب — الإيميل على جهاز واحد</td><td class="yes">ممتاز لأكثر من جهاز</td></tr></table></div>
+<div class="teach">حيلة حفظ: <b>S</b>MTP = <b>S</b>end. موبايل + لابتوب ونفس الإيميلات؟ ← <b>IMAP</b>.</div>
+
+<h3>8–10. File Transfer: FTP / SFTP / TFTP</h3>
+<div class="tw"><table><tr><th>Protocol</th><th>Authentication</th><th>Encryption</th></tr>
+<tr><td class="en">FTP</td><td class="yes">Yes</td><td class="no">No</td></tr>
+<tr><td class="en">SFTP</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td class="en">TFTP</td><td class="no">No</td><td class="no">No</td></tr></table></div>
+<div class="trap"><b>T</b>FTP = <b>T</b>rivial: لا Authentication ولا Encryption. والـ FTP فيه Authentication بس <b>بدون</b> تشفير.</div>
+
+<h3>11–12. Telnet / SSH</h3>
+<div class="tw"><table><tr><th>Protocol</th><th>الوظيفة</th><th>Encryption</th></tr>
+<tr><td class="en">Telnet</td><td>الدخول على أجهزة Cisco عن بُعد</td><td class="no">No</td></tr>
+<tr><td class="en">SSH</td><td>الدخول عن بُعد بأمان</td><td class="yes">Yes</td></tr></table></div>
+<div class="tip">طرق إعداد أجهزة Cisco: <span class="en">Console, AUX, Telnet, SSH, HTTP, HTTPS, SNMP, REST API, Cisco DNA Center</span>.</div>
+<button class="done-btn" data-c="c2">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="c3">
+<div class="chh"><div class="big">3</div><div><h2>IPv4 Addressing</h2><div class="src">من ملزمة 4.pdf</div></div></div>
+
+<h3>IPv4 Syntax</h3>
+<div class="grid2">
+<div class="card">• بينكتب <b>Decimal</b><br>• <b>4 octets</b> مفصولة بنقطة<br>• كل octet من <b>0 لـ 255</b><br>• <b>32 bits</b> (8 bits لكل octet)<br>• عدد العناوين = <span class="en">2³² = 4,294,967,296</span></div>
+<div class="card"><b>Number systems</b><br>Binary: <code>0b101</code><br>Decimal: <code>0d33</code><br>Hexadecimal: <code>0x33</code> (A=10 … F=15)</div>
+</div>
+<h3>🧮 أداة: حوّل Octet من Binary لـ Decimal</h3>
+<div class="card">
+<div class="legend" style="margin-bottom:8px">اضغط على أي bit عشان تقلبه 0/1:</div>
+<div class="bits" id="bits"></div>
+<div class="bigval" id="bitval">0</div>
+<div class="ctrl" style="justify-content:center"><input class="mono" id="decin" type="number" min="0" max="255" placeholder="أو اكتب رقم 0-255" style="width:190px"><button class="btn g" data-q="192">192</button><button class="btn g" data-q="168">168</button><button class="btn g" data-q="255">255</button><button class="btn g" data-q="224">224</button></div>
+</div>
+<div class="tip">احفظ سلسلة القيم المتراكمة (مهمة جداً للـ Subnet mask):<br><span class="en">128 → 192 → 224 → 240 → 248 → 252 → 254 → 255</span><br>ومثال الملزمة: <span class="en">192.168.1.2 = 11000000.10101000.00000001.00000010</span></div>
+
+<h3>IPv4 Classes</h3>
+<div class="tw"><table>
+<tr><th>Class</th><th>First octet</th><th>Network / Host</th><th>Default mask</th><th>ملاحظة</th></tr>
+<tr><td><b>A</b></td><td class="en">1–126</td><td class="en">N.H.H.H</td><td class="en">255.0.0.0 /8</td><td>0 = Self-identification · 127 = Loopback</td></tr>
+<tr><td><b>B</b></td><td class="en">128–191</td><td class="en">N.N.H.H</td><td class="en">255.255.0.0 /16</td><td><span class="en">169.254.x.x</span> = APIPA</td></tr>
+<tr><td><b>C</b></td><td class="en">192–223</td><td class="en">N.N.N.H</td><td class="en">255.255.255.0 /24</td><td></td></tr>
+<tr><td><b>D</b></td><td class="en">224–239</td><td>—</td><td>—</td><td>Multicast</td></tr>
+<tr><td><b>E</b></td><td class="en">240–255</td><td>—</td><td>—</td><td>Future use · استثناء: <span class="en">255.255.255.255</span> = L3 Limited Broadcast</td></tr>
+</table></div>
+<div class="card"><b>Class D Multicast addresses للبروتوكولات:</b>
+<div class="grid3" style="margin-top:8px">
+<div class="mini"><b>OSPF</b><br><span class="en">224.0.0.5, 224.0.0.6</span></div>
+<div class="mini"><b>EIGRP</b><br><span class="en">224.0.0.10</span></div>
+<div class="mini"><b>RIPv2</b><br><span class="en">224.0.0.9</span></div>
+</div></div>
+<div class="tw"><table>
+<tr><th>Class</th><th>Number of networks</th><th>IPs per network (hosts)</th></tr>
+<tr><td>A</td><td class="en">126 (128 with 0 &amp; 127)</td><td class="en">16,777,214</td></tr>
+<tr><td>B</td><td class="en">16,384</td><td class="en">65,534</td></tr>
+<tr><td>C</td><td class="en">2,097,152</td><td class="en">254</td></tr>
+</table></div>
+<div class="trap">Class A بالأصل <span class="en">0–127</span> بس الصالح للأجهزة <span class="en">1–126</span>. لو شفت <span class="en">127.0.0.1</span> بالسؤال → Loopback مش Class A عادي.</div>
+
+<h3>Network Border — حدود الشبكة</h3>
+<div class="card">القاعدة من رسومات الملزمة: <b>كل Interface على الراوتر = بداية/نهاية شبكة</b>. الـ Switch ما بيقسم الشبكة.<br>
+• سويتش واحد أو سويتشين مربوطين = <b>شبكة وحدة</b> (حتى لو عليها راوتر أو راوترين).<br>
+• الوصلة بين راوترين (Serial عبر SP، أو Back-to-Back cable، أو Ethernet) = <b>شبكة لحالها</b>.<br>
+• راوتر موصول مباشرة بـ PC = شبكة لحالها.</div>
+<div class="tip">سؤال "كم Network بالرسمة؟" ← عدّ الأجزاء اللي بفصلها الراوتر. كل وصلة بين راوترين احسبها شبكة.</div>
+
+<h3>Network Address · Broadcast Address · Host range</h3>
+<div class="card">
+<b>Network address</b>: كل الـ Host bits = <b>0</b> (مثال: <span class="en">110.0.0.0</span>, <span class="en">132.10.0.0</span>, <span class="en">181.1.2.0</span>)<br>
+<b>Broadcast address</b>: كل الـ Host bits = <b>1</b> (<span class="en">110.255.255.255</span>, <span class="en">132.10.255.255</span>, <span class="en">181.1.2.255</span>) — لكل Network عنوان Broadcast خاص فيه.<br>
+<b>Host IPs</b>: كل اللي بيناتهم.<br>
+مثال: <span class="en">192.168.1.0</span> network ← hosts <span class="en">192.168.1.1 – .254</span> ← broadcast <span class="en">192.168.1.255</span>
+</div>
+<div class="trap">انتبه: <span class="en">132.10.1.0</span> و <span class="en">132.10.255.0</span> هم <b>Host addresses</b> عادية بالـ Class B (لأن الـ Host part octetين، مش آخر octet بس). وكذلك <span class="en">110.0.0.1</span> و <span class="en">110.255.255.0</span> بالـ Class A.</div>
+<div class="teach">الملزمة سمّت broadcast الشبكة "Unlimited Broadcast" وسمّت <span class="en">255.255.255.255</span> "Limited Broadcast". المهم تعرف الفرق: الأول خاص بشبكة معيّنة، والثاني لكل الأجهزة بالشبكة المحلية.</div>
+
+<h3>IPv4 Transmission Types</h3>
+<div class="grid3">
+<div class="mini"><b>Unicast</b>: One-to-One</div>
+<div class="mini"><b>Multicast</b>: One-to-Many (للي مهتمين يستقبلوا)</div>
+<div class="mini"><b>Broadcast</b>: One-to-All</div>
+</div>
+
+<h3>Subnet Mask</h3>
+<div class="card"><b>Classful</b>: N=255، H=0 ← A=<span class="en">255.0.0.0</span>، B=<span class="en">255.255.0.0</span>، C=<span class="en">255.255.255.0</span><br>
+<b>كيف الجهاز بيعرف الـ Network address؟</b> بعمل <b>AND</b> بين الـ IP والـ Mask:</div>
+<pre>  192.168.1.1    = 11000000.10101000.00000001.00000001
+  255.255.255.0  = 11111111.11111111.11111111.00000000
+  ─────────────────────────────── AND ───────────────
+  192.168.1.0    = 11000000.10101000.00000001.00000000
+
+<span class="c">1 AND 1 = 1   |   1 AND 0 = 0   |   0 AND 1 = 0   |   0 AND 0 = 0</span></pre>
+<h3>Prefix (/8 – /30)</h3>
+<div class="tw"><table>
+<tr><th>Class</th><th>Classful</th><th>Classless (Subnetting)</th></tr>
+<tr><td>A</td><td class="en">/8</td><td class="en">/9 – /30</td></tr>
+<tr><td>B</td><td class="en">/16</td><td class="en">/17 – /30</td></tr>
+<tr><td>C</td><td class="en">/24</td><td class="en">/25 – /30</td></tr>
+</table></div>
+<div class="trap">من أمثلة الملزمة — هدول <b>غلط ❌</b>: <span class="en">10.0.0.0/7</span> (أقل من classful)، <span class="en">10.0.0.0/31</span>، <span class="en">130.10.0.0/15</span>، <span class="en">130.10.0.0/32</span>، <span class="en">192.168.1.0/16</span>، <span class="en">192.168.1.0/32</span>.<br>القاعدة: الـ prefix ما بيقل عن الـ classful تبع الكلاس، وما بيزيد عن /30.<br>أمثلة <b>صح</b>: <span class="en">/14 = 255.252.0.0</span>، <span class="en">/25 = 255.255.255.128</span>.</div>
+
+<h3>Ping — Packet Internet Groper</h3>
+<div class="card">أداة لفحص <b>reachability</b> لجهاز على شبكة IP. الـ Source بيبعث <b>4 Echo Request</b> والـ Destination بيرد <b>4 Echo Reply</b>.</div>
+
+<h3>IPv4 Types</h3>
+<div class="card"><b>1. Private addresses</b> — للشبكات الداخلية:
+<div class="tw" style="margin-top:8px"><table>
+<tr><th>Class</th><th>Number of networks</th><th>Range</th></tr>
+<tr><td>A</td><td>1</td><td class="en">10.0.0.0</td></tr>
+<tr><td>B</td><td>16</td><td class="en">172.16.0.0 – 172.31.0.0</td></tr>
+<tr><td>C</td><td>256</td><td class="en">192.168.0.0 – 192.168.255.0</td></tr>
+</table></div></div>
+<div class="trap"><span class="en">172.32.0.1</span> مش Private! النطاق بيوقف عند <span class="en">172.31</span>. و <span class="en">172.15.x.x</span> كمان Public.</div>
+<div class="card"><b>2. Public addresses</b> (Internet addresses):<br>
+• بتستخدم للوصول للإنترنت، وما بتستخدم أبداً جوّا شبكتك<br>
+• بياخذها راوترك من الـ ISP · <b>Globally Unique</b> · نوعين: Static و Dynamic<br>
+• هي أي IP <b>ما عدا</b>: <span class="en">0.x.x.x</span>، <span class="en">127.x.x.x</span>، <span class="en">169.254.x.x</span>، Private، Class D، Class E.</div>
+<div class="grid3">
+<div class="mini"><b>3. Self-identification <span class="en">0.0.0.0</span></b><br>جهاز لسا ما أخذ IP بيستخدمه كـ source ليحكي مع الـ DHCP server.</div>
+<div class="mini"><b>4. Loopback <span class="en">127.0.0.0/8</span></b><br>مثل <span class="en">127.0.0.1</span> — لفحص الـ software/hardware بدون شبكة. المبرمجين بيجربوا web server على جهازهم.</div>
+<div class="mini"><b>5. APIPA <span class="en">169.254.0.0/16</span></b><br>لما الـ DHCP مش متاح. بيحكي بس مع أجهزة APIPA بنفس الـ segment. <b>Not routable</b> — لا إنترنت ولا subnets ثانية. في احتمال تكرار عناوين.</div>
+</div>
+<div class="tip">شفت جهاز IP تبعه <span class="en">169.254.x.x</span>؟ معناها: <b>ما قدر يوصل للـ DHCP server</b>.</div>
+
+<h3>NAT — Network Address Translation</h3>
+<div class="card">الأجهزة برّا شبكتك ما بتقدر تحكي مع Private IP مباشرة. الراوتر بيترجم الـ Private لـ Public IP تبعه.</div>
+<div class="svgbox">
+<svg viewBox="0 0 760 170" width="100%" style="direction:ltr;min-width:600px">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4fd1c5"/></marker></defs>
+<rect x="10" y="50" width="120" height="60" rx="12" fill="#1c2538" stroke="#2a3550"/><text x="70" y="78" fill="#e8ecf4" text-anchor="middle" font-size="13">PC</text><text x="70" y="98" fill="#9aa6bf" text-anchor="middle" font-size="12" font-family="JetBrains Mono">192.168.1.2</text>
+<rect x="300" y="40" width="150" height="80" rx="12" fill="#1c2538" stroke="#4fd1c5"/><text x="375" y="72" fill="#4fd1c5" text-anchor="middle" font-size="14" font-weight="700">Router + NAT</text><text x="375" y="95" fill="#9aa6bf" text-anchor="middle" font-size="12" font-family="JetBrains Mono">Public 20.0.0.1</text>
+<rect x="620" y="50" width="130" height="60" rx="12" fill="#1c2538" stroke="#2a3550"/><text x="685" y="76" fill="#e8ecf4" text-anchor="middle" font-size="13">www.cisco.com</text><text x="685" y="96" fill="#9aa6bf" text-anchor="middle" font-size="12" font-family="JetBrains Mono">30.0.0.1</text>
+<line x1="132" y1="80" x2="296" y2="80" stroke="#4fd1c5" marker-end="url(#ah)"/><line x1="454" y1="80" x2="616" y2="80" stroke="#4fd1c5" marker-end="url(#ah)"/>
+<text x="214" y="68" fill="#ffb454" text-anchor="middle" font-size="11" font-family="JetBrains Mono">src 192.168.1.2</text><text x="214" y="102" fill="#9aa6bf" text-anchor="middle" font-size="11" font-family="JetBrains Mono">dst 30.0.0.1</text>
+<text x="535" y="68" fill="#5ee39a" text-anchor="middle" font-size="11" font-family="JetBrains Mono">src 20.0.0.1</text><text x="535" y="102" fill="#9aa6bf" text-anchor="middle" font-size="11" font-family="JetBrains Mono">dst 30.0.0.1</text>
+<text x="375" y="150" fill="#9aa6bf" text-anchor="middle" font-size="12">الرد بيرجع على 20.0.0.1 والراوتر بيرجّعه لـ 192.168.1.2</text>
+</svg></div>
+<button class="done-btn" data-c="c3">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="c4">
+<div class="chh"><div class="big">4</div><div><h2>Subnetting</h2><div class="src">من ملزمة 5.pdf</div></div></div>
+<div class="card"><b>Subnetting</b>: تقسيم شبكة كبيرة لشبكات أصغر. <b>Borrowing</b>: بناخذ bits من الـ Host portion للـ Network portion لحد ما نوصل للمطلوب.</div>
+
+<h3>خطوات الملزمة التسعة — على مثال <span class="en">192.168.1.0/24</span></h3>
+<div class="card">المطلوب: <b>4 شبكات</b> (60, 50, 40, 30 جهاز)</div>
+<div class="tw"><table>
+<tr><th>Step</th><th>شو بنعمل</th><th>بالمثال</th></tr>
+<tr><td>1</td><td>نكتب الـ host part بالـ binary</td><td class="en">192.168.1.00000000</td></tr>
+<tr><td>2</td><td>نستعير n bits لحد <span class="en">2ⁿ ≥ عدد الشبكات</span></td><td class="en">2² = 4 ≥ 4 → n = 2</td></tr>
+<tr><td>3</td><td><b>Block size</b> = قيمة آخر bit استعرناه</td><td class="en">11|000000 → 64</td></tr>
+<tr><td>4</td><td>نتأكد من الأجهزة: <span class="en">2ʰ − 2 ≥ أكبر شبكة</span> (h = الأصفار الباقية)</td><td class="en">2⁶ − 2 = 62 ≥ 60 ✔</td></tr>
+<tr><td>5</td><td><b>Subnetwork address</b>: نبدأ من 0 ونزيد Block size</td><td class="en">0, 64, 128, 192</td></tr>
+<tr><td>6</td><td><b>Broadcast</b> = network + block − 1</td><td class="en">63, 127, 191, 255</td></tr>
+<tr><td>7</td><td><b>First host</b> = network + 1</td><td class="en">1, 65, 129, 193</td></tr>
+<tr><td>8</td><td><b>Last host</b> = broadcast − 1</td><td class="en">62, 126, 190, 254</td></tr>
+<tr><td>9</td><td><b>Subnet mask</b> = classful + n</td><td class="en">/24 + 2 = /26 = 255.255.255.192</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Subnet</th><th>Network</th><th>First host</th><th>Last host</th><th>Broadcast</th></tr>
+<tr><td>1</td><td class="en">192.168.1.0/26</td><td class="en">.1</td><td class="en">.62</td><td class="en">.63</td></tr>
+<tr><td>2</td><td class="en">192.168.1.64/26</td><td class="en">.65</td><td class="en">.126</td><td class="en">.127</td></tr>
+<tr><td>3</td><td class="en">192.168.1.128/26</td><td class="en">.129</td><td class="en">.190</td><td class="en">.191</td></tr>
+<tr><td>4</td><td class="en">192.168.1.192/26</td><td class="en">.193</td><td class="en">.254</td><td class="en">.255</td></tr>
+</table></div>
+<div class="tip">الصفحة الأخيرة بالملزمة: كل PC بياخذ IP من الـ subnet تبعته + mask <span class="en">255.255.255.192</span> + Default Gateway = IP الراوتر بنفس الـ subnet. مثلاً بالـ subnet <span class="en">.64/26</span>: الراوتر <span class="en">.70</span> والـ PC <span class="en">.71</span> و gateway تبعه <span class="en">.70</span>.</div>
+<div class="trap">الـ <span class="en">−2</span> بمعادلة الأجهزة لأنه الـ Network address والـ Broadcast ما بنعطيهم لأجهزة. وبمعادلة الشبكات (<span class="en">2ⁿ</span>) ما في −2.</div>
+
+<h3>🧮 أداة: Subnet Calculator (Class C /24)</h3>
+<div class="card">
+<div class="ctrl" style="margin-top:0">
+<span>الشبكة:</span><input class="mono" id="sn-net" value="192.168.1" style="width:140px"><span class="en">.0/24</span>
+<select id="sn-mode"><option value="s">عدد الشبكات المطلوب</option><option value="h">عدد الأجهزة بكل شبكة</option></select>
+<input id="sn-req" type="number" value="4" min="1" style="width:90px">
+<button class="btn" id="sn-go">احسب</button>
+</div>
+<div id="sn-out" style="margin-top:12px"></div>
+</div>
+<button class="done-btn" data-c="c4">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="ch" id="c5">
+<div class="chh"><div class="big">5</div><div><h2>IPv6 Addressing</h2><div class="src">من ملزمة 6.pdf</div></div></div>
+<div class="grid2">
+<div class="card">• بينكتب <b>Hexadecimal</b><br>• <b>8 hextets</b> مفصولة بـ <b>:</b><br>• كل hextet = <b>4 digits = 16 bits</b><br>• كل digit = <b>4 bits</b><br>• المجموع <b>128 bits = 32 digits</b><br>• عدد العناوين <span class="en">2¹²⁸</span></div>
+<div class="card"><b>Hex → Binary</b> (8-4-2-1):<br><span class="en">3 = 0011 · 9 = 1001 · A = 1010 · F = 1111 · 0 = 0000</span><br>مثال: <span class="en">2001</span> = <span class="en">0010 0000 0000 0001</span></div>
+</div>
+<div class="tw"><table><tr><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>32 bits · Decimal · 4 octets · نقطة</td><td>128 bits · Hex · 8 hextets · نقطتين :</td></tr></table></div>
+
+<h3>Prefix length</h3>
+<div class="card">الـ Default <b>/64</b>: أول 64 bit = <b>Prefix (Subnet) ID</b>، وآخر 64 bit = <b>Interface ID</b>.<br>حسب الملزمة: من <b>/64 لحد /124</b> وبتزيد <b>4</b> كل مرة (/64, /68, /72 … /124) — لأنه كل digit = 4 bits.<br>
+حيلة: عدد digits الـ prefix = prefix ÷ 4 ← <span class="en">/64 = 16 digits</span>، <span class="en">/88 = 22 digits</span>.</div>
+
+<h3>اختصار عناوين IPv6 — 3 قواعد</h3>
+<div class="grid3">
+<div class="mini"><b>Rule 1</b>: احذف الأصفار <b>اللي عاليسار</b> (leading zeros) بكل hextet.<br><span class="en">0ABC→ABC · 00BC→BC · 000C→C</span><br>بس <span class="en">A000</span> بتضل <span class="en">A000</span>!</div>
+<div class="mini"><b>Rule 2</b>: hextet كله أصفار <span class="en">0000</span> ← صفر واحد <span class="en">0</span>.</div>
+<div class="mini"><b>Rule 3</b>: سلسلة hextets أصفار متتالية ← <b>::</b><br><b>مرة وحدة بس</b> بالعنوان.</div>
+</div>
+<div class="trap">• ما بنشيل الأصفار اللي عاليمين (<span class="en">ABC0</span> بتضل <span class="en">ABC0</span>).<br>• <b>::</b> مرة وحدة بس — لو استخدمتها مرتين ما بتعرف كم صفر بكل مكان.<br>مثال: <span class="en">2001:0000:0000:1234:0000:0000:0000:1234</span> ← الأفضل <span class="en">2001:0:0:1234::1234</span> (الملزمة بتقبل كمان <span class="en">2001::1234:0:0:0:1234</span>).</div>
+
+<h3>🧮 أداة: اختصر IPv6</h3>
+<div class="card">
+<div class="ctrl" style="margin-top:0"><input class="mono" id="v6in" style="flex:1;min-width:260px" value="2001:0200:AFC0:0052:000F:2000:EF0E:00A0"><button class="btn" id="v6go">اختصر</button></div>
+<div class="ctrl"><button class="btn g" data-v6="2001:0000:0000:0052:0000:0000:0000:00A0">مثال 2</button><button class="btn g" data-v6="2000:0000:0000:0000:0000:0000:0000:0001">مثال 3</button><button class="btn g" data-v6="FE80:0000:0000:0000:0A1B:00FF:FE00:0001">Link-local</button></div>
+<div id="v6out" style="margin-top:10px"></div>
+</div>
+
+<h3>IPv6 Types</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>يبدأ بـ</th><th>ملاحظة</th></tr>
+<tr><td>Link-Local</td><td class="en">FE80::/64</td><td>كل End device بيعمله <b>تلقائياً</b></td></tr>
+<tr><td>Unique Local</td><td class="en">FDxx</td><td>زي الـ <b>Private IPv4</b></td></tr>
+<tr><td>Global Unicast</td><td class="en">2xxx / 3xxx</td><td>Routable على الإنترنت — زي الـ <b>Public IPv4</b></td></tr>
+<tr><td>Multicast</td><td class="en">FFxx</td><td><span class="en">OSPFv3: FF02::5, FF02::6 · EIGRP: FF02::A · RIPng: FF02::9</span></td></tr>
+</table></div>
+<div class="tip">قارن الـ multicast: IPv4 <span class="en">224.0.0.5/6</span> (OSPF) ↔ IPv6 <span class="en">FF02::5/6</span>. EIGRP: <span class="en">224.0.0.10</span> ↔ <span class="en">FF02::A</span> (A = 10!). RIP: <span class="en">224.0.0.9</span> ↔ <span class="en">FF02::9</span>.</div>
+
+<h3>هيكل العنوان العالمي (Global Routing)</h3>
+<div class="svgbox">
+<svg viewBox="0 0 760 120" width="100%" style="direction:ltr;min-width:600px">
+<rect x="10" y="20" width="120" height="44" rx="8" fill="#4fd1c5"/><text x="70" y="47" text-anchor="middle" font-size="13" fill="#08131f" font-weight="700">/16 Registered</text>
+<rect x="130" y="20" width="120" height="44" rx="0" fill="#5bbfe0"/><text x="190" y="47" text-anchor="middle" font-size="13" fill="#08131f" font-weight="700">/32 ISP</text>
+<rect x="250" y="20" width="120" height="44" fill="#7aa2ff"/><text x="310" y="47" text-anchor="middle" font-size="13" fill="#08131f" font-weight="700">/48 Site</text>
+<rect x="370" y="20" width="120" height="44" fill="#a58bff"/><text x="430" y="47" text-anchor="middle" font-size="13" fill="#08131f" font-weight="700">/64 Subnet ID</text>
+<rect x="490" y="20" width="260" height="44" rx="8" fill="#2a3550"/><text x="620" y="47" text-anchor="middle" font-size="13" fill="#e8ecf4" font-weight="700">Interface ID (64 bits)</text>
+<text x="70" y="88" text-anchor="middle" font-size="12" fill="#9aa6bf">RIR</text><text x="190" y="88" text-anchor="middle" font-size="12" fill="#9aa6bf">Orange / Zain</text><text x="310" y="88" text-anchor="middle" font-size="12" fill="#9aa6bf">الشركة</text><text x="430" y="88" text-anchor="middle" font-size="12" fill="#9aa6bf">Wired / Wireless</text>
+<text x="190" y="110" text-anchor="middle" font-size="12" fill="#ffb454">Global Routing Prefix = /48</text>
+</svg></div>
+<div class="card"><b>RIRs</b>: <span class="en">AFRINIC</span> (Africa) · <span class="en">APNIC</span> (Asia/Pacific) · <span class="en">ARIN</span> (North America) · <span class="en">LACNIC</span> (Latin America &amp; Caribbean) · <span class="en">RIPE NCC</span> (Europe, <b>Middle East</b>, Central Asia) ← الأردن تبع <b>RIPE NCC</b>.</div>
+
+<h3>IPv6 Transmission Types</h3>
+<div class="grid3">
+<div class="mini"><b>Unicast</b>: one-to-one</div>
+<div class="mini"><b>Multicast</b>: one-to-many (لمجموعة)</div>
+<div class="mini"><b>Anycast</b>: one-to-nearest — نفس العنوان على أكثر من جهاز، والترافيك بيروح للأقرب حسب الـ routing table</div>
+</div>
+<div class="trap">IPv6 <b>ما فيه Broadcast</b>! (أنواع الملزمة: Unicast / Multicast / Anycast). و IPv4 ما فيه Anycast بالملزمة.</div>
+<button class="done-btn" data-c="c5">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="ch" id="c6">
+<div class="chh"><div class="big">6</div><div><h2>MAC Address &amp; ARP</h2><div class="src">من ملزمة 7.pdf</div></div></div>
+<h3>Ethernet II header</h3>
+<div class="svgbox">
+<svg viewBox="0 0 760 80" width="100%" style="direction:ltr;min-width:600px">
+<g font-size="12" text-anchor="middle" font-weight="600">
+<rect x="10" y="15" width="100" height="44" fill="#2a3550"/><text x="60" y="42" fill="#e8ecf4">Preamble</text>
+<rect x="110" y="15" width="100" height="44" fill="#33405f"/><text x="160" y="35" fill="#e8ecf4">Start Frame</text><text x="160" y="50" fill="#e8ecf4">Delimiter</text>
+<rect x="210" y="15" width="140" height="44" fill="#7aa2ff"/><text x="280" y="42" fill="#08131f">Destination MAC</text>
+<rect x="350" y="15" width="140" height="44" fill="#4fd1c5"/><text x="420" y="42" fill="#08131f">Source MAC</text>
+<rect x="490" y="15" width="80" height="44" fill="#33405f"/><text x="530" y="42" fill="#e8ecf4">Length</text>
+<rect x="570" y="15" width="90" height="44" fill="#1c2538" stroke="#2a3550"/><text x="615" y="42" fill="#9aa6bf">L3 + Data</text>
+<rect x="660" y="15" width="90" height="44" fill="#ffb454"/><text x="705" y="42" fill="#08131f">L2 Trailer</text>
+</g></svg></div>
+<div class="tip">بالـ header: <b>Destination MAC قبل Source MAC</b>.</div>
+
+<h3>MAC Syntax</h3>
+<div class="grid2">
+<div class="card">• <b>Hexadecimal</b> (0–F)<br>• كل digit = 4 bits<br>• <b>48 bits = 12 digits</b><br>• أول <b>24 bits = OUI</b> (Organization Unique Identifier — الشركة المصنّعة مثل Intel/Broadcom)<br>• آخر 24 bits = خاص بالـ NIC<br>• <b>Globally unique</b>: كل NIC إله MAC خاص</div>
+<div class="card"><b>صيغ الكتابة:</b><br><span class="en">xxxx.xxxx.xxxx</span> (Cisco)<br><span class="en">xx-xx-xx-xx-xx-xx</span> (Windows)<br><span class="en">xx:xx:xx:xx:xx:xx</span><br><br>مثال: Intel OUI <span class="en">1234.11</span> ← <span class="en">1234.1100.0001</span></div>
+</div>
+<div class="card">بالسويتش: <b>كل Port إله MAC</b> + <b>1 MAC إضافي (Base Ethernet MAC Address)</b> للجهاز نفسه. وكل interface بالراوتر إله MAC.</div>
+<div class="tw"><table><tr><th></th><th>MAC</th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>Bits</td><td>48</td><td>32</td><td>128</td></tr>
+<tr><td>كتابة</td><td>Hex</td><td>Decimal</td><td>Hex</td></tr>
+<tr><td>Layer</td><td>L2</td><td>L3</td><td>L3</td></tr></table></div>
+
+<h3>ARP — Address Resolution Protocol</h3>
+<div class="card">بيعرف <b>الـ MAC address</b> لجهاز من <b>الـ IP address</b> تبعه.</div>
+<div class="stepper" id="arp">
+  <div class="stage">
+    <div class="node" id="a-A">💻 <b>A</b><br><span class="en">192.168.1.1</span><br><span class="en">0000.0000.0001</span></div>
+    <div class="node" id="a-SW" style="min-width:170px">🔀 <b>Switch</b><div class="en" id="a-tbl" style="font-size:11px;margin-top:6px;text-align:left">MAC table: empty</div></div>
+    <div class="node" id="a-B">💻 <b>B</b><br><span class="en">192.168.1.2</span></div>
+    <div class="node" id="a-C">💻 <b>C</b><br><span class="en">192.168.1.3</span><br><span class="en">0000.0000.0003</span></div>
+  </div>
+  <div class="arrow" id="a-ar" style="margin:8px auto 0;max-width:420px;direction:ltr">A بدّه يبعث داتا لـ C</div>
+  <div class="sdesc" id="a-desc">A بيعرف IP تبع C بس ما بيعرف الـ MAC. اضغط التالي.</div>
+  <div class="ctrl"><button class="btn g" id="a-prev">السابق</button><button class="btn" id="a-next">التالي</button><div class="dots" id="a-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="tip">• <b>ARP Request = Broadcast</b> على <span class="en">FFFF.FFFF.FFFF</span> (L2 broadcast)<br>• <b>ARP Reply = Unicast</b><br>• السويتش بيتعلّم <b>Source MAC + incoming port</b> = <b>Dynamic mapping</b> بالـ MAC Address Table.</div>
+<div class="trap">السويتش بيتعلم من الـ <b>Source</b> MAC — مش الـ Destination. و L2 broadcast = <span class="en">FFFF.FFFF.FFFF</span>، بينما L3 limited broadcast = <span class="en">255.255.255.255</span>.</div>
+<button class="done-btn" data-c="c6">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="ch" id="c7">
+<div class="chh"><div class="big">7</div><div><h2>Cisco Devices Components &amp; IOS</h2><div class="src">من ملزمة 8.pdf</div></div></div>
+<h3>المكونات</h3>
+<div class="grid2">
+<div class="card"><b>Internal</b>: Motherboard · Power Supply · CPU · Fan · Memories</div>
+<div class="card"><b>External — Interfaces</b>:<br>• Data: LAN (Ethernet…100GigaEthernet) و WAN (Serial)<br>• Configuration: <b>Console</b> و <b>AUX</b></div>
+</div>
+<div class="tw"><table>
+<tr><th>Memory</th><th>شو فيها</th><th>بتنمسح عند الإطفاء؟</th></tr>
+<tr><td><b>RAM</b> (DIMM)</td><td><b>Running-config</b> + الـ IOS وهو شغال</td><td class="no">نعم — Volatile</td></tr>
+<tr><td><b>ROM</b></td><td>برنامجين صغار: <b>POST</b> و <b>Bootstrap</b> (و ROMMON)</td><td class="yes">لا</td></tr>
+<tr><td><b>NVRAM</b></td><td><b>Startup-config</b></td><td class="yes">لا — Non-Volatile</td></tr>
+<tr><td><b>Flash</b> (SIMM / Compact Flash)</td><td><b>IOS</b> (Internetwork Operating System) — امتداده <span class="en">.bin</span></td><td class="yes">لا</td></tr>
+</table></div>
+<div class="tip">أي configuration بتعمله بينحفظ <b>تلقائياً</b> بالـ <b>Running-config (RAM)</b>. لو طفيت بيروح! عشان يضل لازم <code>copy running-config startup-config</code> ← بينحفظ بالـ <b>NVRAM</b>. والـ Startup-config بالأصل <b>فاضي</b> ("startup-config is not present").</div>
+
+<h3>Boot Process</h3>
+<div class="stepper" id="boot">
+  <div class="stage" style="direction:rtl">
+    <div class="node" id="b0">🔌<br>Power-on</div>
+    <div class="node" id="b1">🩺<br>POST<br><small>ROM</small></div>
+    <div class="node" id="b2">⚙️<br>Config Register<br><small>Bootstrap</small></div>
+    <div class="node" id="b3">💾<br>IOS: Flash→RAM<br><small>Bootstrap</small></div>
+    <div class="node" id="b4">📄<br>Startup→Running<br><small>NVRAM→RAM</small></div>
+  </div>
+  <div class="sdesc" id="b-desc">اضغط التالي عشان تمشي مع الجهاز وهو بيقلع.</div>
+  <div class="ctrl"><button class="btn g" id="b-prev">السابق</button><button class="btn" id="b-next">التالي</button><div class="dots" id="b-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="trap"><b>0x2102</b> = القلع الطبيعي (بيحمّل الـ startup-config). <b>0x2142</b> = بيتجاهل الـ startup-config (بيستخدم لـ Password Recovery).</div>
+
+<h3>Console connection</h3>
+<div class="tw"><table><tr><th>Console port (Cisco)</th><th>Cable</th><th>PC port</th></tr>
+<tr><td>RJ45</td><td>RJ45 ↔ Serial (COM, DB9, RS232)</td><td>Serial (COM/DB9/RS232)</td></tr>
+<tr><td>RJ45</td><td>RJ45 ↔ USB</td><td>USB</td></tr>
+<tr><td>USB Mini-B</td><td>USB Mini-B ↔ USB</td><td>USB</td></tr></table></div>
+
+<h3>IOS Modes — الستة</h3>
+<div class="tw"><table>
+<tr><th>Mode</th><th>Prompt</th><th>كيف تدخل</th><th>ملاحظة</th></tr>
+<tr><td>1. Setup (Startup/Initial)</td><td class="en">[yes/no]:</td><td>أول تشغيل بدون config</td><td>"Would you like to enter the initial configuration dialog?" — Limited configuration</td></tr>
+<tr><td>2. User EXEC</td><td class="en">Router&gt;</td><td>تلقائي</td><td>hostname + <b>&gt;</b> — Limited verification</td></tr>
+<tr><td>3. Privileged EXEC</td><td class="en">Router#</td><td class="en">enable</td><td>Unlimited verification · رجوع: <code>disable</code></td></tr>
+<tr><td>4. Global Config</td><td class="en">Router(config)#</td><td class="en">configure terminal</td><td>Unlimited configuration</td></tr>
+<tr><td>5. Global Sub modes</td><td class="en">(config-if)# (config-line)# (config-router)#</td><td>من Global Config بس</td><td>في منها مئات</td></tr>
+<tr><td>6. ROMMON</td><td class="en">rommon&gt;</td><td>Ctrl+Break خلال <b>60 ثانية</b> من التشغيل</td><td>لـ <b>Password Recovery</b></td></tr>
+</table></div>
+<div class="grid3">
+<div class="mini"><span class="en">interface fastEthernet 0/0</span> → <b class="en">(config-if)#</b></div>
+<div class="mini"><span class="en">line console 0</span> → <b class="en">(config-line)#</b></div>
+<div class="mini"><span class="en">router eigrp 100</span> → <b class="en">(config-router)#</b></div>
+</div>
+<div class="trap">• من User EXEC <b>ما بتقدر</b> تعمل <code>show running-config</code> ← <span class="en">% Invalid input detected at '^' marker</span>.<br>• ما بتقدر ترجع للـ Setup mode من الـ User EXEC.<br>• <code>hostname cyber cisco</code> ❌ (ما في مسافات) ← <code>hostname cyber_cisco</code> ✔</div>
+
+<h3>الأوامر المهمة — جدول الحفظ</h3>
+<div class="tw"><table>
+<tr><th>الأمر</th><th>الوظيفة</th></tr>
+<tr><td class="en">enable / en</td><td>User → Privileged</td></tr>
+<tr><td class="en">disable</td><td>Privileged → User</td></tr>
+<tr><td class="en">configure terminal / conf t</td><td>Privileged → Global Config</td></tr>
+<tr><td class="en">exit</td><td>رجوع خطوة لورا (من User EXEC بيسكّر الجلسة: "Router con0 is now available")</td></tr>
+<tr><td class="en">end / Ctrl+Z</td><td>من أي config mode مباشرة لـ <b>Privileged #</b></td></tr>
+<tr><td class="en">do &lt;command&gt;</td><td>تنفيذ أمر Privileged (زي show) من جوّا config mode</td></tr>
+<tr><td class="en">no &lt;command&gt;</td><td>إلغاء أمر (<span class="en">no ip address</span>, <span class="en">no hostname</span> → يرجع Router)</td></tr>
+<tr><td class="en">hostname X</td><td>تغيير اسم الجهاز (الـ prompt بيتغير فوراً)</td></tr>
+<tr><td class="en">show running-config</td><td>عرض الـ config الحالي (RAM)</td></tr>
+<tr><td class="en">show startup-config</td><td>عرض المحفوظ (NVRAM)</td></tr>
+<tr><td class="en">copy running-config startup-config<br>= copy run start = write = wr</td><td>حفظ — كلها <b>نفس الشي</b></td></tr>
+<tr><td class="en">erase startup-config</td><td>مسح المحفوظ بالـ NVRAM (Enter = تأكيد، Esc = إلغاء)</td></tr>
+<tr><td class="en">reload</td><td>إعادة تشغيل. لو في تعديلات مش محفوظة: "System configuration has been modified. Save? [yes/no]"</td></tr>
+<tr><td class="en">show ip interface brief</td><td>ملخص الـ interfaces والـ IPs</td></tr>
+<tr><td class="en">show run | section hostname</td><td>الـ <b>|</b> (Vertical bar) بفلتر النتيجة حسب keyword</td></tr>
+</table></div>
+<div class="grid2">
+<div class="card"><b>المساعدة والاختصارات</b><br>• <code>?</code> (Shift+?) ← قائمة الأوامر، أو <code>command ?</code> للخيارات<br>• الأمر المختصر لازم يكون <b>فريد</b>: <code>e</code> ← Ambiguous (enable/exit)، <code>en</code> ✔<br>• بالـ Privileged: <code>d</code>, <code>di</code>, <code>dis</code> ← Ambiguous (dir/disable/disconnect)، <code>disa</code> ✔<br>• <b>Tab</b> ← يكمّل الأمر</div>
+<div class="card"><b>Hotkeys</b><br>• <b>Ctrl+A</b>: أول السطر<br>• <b>Ctrl+E</b>: آخر السطر<br>• <b>Ctrl+U</b>: حذف السطر كله<br>• <b>Ctrl+Y</b>: لصق آخر محذوف<br>• <b>History</b>: الأسهم ↑↓<br>• <b>--More--</b>: Enter=سطر · Space=صفحة · Esc=خروج</div>
+</div>
+
+<h3>💻 جرّب بنفسك — CLI Simulator</h3>
+<div class="cli">
+  <div class="bar">Router — console 0 · جرّب: en · conf t · hostname Saleh · int fa0/1 · ip address 192.168.1.1 255.255.255.0 · do show ip int brief · end · show run · wr · show start · ?</div>
+  <div class="out" id="cli-out">Press RETURN to get started.
+
+</div>
+  <div class="in"><span id="cli-pr">Router&gt;</span><input id="cli-in" autocomplete="off" spellcheck="false" placeholder="type a command…"></div>
+</div>
+<button class="done-btn" data-c="c7">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="ch" id="c8">
+<div class="chh"><div class="big">8</div><div><h2>Site-to-Site VPN — اللاب</h2><div class="src">من ملزمة 3_ Site to Site VPN.pdf</div></div></div>
+<div class="svgbox">
+<svg viewBox="0 0 760 140" width="100%" style="direction:ltr;min-width:600px">
+<g font-size="12" text-anchor="middle">
+<rect x="10" y="45" width="140" height="50" rx="10" fill="#1c2538" stroke="#2a3550"/><text x="80" y="67" fill="#e8ecf4">LAN 1</text><text x="80" y="85" fill="#9aa6bf" font-family="JetBrains Mono">192.168.1.0/24</text>
+<circle cx="240" cy="70" r="34" fill="#1c2538" stroke="#4fd1c5"/><text x="240" y="75" fill="#4fd1c5" font-weight="700">R1</text>
+<rect x="320" y="40" width="120" height="60" rx="30" fill="#0b1019" stroke="#ffb454" stroke-dasharray="5 4"/><text x="380" y="67" fill="#ffb454" font-weight="700">IPsec Tunnel</text><text x="380" y="85" fill="#9aa6bf" font-family="JetBrains Mono">73.0.0.0/8</text>
+<circle cx="520" cy="70" r="34" fill="#1c2538" stroke="#4fd1c5"/><text x="520" y="75" fill="#4fd1c5" font-weight="700">R2</text>
+<rect x="610" y="45" width="140" height="50" rx="10" fill="#1c2538" stroke="#2a3550"/><text x="680" y="67" fill="#e8ecf4">LAN 2</text><text x="680" y="85" fill="#9aa6bf" font-family="JetBrains Mono">192.168.2.0/24</text>
+<line x1="150" y1="70" x2="206" y2="70" stroke="#2a3550" stroke-width="2"/><line x1="274" y1="70" x2="320" y2="70" stroke="#2a3550" stroke-width="2"/><line x1="440" y1="70" x2="486" y2="70" stroke="#2a3550" stroke-width="2"/><line x1="554" y1="70" x2="610" y2="70" stroke="#2a3550" stroke-width="2"/>
+<text x="180" y="122" fill="#9aa6bf" font-family="JetBrains Mono" font-size="11">fa0/1 .1.1</text><text x="296" y="122" fill="#9aa6bf" font-family="JetBrains Mono" font-size="11">fa0/0 73.0.0.1</text>
+<text x="464" y="122" fill="#9aa6bf" font-family="JetBrains Mono" font-size="11">fa0/0 73.0.0.2</text><text x="584" y="122" fill="#9aa6bf" font-family="JetBrains Mono" font-size="11">fa0/1 .2.1</text>
+</g></svg></div>
+<div class="teach">اللاب 6 خطوات بنفس الترتيب على الراوترين. احفظ الترتيب كقصة: <b>عناوين ← اتفاقية Phase 1 (ISAKMP) ← طريقة تشفير الداتا (Transform-set) ← مين الترافيك المهم (ACL) ← نجمعهم بخريطة (Crypto map) ← نركّبها على الـ interface الخارجي ← Route</b>.</div>
+
+<h3>Step 1 — IP addresses</h3>
+<pre><span class="p">R1(config)#</span>interface fastEthernet 0/1
+<span class="p">R1(config-if)#</span>ip address 192.168.1.1 255.255.255.0   <span class="c">! LAN</span>
+<span class="p">R1(config-if)#</span>no shutdown
+<span class="p">R1(config)#</span>interface fastEthernet 0/0
+<span class="p">R1(config-if)#</span>ip address 73.0.0.1 255.0.0.0         <span class="c">! WAN / outside</span>
+<span class="p">R1(config-if)#</span>no shutdown
+<span class="c">! R2: fa0/1 = 192.168.2.1/24 ، fa0/0 = 73.0.0.2/8</span></pre>
+
+<h3>Step 2 — ISAKMP Policy (Phase 1)</h3>
+<pre><span class="p">R1(config)#</span><span class="k">crypto isakmp enable</span>
+<span class="p">R1(config)#</span><span class="k">crypto isakmp policy 1</span>
+<span class="p">R1(config-isakmp)#</span>authentication pre-share   <span class="c">! مفتاح مشترك</span>
+<span class="p">R1(config-isakmp)#</span>group 5                    <span class="c">! Diffie-Hellman group</span>
+<span class="p">R1(config-isakmp)#</span>encryption aes 256
+<span class="p">R1(config-isakmp)#</span>hash sha
+<span class="p">R1(config-isakmp)#</span>lifetime 3600               <span class="c">! ثانية = ساعة</span>
+<span class="p">R1(config)#</span><span class="k">crypto isakmp key cisco address 73.0.0.2</span>   <span class="c">! المفتاح + IP الطرف الثاني</span>
+<span class="c">! R2: نفس الـ policy حرفياً ، والـ key بيشاور على 73.0.0.1</span></pre>
+<div class="trap">الـ ISAKMP policy لازم <b>تتطابق</b> على الطرفين (authentication, group, encryption, hash, lifetime) ونفس الـ key <b>cisco</b>. بس الـ <code>address</code> بكل راوتر = IP <b>الطرف الثاني</b>.</div>
+
+<h3>Step 3 — Transform-set (Phase 2)</h3>
+<pre><span class="p">R1(config)#</span><span class="k">crypto ipsec transform-set R1toR2 esp-aes 256 esp-sha-hmac</span>
+<span class="p">R1(cfg-crypto-trans)#</span>mode tunnel
+<span class="c">! R2: crypto ipsec transform-set R2toR1 esp-aes 256 esp-sha-hmac</span></pre>
+<div class="tip">اسم الـ transform-set محلي (R1toR2 / R2toR1) — ممكن يختلف. المهم الإعدادات (<span class="en">esp-aes 256 esp-sha-hmac</span>) تتطابق.</div>
+
+<h3>Step 4 — ACL: Interesting traffic</h3>
+<pre><span class="p">R1(config)#</span><span class="k">access-list 100 permit ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255</span>
+<span class="p">R2(config)#</span><span class="k">access-list 100 permit ip 192.168.2.0 0.0.0.255 192.168.1.0 0.0.0.255</span></pre>
+<div class="trap">الـ ACL <b>معكوسة (mirror)</b> على الطرفين: بكل راوتر الـ source = الشبكة المحلية تبعه. و <span class="en">0.0.0.255</span> هو wildcard (عكس الـ mask <span class="en">255.255.255.0</span>).</div>
+
+<h3>Step 5 — Crypto map</h3>
+<pre><span class="p">R1(config)#</span><span class="k">crypto map R1toR2 1 ipsec-isakmp</span>
+<span class="p">R1(config-crypto-map)#</span>set peer 73.0.0.2          <span class="c">! الطرف الثاني</span>
+<span class="p">R1(config-crypto-map)#</span>match address 100          <span class="c">! الـ ACL</span>
+<span class="p">R1(config-crypto-map)#</span>set transform-set R1toR2   <span class="c">! من Step 3</span></pre>
+
+<h3>Step 6 — Apply على الـ outside interface + Route</h3>
+<pre><span class="p">R1(config)#</span>interface fastEthernet 0/0
+<span class="p">R1(config-if)#</span><span class="k">crypto map R1toR2</span>
+<span class="p">R1(config)#</span><span class="k">ip route 192.168.2.0 255.255.255.0 73.0.0.2</span>
+<span class="c">! R2: crypto map R2toR1 على fa0/0 ، و ip route 192.168.1.0 255.255.255.0 73.0.0.1</span></pre>
+<div class="trap">الـ crypto map بتنركّب على الـ interface <b>الخارجي (fa0/0)</b> — مش على الـ LAN.</div>
+
+<h3>Verification commands</h3>
+<pre>show crypto isakmp policy
+show crypto isakmp key
+show crypto ipsec transform-set
+show crypto map
+show crypto session
+show crypto engine connections active</pre>
+<button class="done-btn" data-c="c8">✅ خلصت هالقسم</button>
+</section>
+
+<!-- ============ final ============ -->
+<section class="ch" id="c9">
+<div class="chh"><div class="big">★</div><div><h2>الخلاصة النهائية — آخر 10 دقايق قبل النوم</h2><div class="src">أهم الأرقام والقواعد</div></div></div>
+<div class="grid2">
+<div class="card"><b>أرقام الكوابل</b><br>Twisted Pair 100m · MMF 2km (Light) · SMF 70km (Laser) · Leased Line 8Mbps</div>
+<div class="card"><b>Modules</b><br>SFP 1G · SFP+ 10G · QSFP 40G · CFP 100G · Ethernet = IEEE 802.3</div>
+<div class="card"><b>DHCP</b><br>D(B) · O(U) · R(B) · A(U) · Renewal عند 50% (R+A Unicast)</div>
+<div class="card"><b>Security</b><br>HTTPS · SFTP · SSH = مشفّرة. TFTP = لا Auth ولا Enc. FTP = Auth بدون Enc.</div>
+<div class="card"><b>Classes</b><br>A 1–126 · B 128–191 · C 192–223 · D 224–239 · E 240–255</div>
+<div class="card"><b>Special</b><br>0.0.0.0 Self-ID · 127/8 Loopback · 169.254/16 APIPA · 255.255.255.255 Limited BC</div>
+<div class="card"><b>Private</b><br>10/8 · 172.16–172.31 · 192.168.x</div>
+<div class="card"><b>Subnetting</b><br>2ⁿ ≥ شبكات · 2ʰ−2 ≥ أجهزة · Block = آخر bit مستعار · Prefix /8–/30</div>
+<div class="card"><b>IPv6</b><br>128 bits · 8 hextets · :: مرة وحدة · FE80 Link-local · FD Unique local · 2/3 Global · FF Multicast · ما في Broadcast</div>
+<div class="card"><b>MAC / ARP</b><br>48 bits · 12 hex · OUI 24 bits · ARP Req Broadcast FFFF.FFFF.FFFF · Reply Unicast · Switch يتعلم Source MAC</div>
+<div class="card"><b>Memories</b><br>RAM=Running (Volatile) · NVRAM=Startup · Flash=IOS(.bin) · ROM=POST+Bootstrap</div>
+<div class="card"><b>Boot</b><br>POST → Config Register (0x2102 / 0x2142) → IOS Flash→RAM → Startup NVRAM→RAM</div>
+</div>
+<div class="final">
+<p style="font-size:20px;margin:0 0 8px">🎯 خلصت المراجعة كاملة!</p>
+<p style="margin:0">لما تحس حالك جاهز، ارجع للمحادثة واكتبلي <b>quiz</b> — وبعطيك أسئلة بستايل امتحان CCNA الرسمي، كلها من هالمادة بس.</p>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+// ---------- progress ----------
+var KEY='ccna-review-done-v1', done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function render(){
+  var n=0;
+  document.querySelectorAll('.done-btn').forEach(function(b){var c=b.dataset.c;b.classList.toggle('on',!!done[c]);b.textContent=done[c]?'✔ تم — اضغط للإلغاء':'✅ خلصت هالقسم';if(done[c])n++;});
+  document.querySelectorAll('nav a.nl').forEach(function(a){a.classList.toggle('done',!!done[a.dataset.c])});
+  var p=Math.round(n/8*100);document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';
+}
+document.querySelectorAll('.done-btn').forEach(function(b){b.addEventListener('click',function(){done[b.dataset.c]=!done[b.dataset.c];save();render();})});
+document.querySelectorAll('nav a.nl').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(history.replaceState){history.replaceState(null,'','#'+t.id);}}});});
+render();
+
+// ---------- generic stepper ----------
+function stepper(prefix,steps,apply){
+  var i=-1,dots=document.querySelectorAll('#'+prefix+'-dots i');
+  function go(k){i=Math.max(-1,Math.min(steps.length-1,k));dots.forEach(function(d,j){d.classList.toggle('on',j<=i)});apply(i);}
+  document.getElementById(prefix+'-next').onclick=function(){go(i+1)};
+  document.getElementById(prefix+'-prev').onclick=function(){go(i-1)};
+  go(-1);
+}
+// DORA
+var dsteps=[
+ {t:'1️⃣ DHCP Discover →',c:'b',d:'<b>Discover (Broadcast)</b>: الكلاينت ما عنده IP (بيستخدم <span class="en">0.0.0.0</span> كـ source)، فبيصرخ للكل: "في DHCP server هون؟"',on:'d-cl'},
+ {t:'← 2️⃣ DHCP Offer',c:'u',d:'<b>Offer (Unicast)</b>: السيرفر بيرد: "خذ هالـ IP مثلاً <span class="en">192.168.1.2</span> + mask + gateway + DNS + lease".',on:'d-sv'},
+ {t:'3️⃣ DHCP Request →',c:'b',d:'<b>Request (Broadcast)</b>: "بدي استخدم هالـ IP رسمياً". Broadcast لأنه لسا ما عنده IP صالح، ولأنه ممكن يكون في أكثر من سيرفر لازم يعرفوا مين انختار.',on:'d-cl'},
+ {t:'← 4️⃣ DHCP ACK',c:'u',d:'<b>ACK (Unicast)</b>: السيرفر بيأكد ويثبت التوزيع. خلص — الجهاز صار عنده IP ✔',on:'d-sv'}
+];
+stepper('d',dsteps,function(i){
+  var ar=document.getElementById('d-ar'),de=document.getElementById('d-desc');
+  ['d-cl','d-sv'].forEach(function(x){document.getElementById(x).classList.remove('on')});
+  ar.className='arrow';
+  if(i<0){ar.textContent='اضغط "التالي"';de.innerHTML='رح نمشي على الرسائل الأربع: <b>D-O-R-A</b>.';document.querySelector('#d-cl .en').textContent='0.0.0.0';return;}
+  var s=dsteps[i];ar.textContent=s.t;ar.classList.add(s.c);de.innerHTML=s.d;document.getElementById(s.on).classList.add('on');
+  document.querySelector('#d-cl .en').textContent=i===3?'192.168.1.2':'0.0.0.0';
+});
+// ARP
+var asteps=[
+ {ar:'ARP Request → FFFF.FFFF.FFFF (Broadcast)',d:'1) A بيبعث <b>ARP Request Broadcast</b>: "مين عنده <span class="en">192.168.1.3</span>؟ ابعتلي الـ MAC". Dest MAC = <span class="en">FFFF.FFFF.FFFF</span>.',on:['a-A'],tbl:'MAC table: empty'},
+ {ar:'Switch floods to ports 2 & 3',d:'2) السويتش بيسجّل <b>Source MAC تبع A + Port 1</b> (Dynamic mapping)، وبما إنه Broadcast بيبعثه لكل البورتات. B بيهمله لأنه مش IP تبعه.',on:['a-SW','a-B','a-C'],tbl:'Port 1 → 0000.0000.0001'},
+ {ar:'ARP Reply ← Unicast to 0000.0000.0001',d:'3) C بيعرف إنه هو المقصود، وبيرد <b>ARP Reply Unicast</b> فيه الـ MAC تبعه <span class="en">0000.0000.0003</span>.',on:['a-C'],tbl:'Port 1 → 0000.0000.0001'},
+ {ar:'Switch forwards to port 1 only',d:'4) السويتش بيسجّل <b>C + Port 3</b>، وبما إنه بيعرف وين A (Port 1) بيبعث الرد عليه بس — Switching.',on:['a-SW','a-A'],tbl:'Port 1 → 0000.0000.0001\nPort 3 → 0000.0000.0003'},
+ {ar:'DATA → Unicast 0000.0000.0003',d:'5) هلأ A صار يعرف الـ MAC، فبيبعث الـ <b>Data Unicast</b>: src MAC <span class="en">…0001</span> → dst MAC <span class="en">…0003</span>، src IP <span class="en">.1</span> → dst IP <span class="en">.3</span>.',on:['a-A','a-SW','a-C'],tbl:'Port 1 → 0000.0000.0001\nPort 3 → 0000.0000.0003'}
+];
+stepper('a',asteps,function(i){
+  ['a-A','a-SW','a-B','a-C'].forEach(function(x){document.getElementById(x).classList.remove('on')});
+  var ar=document.getElementById('a-ar'),de=document.getElementById('a-desc'),tb=document.getElementById('a-tbl');
+  tb.style.whiteSpace='pre';
+  if(i<0){ar.textContent='A بدّه يبعث داتا لـ C';ar.className='arrow';de.innerHTML='A بيعرف IP تبع C بس ما بيعرف الـ MAC. اضغط التالي.';tb.textContent='MAC table: empty';return;}
+  var s=asteps[i];ar.textContent=s.ar;ar.className='arrow '+(i===0||i===1?'b':'u');de.innerHTML=s.d;tb.textContent=s.tbl;s.on.forEach(function(x){document.getElementById(x).classList.add('on')});
+});
+// Boot
+var bsteps=[
+ 'تشغيل الجهاز (Power-on).',
+ '<b>POST</b> (من الـ ROM): بيفحص الـ hardware — CPU, RAM, Flash… — عن طريق فحص الدوائر الكهربائية.',
+ '<b>Bootstrap</b> (من الـ ROM): بيشيك على قيمة الـ <b>Configuration Register</b>: <span class="en">0x2102</span> طبيعي، <span class="en">0x2142</span> يتجاهل الـ startup-config.',
+ '<b>Bootstrap</b>: بينسخ الـ <b>IOS من الـ Flash</b> وبيلصقه بالـ <b>RAM</b>.',
+ '<b>Bootstrap</b>: بينسخ الـ <b>Startup-config من الـ NVRAM</b> وبيلصقه بالـ RAM كـ <b>Running-config</b>. الجهاز جاهز ✔'
+];
+stepper('b',bsteps,function(i){
+  for(var k=0;k<5;k++)document.getElementById('b'+k).classList.toggle('on',k===i);
+  document.getElementById('b-desc').innerHTML=i<0?'اضغط التالي عشان تمشي مع الجهاز وهو بيقلع.':bsteps[i];
+});
+
+// ---------- bits ----------
+var vals=[128,64,32,16,8,4,2,1],state=[0,0,0,0,0,0,0,0],bitsEl=document.getElementById('bits');
+vals.forEach(function(v,k){var d=document.createElement('div');d.className='bit';d.innerHTML='<div class="v">'+v+'</div><div class="b">0</div>';d.onclick=function(){state[k]^=1;drawBits()};bitsEl.appendChild(d)});
+function drawBits(){var s=0;bitsEl.querySelectorAll('.bit').forEach(function(d,k){d.classList.toggle('on',!!state[k]);d.querySelector('.b').textContent=state[k];if(state[k])s+=vals[k]});
+  var parts=[];vals.forEach(function(v,k){if(state[k])parts.push(v)});
+  document.getElementById('bitval').textContent=s+(parts.length>1?'  =  '+parts.join(' + '):'');}
+function setDec(n){n=Math.max(0,Math.min(255,n|0));vals.forEach(function(v,k){state[k]=(n&v)?1:0});drawBits();}
+document.getElementById('decin').addEventListener('input',function(e){if(e.target.value!=='')setDec(+e.target.value)});
+document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){setDec(+b.dataset.q)}});
+drawBits();
+
+// ---------- subnet calc ----------
+document.getElementById('sn-go').onclick=calc;
+function calc(){
+  var net=document.getElementById('sn-net').value.trim(),mode=document.getElementById('sn-mode').value,req=parseInt(document.getElementById('sn-req').value,10),out=document.getElementById('sn-out');
+  if(!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(net)||net.split('.').some(function(x){return +x>255})){out.innerHTML='<div class="trap">اكتب أول 3 octets صح، مثل 192.168.1</div>';return;}
+  if(!(req>=1)){out.innerHTML='<div class="trap">اكتب رقم صحيح أكبر من 0</div>';return;}
+  var n,h,steps='';
+  if(mode==='s'){
+    n=0;while(Math.pow(2,n)<req)n++;
+    if(n>6){out.innerHTML='<div class="trap">أكثر من 64 شبكة يعني prefix أكبر من /30 — مش مسموح حسب الملزمة.</div>';return;}
+    h=8-n;steps='Step 2: 2<sup>'+n+'</sup> = '+Math.pow(2,n)+' ≥ '+req+' ← نستعير <b>'+n+'</b> bits';
+  }else{
+    h=2;while(Math.pow(2,h)-2<req)h++;
+    if(h>8){out.innerHTML='<div class="trap">أكثر من 254 جهاز ما بيزبط بـ /24 واحدة.</div>';return;}
+    n=8-h;steps='2<sup>'+h+'</sup> − 2 = '+(Math.pow(2,h)-2)+' ≥ '+req+' ← بنخلي <b>'+h+'</b> host bits وبنستعير <b>'+n+'</b>';
+  }
+  var block=Math.pow(2,h),count=Math.pow(2,n),pref=24+n,maskOct=256-block;
+  var bin='';for(var k=0;k<8;k++)bin+=(k<n?'1':'0')+(k===n-1&&n<8?'|':'');
+  var html='<div class="grid3">'+
+   '<div class="mini">'+steps+'</div>'+
+   '<div class="mini">Step 3: Block size = <b class="en">'+block+'</b><br><span class="en">'+bin+'</span></div>'+
+   '<div class="mini">Step 4: hosts/subnet = 2<sup>'+h+'</sup>−2 = <b>'+(block-2)+'</b></div>'+
+   '<div class="mini">Step 9: <b class="en">/'+pref+'</b> = <b class="en">255.255.255.'+maskOct+'</b></div>'+
+   '<div class="mini">عدد الشبكات = <b>'+count+'</b></div></div>';
+  if(n===0)html+='<div class="tip">ما احتجنا نستعير ولا bit — الشبكة كلها /24.</div>';
+  html+='<div class="tw" style="margin-top:10px"><table><tr><th>#</th><th>Network</th><th>First host</th><th>Last host</th><th>Broadcast</th></tr>';
+  var show=Math.min(count,16);
+  for(var s=0;s<show;s++){var b=s*block;html+='<tr><td>'+(s+1)+'</td><td class="en">'+net+'.'+b+'/'+pref+'</td><td class="en">.'+(b+1)+'</td><td class="en">.'+(b+block-2)+'</td><td class="en">.'+(b+block-1)+'</td></tr>';}
+  html+='</table></div>';
+  if(count>16)html+='<div class="legend">… وباقي '+(count-16)+' شبكة بنفس النمط (+'+block+' كل مرة)</div>';
+  out.innerHTML=html;
+}
+calc();
+
+// ---------- IPv6 ----------
+function expand(a){
+  a=a.trim().toUpperCase();
+  if(!/^[0-9A-F:]+$/.test(a))return null;
+  var parts;
+  if(a.indexOf('::')>=0){
+    if(a.split('::').length>2)return null;
+    var sp=a.split('::'),L=sp[0]?sp[0].split(':'):[],R=sp[1]?sp[1].split(':'):[];
+    var miss=8-L.length-R.length;if(miss<1)return null;
+    parts=L.concat(Array(miss).fill('0'),R);
+  }else parts=a.split(':');
+  if(parts.length!==8)return null;
+  for(var i=0;i<8;i++){if(!/^[0-9A-F]{1,4}$/.test(parts[i]))return null;parts[i]=('0000'+parts[i]).slice(-4);}
+  return parts;
+}
+function shorten(){
+  var v=document.getElementById('v6in').value,o=document.getElementById('v6out'),p=expand(v);
+  if(!p){o.innerHTML='<div class="trap">العنوان مش صحيح — لازم 8 hextets hex (أو :: مرة وحدة).</div>';return;}
+  var full=p.join(':');
+  var r1=p.map(function(x){return x.replace(/^0+(?=.)/,'')});
+  var r2=r1.map(function(x){return /^0+$/.test(x)?'0':x});
+  var best=-1,bl=0;for(var i=0;i<8;){if(r2[i]==='0'){var j=i;while(j<8&&r2[j]==='0')j++;if(j-i>bl&&j-i>=2){bl=j-i;best=i}i=j}else i++;}
+  var fin;
+  if(best<0)fin=r2.join(':');
+  else{var L=r2.slice(0,best).join(':'),R=r2.slice(best+bl).join(':');fin=L+'::'+R;}
+  o.innerHTML='<div class="tw"><table>'+
+  '<tr><th>Full (32 digits)</th><td class="en">'+full+'</td></tr>'+
+  '<tr><th>Rule 1 — leading zeros</th><td class="en">'+r1.join(':')+'</td></tr>'+
+  '<tr><th>Rule 2 — 0000 → 0</th><td class="en">'+r2.join(':')+'</td></tr>'+
+  '<tr><th>Rule 3 — ::</th><td class="en" style="color:var(--acc);font-weight:700">'+fin+(best<0?'  (ما في سلسلة أصفار)':'')+'</td></tr></table></div>';
+}
+document.getElementById('v6go').onclick=shorten;
+document.querySelectorAll('[data-v6]').forEach(function(b){b.onclick=function(){document.getElementById('v6in').value=b.dataset.v6;shorten()}});
+shorten();
+
+// ---------- CLI simulator ----------
+var out=document.getElementById('cli-out'),inp=document.getElementById('cli-in'),pr=document.getElementById('cli-pr');
+var st={mode:'user',host:'Router',saved:null,intf:null,ips:{'FastEthernet0/0':null,'FastEthernet0/1':null},up:{},hist:[],hi:0};
+function prompt(){var m={user:'>',priv:'#',config:'(config)#',if:'(config-if)#',line:'(config-line)#',router:'(config-router)#'}[st.mode];return st.host+m;}
+function print(s){out.textContent+=s+'\n';out.scrollTop=out.scrollHeight;}
+function upd(){pr.textContent=prompt();}
+function inv(){return "% Invalid input detected at '^' marker.";}
+function pm(t,f,min){return t&&f.indexOf(t)===0&&t.length>=(min||1);}
+function resolve(tok,list){
+  tok=tok.toLowerCase();
+  if(list.indexOf(tok)>=0)return tok;
+  var m=list.filter(function(x){return x.indexOf(tok)===0});
+  if(m.length===1)return m[0];
+  if(m.length>1)return {amb:true};
+  return null;
+}
+function runCfg(){
+  var lines=['Building configuration...','','Current configuration : 483 bytes','!','version 12.2','no service timestamps log datetime msec','no service password-encryption','!','hostname '+st.host,'!'];
+  Object.keys(st.ips).forEach(function(k){lines.push('interface '+k);lines.push(st.ips[k]?' ip address '+st.ips[k]:' no ip address');lines.push(st.up[k]?' duplex auto':' shutdown');lines.push('!');});
+  lines.push('line con 0','line aux 0','line vty 0 4',' login','!','end');return lines;
+}
+function intBrief(){
+  var s='Interface              IP-Address      OK? Method Status                Protocol\n';
+  Object.keys(st.ips).forEach(function(k){var ip=st.ips[k]?st.ips[k].split(' ')[0]:'unassigned';s+=(k+'                       ').slice(0,23)+(ip+'                ').slice(0,16)+'YES '+(st.ips[k]?'manual ':'unset  ')+(st.up[k]?'up                    up':'administratively down down')+'\n';});
+  s+='Serial0/0/0            unassigned      YES unset  administratively down down';return s;
+}
+function execPriv(t,raw){
+  var c=resolve(t[0],['disable','dir','disconnect','configure','copy','write','erase','show','reload','exit','enable','ping']);
+  if(c&&c.amb)return '% Ambiguous command: "'+raw+'"';
+  if(!c)return inv();
+  if(c==='disable'){st.mode='user';return '';}
+  if(c==='enable')return '';
+  if(c==='exit'){st.mode='user';return '\nRouter con0 is now available\n\nPress RETURN to get started.\n';}
+  if(c==='configure'){if(t[1]&&!pm(t[1],'terminal'))return inv();st.mode='config';return 'Enter configuration commands, one per line.  End with CNTL/Z.';}
+  if(c==='write'){st.saved=st.host;return 'Building configuration...\n[OK]';}
+  if(c==='copy'){if(t[1]&&t[2]&&pm(t[1],'running-config',3)&&pm(t[2],'startup-config',4)){st.saved=st.host;return 'Destination filename [startup-config]?\nBuilding configuration...\n[OK]';}return inv();}
+  if(c==='erase'){if(t[1]&&pm(t[1],'startup-config',4)){st.saved=null;return 'Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]\n[OK]\nErase of nvram: complete';}return inv();}
+  if(c==='reload'){return (st.saved===st.host?'':'System configuration has been modified. Save? [yes/no]: (simulated)\n')+'Proceed with reload? [confirm]\n(في الحقيقة الجهاز بيعيد التشغيل — هون بس محاكاة)';}
+  if(c==='show'){
+    if(!t[1])return '% Incomplete command.';
+    if(pm(t[1],'running-config',3)){var L=runCfg();if(t[2]==='|'&&t[3]&&pm(t[3],'section')&&t[4]){var kw=t.slice(4).join(' ');return L.filter(function(x){return x.indexOf(kw)>=0}).join('\n');}return L.join('\n');}
+    if(pm(t[1],'startup-config',4))return st.saved?'Using 483 bytes\n!\nversion 12.2\n!\nhostname '+st.saved+'\n!\nend':'startup-config is not present';
+    if(pm(t[1],'ip')&&t[2]&&pm(t[2],'interface',3)&&t[3]&&pm(t[3],'brief',2))return intBrief();
+    return inv();
+  }
+  if(c==='ping')return 'Type escape sequence to abort.\n(المحاكي ما فيه شبكة حقيقية)';
+  if(c==='dir')return 'Directory of flash:/\n    1  -rw-   50938004   <no date>  c2800nm-advipservicesk9-mz.124-15.T1.bin';
+  return inv();
+}
+function help(){
+  var h={user:'enable   exit   show   ping',priv:'configure  copy  disable  erase  exit  reload  show  write',config:'do  end  exit  hostname  interface  line  no  router',if:'do  end  exit  ip address  no  shutdown',line:'do  end  exit',router:'do  end  exit'};
+  return 'Exec commands:\n  '+h[st.mode==='if'?'if':st.mode];
+}
+function handle(raw){
+  var line=raw.trim();print(prompt()+raw);
+  if(!line){upd();return;}
+  st.hist.push(raw);st.hi=st.hist.length;
+  var t=line.split(/\s+/),r='';
+  if(line==='?'){print(help());upd();return;}
+  if(st.mode==='user'){
+    var c=resolve(t[0],['enable','exit','show','ping','disconnect']);
+    if(c&&c.amb)r='% Ambiguous command: "'+line+'"';
+    else if(c==='enable')st.mode='priv';
+    else if(c==='exit')r='\nRouter con0 is now available\n\nPress RETURN to get started.\n';
+    else if(c==='show')r=(t[1]&&(pm(t[1],'running-config',3)||pm(t[1],'startup-config',4)))?inv()+'\n(لازم تكون بالـ Privileged EXEC — اكتب enable)':inv();
+    else r=inv();
+  }else if(st.mode==='priv'){r=execPriv(t,line);}
+  else{
+    var cmd=t[0].toLowerCase();
+    if(cmd==='do'){if(t.length<2)r='% Incomplete command.';else{var save=st.mode;r=execPriv(t.slice(1),t.slice(1).join(' '));if(st.mode!=='config'&&st.mode!==save)st.mode=save;}}
+    else if(pm(cmd,'end')||line==='^Z'){st.mode='priv';st.intf=null;}
+    else if(pm(cmd,'exit',2)){st.mode=st.mode==='config'?'priv':'config';st.intf=null;}
+    else if(st.mode==='config'){
+      var cc=resolve(cmd,['hostname','interface','line','router','no','end','exit','do']);
+      if(cc&&cc.amb)r='% Ambiguous command: "'+line+'"';
+      else if(cc==='hostname'){if(t.length===2)st.host=t[1];else if(t.length>2)r=inv()+'\n(الـ hostname ما فيه مسافات — استخدم _ مثل cyber_cisco)';else r='% Incomplete command.';}
+      else if(cc==='no'&&t[1]&&pm(t[1],'hostname',4))st.host='Router';
+      else if(cc==='interface'){var rest=t.slice(1).join('').toLowerCase().match(/^(f|fa|fastethernet)(0\/[01])$/);if(rest){st.intf='FastEthernet'+rest[2];st.mode='if';}else r=inv()+'\n(جرّب: int fa0/0 أو interface fastEthernet 0/1)';}
+      else if(cc==='line'){st.mode='line';}
+      else if(cc==='router'){st.mode='router';}
+      else r=inv();
+    }else if(st.mode==='if'){
+      if(pm(cmd,'ip')&&t[1]&&pm(t[1],'address',3)){if(t.length===4)st.ips[st.intf]=t[2]+' '+t[3];else r='% Incomplete command.';}
+      else if(cmd==='no'&&t[1]&&pm(t[1],'shutdown',4)){st.up[st.intf]=true;r='%LINK-5-CHANGED: Interface '+st.intf+', changed state to up';}
+      else if(cmd==='no'&&t[1]&&pm(t[1],'ip')){st.ips[st.intf]=null;}
+      else if(pm(cmd,'shutdown',4)){st.up[st.intf]=false;r='%LINK-5-CHANGED: Interface '+st.intf+', changed state to administratively down';}
+      else r=inv();
+    }else r=inv();
+  }
+  if(r)print(r);upd();
+}
+inp.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){handle(inp.value);inp.value='';}
+  else if(e.key==='ArrowUp'){if(st.hi>0){st.hi--;inp.value=st.hist[st.hi];}e.preventDefault();}
+  else if(e.key==='ArrowDown'){if(st.hi<st.hist.length-1){st.hi++;inp.value=st.hist[st.hi];}else{st.hi=st.hist.length;inp.value='';}e.preventDefault();}
+  else if(e.ctrlKey&&(e.key==='z'||e.key==='Z')){e.preventDefault();if(st.mode!=='user'&&st.mode!=='priv'){print(prompt()+'^Z');st.mode='priv';upd();}}
+  else if(e.key==='Tab'){e.preventDefault();var w=inp.value.trim().split(/\s+/);if(w.length===1&&w[0]){var lists={user:['enable','exit','show','ping'],priv:['configure','copy','disable','erase','exit','reload','show','write'],config:['hostname','interface','line','router','end','exit','do'],if:['ip','shutdown','no','end','exit','do'],line:['end','exit'],router:['end','exit']};var m=lists[st.mode].filter(function(x){return x.indexOf(w[0].toLowerCase())===0});if(m.length===1)inp.value=m[0]+' ';}}
+});
+upd();
+})();
+</script>
+</body>
+</html>
