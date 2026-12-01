@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة CCNA – مراجعة تفاعلية | Saleh Tayeh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --background:#0b0f19;
+    --foreground:#eef2f7;
+    --card:#131a29;
+    --border:rgba(255,255,255,0.11);
+    --primary:#6366f1;
+    --primary-foreground:#ffffff;
+    --muted-foreground:#94a3b8;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"]{
+    --background:#f4f6fb;
+    --foreground:#0f172a;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --primary:#4f46e5;
+    --primary-foreground:#ffffff;
+    --muted-foreground:#64748b;
+    color-scheme:light;
+  }
+  body{font-family:"Segoe UI","Tahoma","Noto Sans Arabic","Cairo",sans-serif;}
+  code,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;}
+  code{background:color-mix(in srgb,var(--primary) 16%,transparent);padding:1px 6px;border-radius:6px;display:inline-block;font-size:.88em;line-height:1.5}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px}
+  .muted{color:var(--muted-foreground)}
+  .chip{border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap;transition:.2s;font-size:13px}
+  .chip:hover{border-color:var(--primary)}
+  .chip.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+  .btn{background:var(--primary);color:var(--primary-foreground);border-radius:12px;padding:9px 18px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .15s}
+  .btn:hover{transform:translateY(-1px);opacity:.92}
+  .btn:active{transform:scale(.97)}
+  .btn2{border:1px solid var(--border);border-radius:12px;padding:9px 18px;font-weight:600;cursor:pointer;transition:.15s;background:var(--card)}
+  .btn2:hover{border-color:var(--primary)}
+  .grad{background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 45%,#06b6d4 100%);color:#fff}
+  .gradtxt{background:linear-gradient(90deg,#6366f1,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .opt{border:2px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.18s;text-align:right;width:100%;display:flex;gap:10px;align-items:center;background:var(--card)}
+  .opt:hover:not(.lock){border-color:var(--primary);transform:translateX(-3px)}
+  .opt.ok{border-color:#10b981;background:color-mix(in srgb,#10b981 15%,var(--card))}
+  .opt.bad{border-color:#ef4444;background:color-mix(in srgb,#ef4444 15%,var(--card))}
+  .opt.lock{cursor:default}
+  .bar{height:10px;background:color-mix(in srgb,var(--foreground) 10%,transparent);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#06b6d4,#6366f1);transition:width .6s}
+  .flip{perspective:1200px;cursor:pointer}
+  .flip-inner{transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;position:relative;height:240px}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .face.back{transform:rotateY(180deg)}
+  @keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .35s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .shake{animation:shake .3s}
+  @keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+  .confetti{position:fixed;top:-12px;width:8px;height:14px;z-index:200;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .floaty{animation:floaty 3s ease-in-out infinite}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:300;padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .3s}
+  details>summary{list-style:none;cursor:pointer}
+  details>summary::-webkit-details-marker{display:none}
+  details[open] .chev{transform:rotate(-90deg)}
+  .chev{transition:transform .2s}
+  table.t{width:100%;border-collapse:collapse;font-size:13px}
+  table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right}
+  table.t th{color:var(--muted-foreground);font-weight:600}
+  .bit{width:42px;height:46px;border-radius:10px;border:2px solid var(--border);font-weight:800;font-size:18px;cursor:pointer;transition:.15s}
+  .bit.on{background:#6366f1;color:#fff;border-color:#6366f1}
+  input.inp{background:var(--background);border:2px solid var(--border);border-radius:10px;padding:8px 10px;width:100%;direction:ltr;font-family:ui-monospace,Consolas,monospace;outline:none}
+  input.inp:focus{border-color:var(--primary)}
+  input.inp.ok{border-color:#10b981}
+  input.inp.bad{border-color:#ef4444}
+  .scroll-x{overflow-x:auto;scrollbar-width:thin}
+  .tabbtn{padding:10px 14px;border-radius:12px;white-space:nowrap;cursor:pointer;font-weight:600;transition:.2s;font-size:14px}
+  .tabbtn.on{background:var(--primary);color:var(--primary-foreground)}
+  .tabbtn:not(.on):hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+  .layer{border-radius:12px;padding:10px;color:#fff;font-weight:700;cursor:pointer;transition:.15s;text-align:center}
+  .layer:hover{transform:scale(1.03);filter:brightness(1.1)}
+  .node{cursor:pointer;transition:.2s}
+  .node:hover rect{stroke-width:4}
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+<header class="sticky top-0 z-50 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center gap-3 flex-wrap">
+    <div class="flex items-center gap-2">
+      <div class="grad w-10 h-10 rounded-xl flex items-center justify-center text-xl floaty">🛰️</div>
+      <div>
+        <div class="font-extrabold text-lg leading-tight">رحلة <span class="gradtxt">CCNA</span></div>
+        <div class="text-xs muted">200-301 • مراجعة تفاعلية</div>
+      </div>
+    </div>
+    <div class="flex-1 min-w-[160px] max-w-md mr-auto">
+      <div class="flex justify-between text-xs mb-1"><span id="lvlName" class="font-bold"></span><span id="xpTxt" class="mono muted"></span></div>
+      <div class="bar"><i id="xpBar" style="width:0"></i></div>
+    </div>
+    <div class="flex items-center gap-2 text-sm">
+      <span class="chip !cursor-default" title="سلسلة الأيام">🔥 <b id="streak">0</b></span>
+      <span class="chip !cursor-default" title="مجموع النقاط">⚡ <b id="xpTotal" class="mono">0</b></span>
+      <button id="themeBtn" class="chip" title="تبديل المظهر" onclick="toggleTheme()">☀️</button>
+      <a href="../index.html" class="chip mono ltr" style="text-decoration:none">← saleh.it</a>
+    </div>
+  </div>
+  <nav class="max-w-6xl mx-auto px-3 sm:px-5 pb-2 flex gap-1 scroll-x" id="tabs"></nav>
+</header>
+
+<main id="app" class="max-w-6xl mx-auto px-3 sm:px-5 py-5"></main>
+
+<script>
+/* ========================= THEME ========================= */
+(function initTheme(){
+  const saved = localStorage.getItem('ccna_ar_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+})();
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try{localStorage.setItem('ccna_ar_theme', next)}catch(e){}
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+/* ========================= DATA ========================= */
+const DOMAINS=[
+ {id:1,name:'أساسيات الشبكات',en:'Network Fundamentals',icon:'🌐',w:20,c:'#6366f1'},
+ {id:2,name:'الوصول للشبكة',en:'Network Access',icon:'🔀',w:20,c:'#06b6d4'},
+ {id:3,name:'الاتصال عبر IP',en:'IP Connectivity',icon:'🧭',w:25,c:'#f59e0b'},
+ {id:4,name:'خدمات IP',en:'IP Services',icon:'🛠️',w:10,c:'#10b981'},
+ {id:5,name:'أساسيات الأمن',en:'Security Fundamentals',icon:'🛡️',w:15,c:'#ef4444'},
+ {id:6,name:'الأتمتة والبرمجة',en:'Automation & Programmability',icon:'🤖',w:10,c:'#a855f7'},
+];
+
+const LESSONS={
+1:[
+ {t:'مكونات الشبكة ودور كل جهاز',p:[
+  '<b>Router</b>: يربط بين شبكات مختلفة ويوجّه الحزم حسب عنوان IP (طبقة 3).',
+  '<b>L2 Switch</b>: يربط الأجهزة داخل نفس الشبكة ويمرّر الإطارات حسب MAC. <b>L3 Switch</b> يقدر يعمل Routing كمان (SVI).',
+  '<b>Next-Gen Firewall</b>: فلترة حسب التطبيق والمستخدم + IPS مدمج. <b>IPS</b> يكشف ويمنع الهجمات inline.',
+  '<b>Access Point</b>: يوصل الأجهزة اللاسلكية للشبكة السلكية. <b>WLC</b>: يدير مجموعة APs مركزياً.',
+  '<b>Endpoints</b>: الأجهزة الطرفية (PC، جوال، طابعة، IP Phone). <b>Servers</b>: تقدم خدمات.',
+  '<b>PoE</b>: تغذية الأجهزة (AP، كاميرات، IP Phones) بالكهرباء عبر كابل الشبكة.'],
+  tip:'Router = بين الشبكات، Switch = داخل الشبكة. احفظها كذا وما راح تغلط.'},
+ {t:'معماريات الشبكة (Topologies)',p:[
+  '<b>Three-Tier</b>: Access ← Distribution ← Core. للشبكات الكبيرة.',
+  '<b>Two-Tier (Collapsed Core)</b>: دمج Core مع Distribution لتوفير التكلفة.',
+  '<b>Spine-Leaf</b>: للداتا سنتر؛ كل Leaf متصل بكل Spine، و Leaf ما يتصل بـ Leaf. ممتاز لحركة East-West.',
+  '<b>SOHO</b>: مكتب صغير/منزلي، غالباً جهاز واحد فيه Router + Switch + AP + Firewall.',
+  '<b>WAN</b>: ربط مواقع بعيدة. <b>On-Premise مقابل Cloud</b>: IaaS / PaaS / SaaS.'],
+  tip:'في Spine-Leaf أي جهازين بينهم نفس عدد القفزات دائماً، وهذا سر الأداء الثابت.'},
+ {t:'الكابلات والواجهات',p:[
+  '<b>UTP (نحاس)</b>: Cat5e/Cat6 حتى 100 متر. Straight-through لأجهزة مختلفة، Crossover لأجهزة متشابهة، و <b>Auto-MDIX</b> يحل المشكلة تلقائياً.',
+  '<b>Single-Mode Fiber</b>: قلب رفيع، Laser، مسافات طويلة جداً (كيلومترات)، أغلى.',
+  '<b>Multimode Fiber</b>: قلب أعرض، LED/VCSEL، مسافات أقصر، أرخص.',
+  'معايير: <code>100BASE-TX</code> ، <code>1000BASE-T</code> ، <code>1000BASE-SX</code> (MMF) ، <code>1000BASE-LX</code> (SMF).',
+  'مشاكل الواجهات: <b>Collisions</b>، <b>CRC/Input errors</b> (كابل تالف/تداخل)، <b>Duplex mismatch</b> (يسبب late collisions)، <b>Speed mismatch</b> (المنفذ يصير down).'],
+  tip:'Late collisions تقريباً دائماً = Duplex mismatch. سؤال متكرر بالامتحان!'},
+ {t:'نموذج OSI و TCP/IP',p:[
+  '7 Application • 6 Presentation • 5 Session • 4 Transport • 3 Network • 2 Data Link • 1 Physical.',
+  'الحفظ من فوق: <b>All People Seem To Need Data Processing</b>.',
+  'وحدات البيانات PDU: L4 = <b>Segment</b>، L3 = <b>Packet</b>، L2 = <b>Frame</b>، L1 = <b>Bits</b>.',
+  'نموذج TCP/IP: Application • Transport • Internet • Network Access (Link).',
+  '<b>Encapsulation</b> عند الإرسال (من فوق لتحت)، و <b>De-encapsulation</b> عند الاستقبال.'],
+  tip:'Hub = L1، Switch = L2، Router = L3. ربط الجهاز بالطبقة سؤال مضمون.'},
+ {t:'TCP مقابل UDP',p:[
+  '<b>TCP</b>: Connection-oriented، موثوق، <b>3-Way Handshake</b>: <code>SYN → SYN-ACK → ACK</code>.',
+  'TCP يستخدم: Sequence numbers، Acknowledgements، إعادة إرسال، <b>Windowing</b> للتحكم بالتدفق.',
+  '<b>UDP</b>: Connectionless، سريع، بدون ضمان، Header صغير (8 bytes) ← مناسب للصوت والفيديو و DNS و TFTP.',
+  'إنهاء اتصال TCP يكون بـ FIN (أربع خطوات).'],
+  tip:'إذا السؤال فيه "Real-time" أو "Voice" فالجواب غالباً UDP.'},
+ {t:'عنونة IPv4 والـ Subnetting',p:[
+  'العنوان 32 bit = 4 أوكتت. Class A: 1–126، B: 128–191، C: 192–223. (127 للـ Loopback).',
+  'العناوين الخاصة <b>RFC 1918</b>: <code>10.0.0.0/8</code> ، <code>172.16.0.0/12</code> ، <code>192.168.0.0/16</code>.',
+  'عدد الأجهزة = <code>2^h − 2</code> ، عدد الشبكات الفرعية = <code>2^s</code>.',
+  '<b>Magic Number</b>: 256 − قيمة القناع في الأوكتت المهم = حجم القفزة (Block size).',
+  '<b>VLSM</b>: تقسيم بأحجام مختلفة؛ ابدأ دائماً بالشبكة الأكبر.',
+  '<code>/30</code> و <code>/31</code> للروابط Point-to-Point، و <code>/32</code> لعنوان مضيف واحد (Loopback).',
+  '<b>APIPA</b>: <code>169.254.0.0/16</code> يظهر لما الجهاز ما يحصل DHCP.'],
+  tip:'جرّب مختبر Subnetting من تبويب "المختبرات" — التكرار هو السر الوحيد للسرعة.'},
+ {t:'IPv6',p:[
+  '128 bit مكتوبة بـ Hex، 8 مجموعات. الاختصار: احذف الأصفار البادئة، واستبدل أطول سلسلة أصفار بـ <code>::</code> <b>مرة وحدة فقط</b>.',
+  '<b>Global Unicast</b>: <code>2000::/3</code> • <b>Unique Local</b>: <code>FC00::/7</code> (FD..) • <b>Link-Local</b>: <code>FE80::/10</code>.',
+  '<b>Multicast</b>: <code>FF00::/8</code> (مثلا <code>FF02::1</code> كل الأجهزة، <code>FF02::2</code> كل الراوترات). <b>Anycast</b>: نفس العنوان على عدة أجهزة والأقرب يرد.',
+  'لا يوجد Broadcast في IPv6! ويستخدم <b>NDP</b> بدل ARP.',
+  '<b>Modified EUI-64</b>: نقسم MAC نصين، ندخل <code>FFFE</code> بالنص، ونقلب البت السابع.',
+  '<b>SLAAC</b>: الجهاز يكوّن عنوانه من الـ Prefix اللي يرسله الراوتر (RA).'],
+  tip:'Link-Local يبدأ بـ FE80 ويتولّد تلقائياً على كل واجهة IPv6.'},
+ {t:'اللاسلكي والافتراضية والسويتشنج',p:[
+  '<b>2.4 GHz</b>: القنوات غير المتداخلة <code>1, 6, 11</code>. <b>5 GHz</b>: قنوات أكثر وتداخل أقل ومدى أقصر.',
+  '<b>SSID</b> اسم الشبكة، <b>BSSID</b> = MAC الخاص بالـ AP.',
+  '<b>Hypervisor Type 1</b>: Bare-metal مباشرة على العتاد (ESXi). <b>Type 2</b>: فوق نظام تشغيل (VirtualBox).',
+  '<b>Containers</b>: تشارك kernel النظام، أخف من VMs. <b>VRF</b>: عدة جداول توجيه على نفس الراوتر.',
+  'السويتش: يتعلّم MAC <b>المصدر</b>، ويقرّر حسب MAC <b>الوجهة</b>. وجهة غير معروفة ← <b>Flood</b>. Aging الافتراضي 300 ثانية.',
+  'التحقق من IP: Windows <code>ipconfig /all</code> • Linux <code>ip addr</code> • macOS <code>ifconfig</code>.'],
+  tip:'Unknown unicast + Broadcast + Multicast ← كلها تعمل Flood.'},
+],
+2:[
+ {t:'الـ VLANs',p:[
+  'VLAN = Broadcast domain منطقي منفصل. كل VLAN تحتاج Subnet خاص.',
+  '<b>Access port</b>: ينتمي لـ VLAN واحدة. <code>switchport mode access</code> و <code>switchport access vlan 10</code>.',
+  '<b>Voice VLAN</b>: <code>switchport voice vlan 20</code> للـ IP Phone مع بقاء بيانات الـ PC على Data VLAN.',
+  'VLAN 1 هي الافتراضية (ينصح بعدم استخدامها). النطاق العادي 1–1005، والممتد 1006–4094.',
+  'التواصل بين VLANs يحتاج Routing: <b>Router-on-a-Stick</b> (Sub-interfaces + <code>encapsulation dot1q</code>) أو <b>SVI</b> على L3 Switch.',
+  'التحقق: <code>show vlan brief</code>.'],
+  tip:'VLAN مختلفة = شبكة مختلفة = لازم راوتر أو L3 Switch.'},
+ {t:'الـ Trunking و 802.1Q',p:[
+  'Trunk يحمل عدة VLANs بين السويتشات. <b>802.1Q</b> يضيف Tag بحجم 4 bytes داخل الإطار.',
+  '<b>Native VLAN</b>: تمر <b>بدون Tag</b>. لازم تتطابق على الطرفين (وإلا Native VLAN mismatch).',
+  '<b>DTP</b>: <code>dynamic desirable</code> يبادر، <code>dynamic auto</code> ينتظر. <b>auto + auto = Access</b> ❌.',
+  'أفضل ممارسة: <code>switchport mode trunk</code> + <code>switchport nonegotiate</code>.',
+  'تحديد الـ VLANs المسموحة: <code>switchport trunk allowed vlan 10,20</code>.',
+  'التحقق: <code>show interfaces trunk</code>.'],
+  tip:'ISL قديم وخاص بسيسكو؛ في الامتحان 802.1Q هو المعتمد.'},
+ {t:'CDP و LLDP',p:[
+  '<b>CDP</b>: بروتوكول سيسكو لاكتشاف الجيران (L2)، مفعّل افتراضياً. <code>show cdp neighbors detail</code> يعرض IP والموديل.',
+  '<b>LLDP</b>: المعيار المفتوح IEEE 802.1AB، يحتاج تفعيل: <code>lldp run</code>.',
+  'المؤقتات: CDP كل 60 ثانية (Holdtime 180)، LLDP كل 30 ثانية (Holdtime 120).'],
+  tip:'Cisco فقط = CDP، أجهزة مختلفة الصنع = LLDP.'},
+ {t:'الـ EtherChannel',p:[
+  'تجميع عدة روابط فيزيائية كرابط منطقي واحد ← سرعة أعلى و Redundancy، و STP يشوفها رابط واحد.',
+  '<b>LACP</b> (معيار 802.3ad): <code>active</code> / <code>passive</code>. <b>PAgP</b> (سيسكو): <code>desirable</code> / <code>auto</code>. أو <code>on</code> (بدون تفاوض).',
+  'تنجح: active+active، active+passive، desirable+desirable، desirable+auto، on+on.',
+  'تفشل: passive+passive، auto+auto، و on مع أي وضع تفاوض.',
+  'يجب تطابق: السرعة، Duplex، VLANs، وضع المنفذ (access/trunk).',
+  'التحقق: <code>show etherchannel summary</code>.'],
+  tip:'الطرفين "منتظرين" (passive/auto) = ما يصير شي.'},
+ {t:'STP و Rapid PVST+',p:[
+  'هدف STP: منع الـ Loops في الطبقة الثانية (Broadcast storms).',
+  '<b>Root Bridge</b>: أقل <b>Bridge ID</b> = Priority (افتراضي 32768 + VLAN ID) ثم أقل MAC.',
+  'الـ Priority مضاعفات <b>4096</b>. الأمر: <code>spanning-tree vlan 10 root primary</code>.',
+  'أدوار المنافذ: <b>Root port</b> (أقرب طريق للروت)، <b>Designated</b> (يمرر في كل Segment)، <b>Alternate/Backup</b> (محجوب في RSTP).',
+  'تكلفة المسار: 10M=100، 100M=19، 1G=4، 10G=2.',
+  'حالات 802.1D: Blocking → Listening (15s) → Learning (15s) → Forwarding. RSTP: Discarding / Learning / Forwarding.',
+  '<b>PortFast</b>: للمنافذ الطرفية يدخل Forwarding فوراً. <b>BPDU Guard</b>: يعطّل المنفذ (err-disabled) إذا وصله BPDU. <b>Root Guard</b>: يمنع جهاز من أن يصبح Root.'],
+  tip:'كل منافذ الـ Root Bridge هي Designated.'},
+ {t:'معماريات اللاسلكي والـ AP Modes',p:[
+  '<b>Autonomous AP</b>: كل AP يُدار لوحده. <b>Lightweight AP</b>: يدار من <b>WLC</b> عبر نفق <b>CAPWAP</b> (UDP 5246 تحكم / 5247 بيانات).',
+  '<b>Cloud-based</b>: الإدارة من السحابة (مثل Meraki).',
+  'أوضاع الـ AP: <b>Local</b> (الافتراضي)، <b>FlexConnect</b> (للفروع، يقدر يحوّل محلياً لو انقطع الـ WLC)، <b>Monitor</b>، <b>Sniffer</b>، <b>Rogue Detector</b>، <b>Bridge/Mesh</b>، <b>SE-Connect</b>.',
+  'منافذ WLC: Service port، Distribution system port (يمكن جمعها بـ <b>LAG</b>)، Console، Redundancy.',
+  'منافذ AP عادة <b>Access</b>، إلا FlexConnect/Autonomous فتكون <b>Trunk</b>.'],
+  tip:'CAPWAP = Control And Provisioning of Wireless Access Points.'},
+ {t:'وصول الإدارة للأجهزة',p:[
+  '<b>Console</b>: وصول مباشر بالكابل. <b>Telnet</b> (TCP 23) نص واضح ❌. <b>SSH</b> (TCP 22) مشفّر ✅.',
+  '<b>HTTP/HTTPS</b>: واجهة رسومية (Web GUI). <b>TACACS+/RADIUS</b>: مصادقة مركزية.',
+  'الوصول عن بعد يتم عبر خطوط <code>line vty 0 15</code>.'],
+  tip:'دائماً SSH بدل Telnet في أي سيناريو أمني.'},
+],
+3:[
+ {t:'مكونات جدول التوجيه',p:[
+  'أكواد المصدر: <code>C</code> متصل مباشرة، <code>L</code> عنوان الواجهة /32، <code>S</code> ثابت، <code>O</code> OSPF، <code>D</code> EIGRP، <code>R</code> RIP، <code>B</code> BGP، <code>S*</code> افتراضي.',
+  'مثال: <code>O 10.1.1.0/24 [110/2] via 192.168.1.2</code> ← [AD/Metric] ثم Next-hop.',
+  '<b>Gateway of last resort</b>: الـ Default route <code>0.0.0.0/0</code>.',
+  'التحقق: <code>show ip route</code> و <code>show ipv6 route</code>.'],
+  tip:'الرقم الأول بين القوسين AD، والثاني Metric.'},
+ {t:'كيف يختار الراوتر المسار؟',p:[
+  '1️⃣ <b>Longest Prefix Match</b>: الأطول (الأكثر تحديداً) يفوز دائماً، مثلاً /28 قبل /24.',
+  '2️⃣ لو نفس الـ Prefix من مصادر مختلفة ← أقل <b>Administrative Distance</b>.',
+  '3️⃣ لو نفس البروتوكول ← أقل <b>Metric</b>.',
+  'قيم AD: Connected 0 • Static 1 • eBGP 20 • EIGRP 90 • OSPF 110 • RIP 120 • EIGRP External 170 • iBGP 200 • Unknown 255.'],
+  tip:'Longest match يتقدم على AD. لا تخلي AD يخدعك!'},
+ {t:'التوجيه الثابت (Static Routing)',p:[
+  'Network route: <code>ip route 10.2.0.0 255.255.0.0 192.168.1.2</code>',
+  'Default route: <code>ip route 0.0.0.0 0.0.0.0 203.0.113.1</code>',
+  'Host route: قناع <code>255.255.255.255</code> (/32).',
+  '<b>Floating static</b>: مسار احتياطي بـ AD أعلى: <code>ip route 0.0.0.0 0.0.0.0 10.0.0.2 200</code>.',
+  'IPv6: <code>ipv6 route ::/0 2001:db8::1</code> (ولا تنسى <code>ipv6 unicast-routing</code>).',
+  'مع Link-local كـ Next-hop لازم تحدد الواجهة: <code>ipv6 route ::/0 g0/0 fe80::1</code>.'],
+  tip:'Floating = AD أعلى من البروتوكول الديناميكي عشان يظهر بس لو سقط الأساسي.'},
+ {t:'OSPFv2 – منطقة واحدة',p:[
+  'Link-State، يستخدم خوارزمية <b>SPF (Dijkstra)</b>، AD = 110، Multicast <code>224.0.0.5</code> (كل الراوترات) و <code>224.0.0.6</code> (DR/BDR).',
+  '<b>Router ID</b>: يدوي ← أعلى Loopback ← أعلى واجهة فيزيائية Up.',
+  '<b>Cost</b> = Reference BW (100 Mbps) ÷ Interface BW. لذلك FastEthernet و GigE كلها = 1 افتراضياً (عدّل بـ <code>auto-cost reference-bandwidth</code>).',
+  'شروط الجيرة: نفس Area، نفس Hello/Dead (10/40 افتراضياً)، نفس Subnet، نفس Authentication، نفس MTU، Router ID مختلف.',
+  'الحالات: Down → Init → <b>2-Way</b> → ExStart → Exchange → Loading → <b>Full</b>.',
+  'شبكات Broadcast: انتخاب <b>DR/BDR</b>: أعلى Priority (افتراضي 1، و0 = لا يشارك)، ثم أعلى Router ID. الانتخاب غير استباقي (non-preemptive).',
+  'Point-to-Point: لا يوجد DR/BDR.',
+  'الإعداد: <code>router ospf 1</code> ثم <code>network 10.0.0.0 0.0.0.255 area 0</code> أو على الواجهة <code>ip ospf 1 area 0</code>.',
+  'التحقق: <code>show ip ospf neighbor</code> و <code>show ip ospf interface</code>.'],
+  tip:'DROTHERs فيما بينهم يوقفون عند حالة 2-Way، وهذا طبيعي مو مشكلة.'},
+ {t:'بروتوكولات FHRP',p:[
+  'الهدف: Default gateway احتياطي عبر <b>IP افتراضي</b> مشترك.',
+  '<b>HSRP</b> (سيسكو): Active/Standby، Virtual MAC <code>0000.0c07.acXX</code> (v1)، أعلى Priority (افتراضي 100) يصبح Active، الـ Preempt غير مفعّل افتراضياً.',
+  '<b>VRRP</b> (معيار مفتوح): Master/Backup.',
+  '<b>GLBP</b> (سيسكو): يدعم <b>Load balancing</b> فعلي (AVG و AVF).'],
+  tip:'مفتوح = VRRP، توزيع حمل = GLBP.'},
+],
+4:[
+ {t:'الـ NAT',p:[
+  '<b>Inside Local</b>: العنوان الخاص للجهاز الداخلي. <b>Inside Global</b>: العنوان العام الممثل له.',
+  '<b>Outside Global</b>: العنوان الحقيقي للجهاز الخارجي. <b>Outside Local</b>: كيف يظهر الخارجي للداخل.',
+  '<b>Static NAT</b>: واحد لواحد (للسيرفرات). <b>Dynamic NAT</b>: من Pool. <b>PAT (Overload)</b>: كثير لواحد باستخدام أرقام المنافذ.',
+  'الإعداد: <code>ip nat inside</code> / <code>ip nat outside</code> على الواجهات، ثم <code>ip nat inside source list 1 interface g0/1 overload</code>.',
+  'التحقق: <code>show ip nat translations</code>.'],
+  tip:'Local = كما يُرى من الداخل، Global = كما يُرى من الخارج.'},
+ {t:'DHCP و DNS و NTP',p:[
+  '<b>DHCP</b> (UDP 67 خادم / 68 عميل): <b>DORA</b> = Discover → Offer → Request → Ack.',
+  'لو الخادم في شبكة ثانية: <code>ip helper-address</code> على واجهة الراوتر (DHCP Relay).',
+  '<b>DNS</b> (UDP/TCP 53): يحول الأسماء لعناوين IP.',
+  '<b>NTP</b> (UDP 123): مزامنة الوقت. <b>Stratum</b> أقل = أدق (Stratum 1 مرتبط بساعة ذرية). <code>ntp server 10.1.1.1</code>.'],
+  tip:'الوقت الصحيح مهم للـ Logs والشهادات الرقمية.'},
+ {t:'SNMP و Syslog',p:[
+  '<b>SNMP</b>: Manager (NMS) و Agent على الجهاز و <b>MIB</b> (قاعدة المعلومات بشكل OID).',
+  'الرسائل: Get / GetNext / GetBulk / Set من المدير، و <b>Trap</b> (بدون تأكيد) و <b>Inform</b> (بتأكيد) من الـ Agent. UDP 161/162.',
+  '<b>SNMPv3</b> وحده يوفر مصادقة وتشفير. v1/v2c تستخدم Community strings نصية.',
+  '<b>Syslog</b> (UDP 514) المستويات: 0 Emergency • 1 Alert • 2 Critical • 3 Error • 4 Warning • 5 Notice • 6 Informational • 7 Debugging.',
+  'للحفظ: <b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce-cream <b>D</b>aily.',
+  'ضبط مستوى معين يرسل هذا المستوى وكل ما هو <b>أقل منه رقماً</b> (أخطر).'],
+  tip:'Trap = يرسلها الـ Agent من نفسه بدون طلب.'},
+ {t:'جودة الخدمة QoS',p:[
+  '<b>Classification</b>: تصنيف الحركة. <b>Marking</b>: وسمها (CoS في L2 بـ 3 bits، DSCP في L3 بـ 6 bits).',
+  'الصوت: <b>EF = DSCP 46</b>. الفيديو التفاعلي غالباً AF41.',
+  'متطلبات الصوت: Delay ≤ 150ms، Jitter ≤ 30ms، Loss ≤ 1%.',
+  '<b>Queuing</b>: LLQ يعطي أولوية صارمة للصوت. <b>Congestion avoidance</b>: WRED يسقط عشوائياً قبل الامتلاء.',
+  '<b>Policing</b>: يسقط/يعيد وسم الزائد. <b>Shaping</b>: يخزّن الزائد في Buffer ويؤخره.'],
+  tip:'Shaping = تأخير (Buffer)، Policing = إسقاط.'},
+ {t:'SSH و FTP/TFTP',p:[
+  'خطوات SSH: <code>hostname R1</code> → <code>ip domain-name lab.com</code> → <code>crypto key generate rsa</code> (768+ لـ v2) → <code>username admin secret ...</code> → <code>line vty 0 15</code> + <code>transport input ssh</code> + <code>login local</code>.',
+  '<b>FTP</b> (TCP 20/21): مصادقة، موثوق. <b>TFTP</b> (UDP 69): بسيط بدون مصادقة.',
+  'تستخدم لنسخ ملفات IOS والإعدادات: <code>copy running-config tftp:</code>.'],
+  tip:'<code>ip ssh version 2</code> لإجبار النسخة الآمنة.'},
+],
+5:[
+ {t:'مفاهيم أمنية أساسية',p:[
+  '<b>Vulnerability</b>: نقطة ضعف. <b>Threat</b>: خطر محتمل يستغلها. <b>Exploit</b>: الأداة/الطريقة الفعلية. <b>Mitigation</b>: الإجراء المضاد.',
+  'الهجمات: DoS/DDoS، Spoofing، Reflection/Amplification، <b>Phishing</b>، MITM، Reconnaissance، Malware (Virus/Worm/Trojan)، Social engineering، Password attacks.',
+  'برنامج أمني: توعية المستخدمين، التدريب، التحكم بالوصول الفيزيائي.'],
+  tip:'Worm ينتشر بنفسه، Virus يحتاج تدخل المستخدم، Trojan يتنكر كبرنامج مفيد.'},
+ {t:'كلمات المرور والمصادقة',p:[
+  '<code>enable secret</code> مشفر بقوة (Type 5/8/9) ويتغلب على <code>enable password</code>.',
+  '<code>service password-encryption</code>: تشفير ضعيف (Type 7) لكلمات السر النصية.',
+  '<b>MFA</b>: عاملين أو أكثر من فئات مختلفة: شيء تعرفه (كلمة سر) + شيء تملكه (رمز/جوال) + شيء أنت (بصمة).',
+  'بدائل كلمات المرور: الشهادات الرقمية، Biometrics.'],
+  tip:'كلمتي سر = عامل واحد مكرر، مو MFA!'},
+ {t:'AAA و RADIUS و TACACS+',p:[
+  '<b>Authentication</b> من أنت؟ • <b>Authorization</b> وش مسموح لك؟ • <b>Accounting</b> وش سويت؟',
+  '<b>RADIUS</b>: معيار مفتوح، UDP 1812/1813، يشفّر كلمة السر فقط، يدمج Authentication و Authorization.',
+  '<b>TACACS+</b>: سيسكو، <b>TCP 49</b>، يشفّر الحزمة كاملة، يفصل وظائف AAA الثلاث ← ممتاز لإدارة الأجهزة.',
+  '<b>802.1X</b>: Supplicant (العميل) ← Authenticator (السويتش/AP) ← Authentication Server (RADIUS).'],
+  tip:'إدارة أوامر الأجهزة = TACACS+، وصول المستخدمين للشبكة = RADIUS.'},
+ {t:'قوائم التحكم بالوصول ACLs',p:[
+  '<b>Standard</b> (1–99, 1300–1999): تفحص عنوان المصدر فقط ← ضعها <b>قرب الوجهة</b>.',
+  '<b>Extended</b> (100–199, 2000–2699): مصدر + وجهة + بروتوكول + منفذ ← ضعها <b>قرب المصدر</b>.',
+  'تُقرأ من فوق لتحت وأول تطابق يُطبّق. وفي النهاية دائماً <b>implicit deny any</b>.',
+  '<b>Wildcard mask</b> = 255.255.255.255 − Subnet mask. مثال: /24 ← <code>0.0.0.255</code>.',
+  '<code>host 10.1.1.1</code> = <code>0.0.0.0</code> ، و <code>any</code> = <code>255.255.255.255</code>.',
+  'التطبيق: <code>ip access-group 101 in</code> على الواجهة. ACL واحدة لكل واجهة/اتجاه/بروتوكول.'],
+  tip:'ACL فيها deny بس بدون permit = كل شي ممنوع بسبب الـ implicit deny.'},
+ {t:'أمن الطبقة الثانية',p:[
+  '<b>Port Security</b>: يحدد عدد عناوين MAC المسموحة. أوضاع المخالفة: <b>Shutdown</b> (الافتراضي، err-disabled)، <b>Restrict</b> (يسقط ويسجّل)، <b>Protect</b> (يسقط بصمت).',
+  '<code>switchport port-security mac-address sticky</code> يتعلم العناوين ويحفظها في الإعدادات.',
+  '<b>DHCP Snooping</b>: منافذ <b>Trusted</b> (نحو خادم DHCP الشرعي) و Untrusted (المستخدمين). يبني <b>Binding table</b> ويمنع خوادم DHCP المزيفة.',
+  '<b>Dynamic ARP Inspection</b>: يعتمد على Binding table الخاص بـ DHCP Snooping لمنع ARP Spoofing.'],
+  tip:'DAI بدون DHCP Snooping ما يشتغل (إلا مع ARP ACLs).'},
+ {t:'VPN وأمن اللاسلكي',p:[
+  '<b>Site-to-Site VPN</b>: بين موقعين عبر IPsec (دائم، بين الراوترات/الجدر النارية).',
+  '<b>Remote-access VPN</b>: للمستخدم الفردي (عميل مثل AnyConnect، TLS أو IPsec).',
+  'IPsec يوفر: Confidentiality، Integrity، Authentication، Anti-replay.',
+  'اللاسلكي: WEP ❌ • <b>WPA</b> (TKIP) • <b>WPA2</b> (AES-CCMP) • <b>WPA3</b> (GCMP و <b>SAE</b> بدل PSK).',
+  '<b>Personal</b> = PSK (كلمة سر مشتركة) • <b>Enterprise</b> = 802.1X/EAP مع RADIUS.'],
+  tip:'SAE في WPA3 يحمي من هجمات القاموس Offline.'},
+],
+6:[
+ {t:'الأتمتة وأثرها',p:[
+  'تقليل الأخطاء البشرية، تسريع النشر، توحيد الإعدادات، توفير التكلفة.',
+  '<b>Traditional</b>: كل جهاز يُدار لوحده عبر CLI. <b>Controller-based</b>: إدارة مركزية وسياسات.',
+  'الذكاء الاصطناعي (AI/ML) في الشبكات: كشف الشذوذ، التنبؤ بالأعطال، تحليل الأسباب. والـ Generative AI يساعد في كتابة الإعدادات والتوثيق.'],
+  tip:'الأتمتة لا تلغي المهندس، بل تخليه يركز على التصميم.'},
+ {t:'SDN والمستويات (Planes)',p:[
+  '<b>Data plane</b>: تمرير الحزم فعلياً. <b>Control plane</b>: اتخاذ القرار (OSPF، STP، ARP). <b>Management plane</b>: الإدارة (SSH، SNMP).',
+  'SDN يفصل الـ Control plane في <b>Controller</b> مركزي.',
+  '<b>Northbound API</b>: بين الـ Controller والتطبيقات (غالباً REST).',
+  '<b>Southbound API</b>: بين الـ Controller والأجهزة (OpenFlow، NETCONF، RESTCONF، OpFlex).',
+  '<b>Underlay</b>: الشبكة الفيزيائية. <b>Overlay</b>: الأنفاق المنطقية فوقها (VXLAN). <b>Fabric</b>: الاثنين معاً.',
+  '<b>Cisco Catalyst Center (DNA Center)</b>: Controller للشبكات المؤسسية، يدعم SD-Access و Intent-based networking.'],
+  tip:'North = فوق (التطبيقات)، South = تحت (الأجهزة).'},
+ {t:'REST APIs',p:[
+  'CRUD ↔ HTTP: Create = <b>POST</b> • Read = <b>GET</b> • Update = <b>PUT/PATCH</b> • Delete = <b>DELETE</b>.',
+  'رموز الحالة: <code>200</code> OK • <code>201</code> Created • <code>204</code> No Content • <code>400</code> Bad Request • <code>401</code> Unauthorized • <code>403</code> Forbidden • <code>404</code> Not Found • <code>500</code> Server Error.',
+  'REST: Stateless، Client-Server، Cacheable، Uniform interface.',
+  'المصادقة: Basic، API Key، Bearer Token، OAuth.'],
+  tip:'2xx نجاح، 4xx غلطك أنت (العميل)، 5xx غلط السيرفر.'},
+ {t:'أدوات إدارة الإعدادات',p:[
+  '<b>Ansible</b>: <b>Agentless</b>، Push، عبر SSH، ملفات <b>YAML</b> (Playbooks). مكتوب بـ Python.',
+  '<b>Puppet</b>: يحتاج Agent، Pull، Manifests بلغة Ruby-DSL.',
+  '<b>Chef</b>: يحتاج Agent، Pull، Recipes/Cookbooks بـ Ruby.',
+  '<b>Terraform</b>: Infrastructure as Code، لغة HCL، مثالي للسحابة.'],
+  tip:'Ansible هو الوحيد بدون Agent — سؤال كلاسيكي.'},
+ {t:'صيغة JSON',p:[
+  'Object بين <code>{ }</code> ، Array بين <code>[ ]</code> ، أزواج <code>"key": value</code> مفصولة بفواصل.',
+  'المفاتيح والنصوص دائماً بين <b>علامات تنصيص مزدوجة</b> " ".',
+  'الأنواع: String، Number، Boolean (<code>true/false</code>)، <code>null</code>، Object، Array.',
+  'مثال: <code>{"hostname": "R1", "vlans": [10, 20], "enabled": true}</code>',
+  'لا يُسمح بفاصلة بعد آخر عنصر، ولا بالتعليقات.'],
+  tip:'Single quotes في JSON = خطأ.'},
+],
+};
+
+const CARDS=[
+ [1,'Hub / Switch / Router','الطبقة 1 / الطبقة 2 / الطبقة 3'],
+ [1,'PDU لكل طبقة','L4 Segment • L3 Packet • L2 Frame • L1 Bits'],
+ [1,'RFC 1918','10.0.0.0/8 • 172.16.0.0/12 • 192.168.0.0/16'],
+ [1,'عدد الأجهزة في /26','2⁶ − 2 = 62 جهاز'],
+ [1,'Single-Mode Fiber','قلب رفيع، Laser، مسافات طويلة جداً'],
+ [1,'FE80::/10','IPv6 Link-Local'],
+ [1,'FC00::/7','IPv6 Unique Local (مثل الخاص)'],
+ [1,'FF00::/8','IPv6 Multicast'],
+ [1,'قنوات 2.4GHz غير المتداخلة','1 و 6 و 11'],
+ [1,'Late collisions','غالباً Duplex mismatch'],
+ [1,'APIPA','169.254.0.0/16 – فشل DHCP'],
+ [2,'Native VLAN','تمر عبر الـ Trunk بدون Tag'],
+ [2,'auto + auto في DTP','يبقى Access – لا Trunk'],
+ [2,'LACP modes','active / passive (معيار مفتوح)'],
+ [2,'PAgP modes','desirable / auto (سيسكو)'],
+ [2,'Root Bridge','أقل Bridge ID (Priority ثم MAC)'],
+ [2,'BPDU Guard','err-disable للمنفذ عند استقبال BPDU'],
+ [2,'PortFast','Forwarding فوري للمنافذ الطرفية'],
+ [2,'CAPWAP','نفق بين Lightweight AP و WLC'],
+ [2,'FlexConnect','وضع AP للفروع يحوّل محلياً'],
+ [2,'STP cost 1Gbps','4'],
+ [3,'AD: OSPF / EIGRP / Static','110 / 90 / 1'],
+ [3,'معيار اختيار المسار الأول','Longest Prefix Match'],
+ [3,'Floating static','مسار ثابت بـ AD أعلى كاحتياطي'],
+ [3,'OSPF Hello/Dead','10 / 40 ثانية (Broadcast & P2P)'],
+ [3,'انتخاب DR','أعلى Priority ثم أعلى Router ID'],
+ [3,'OSPF Router ID','يدوي ← أعلى Loopback ← أعلى واجهة Up'],
+ [3,'HSRP / VRRP / GLBP','سيسكو Active-Standby / مفتوح / توزيع حمل'],
+ [3,'Multicast OSPF','224.0.0.5 الكل • 224.0.0.6 DR/BDR'],
+ [4,'DORA','Discover → Offer → Request → Ack'],
+ [4,'ip helper-address','DHCP Relay لخادم في شبكة أخرى'],
+ [4,'PAT','NAT Overload – كثير لواحد بالمنافذ'],
+ [4,'Syslog 0..7','Emerg Alert Crit Err Warn Notice Info Debug'],
+ [4,'DSCP للصوت','EF = 46'],
+ [4,'SNMP Trap','رسالة من الـ Agent بدون طلب'],
+ [4,'Shaping vs Policing','Shaping يؤخر (Buffer) • Policing يسقط'],
+ [5,'ACL Standard','مصدر فقط – قرب الوجهة'],
+ [5,'ACL Extended','مصدر+وجهة+منفذ – قرب المصدر'],
+ [5,'Wildcard لـ /27','0.0.0.31'],
+ [5,'TACACS+','TCP 49 – يشفر الحزمة كاملة'],
+ [5,'RADIUS','UDP 1812/1813 – يشفر كلمة السر فقط'],
+ [5,'Port-security الافتراضي','Shutdown (err-disabled)'],
+ [5,'WPA3 Personal','SAE'],
+ [5,'DAI يعتمد على','DHCP Snooping Binding Table'],
+ [6,'Ansible','Agentless • Push • YAML • SSH'],
+ [6,'Puppet / Chef','Agent • Pull • Ruby'],
+ [6,'Northbound API','Controller ↔ التطبيقات (REST)'],
+ [6,'Southbound API','Controller ↔ الأجهزة (OpenFlow, NETCONF)'],
+ [6,'POST / GET / PUT / DELETE','Create / Read / Update / Delete'],
+ [6,'HTTP 401 vs 403','غير مصادق • مصادق لكن ممنوع'],
+];
+
+const QS=[
+ {d:1,q:'أي طبقة في نموذج OSI مسؤولة عن العنونة المنطقية واختيار المسار؟',o:['Network','Data Link','Transport','Session'],a:0,e:'الطبقة الثالثة Network تتعامل مع عناوين IP والتوجيه.'},
+ {d:1,q:'كم عدد العناوين القابلة للاستخدام في شبكة <code>/27</code>؟',o:['30','32','62','14'],a:0,e:'5 bits للمضيف ← 2⁵ − 2 = 30.'},
+ {d:1,q:'أي نطاق من التالي هو نطاق خاص حسب RFC 1918؟',o:['172.16.0.0/12','172.32.0.0/12','192.169.0.0/16','11.0.0.0/8'],a:0,e:'النطاق الخاص من 172.16.0.0 إلى 172.31.255.255.'},
+ {d:1,q:'أي نوع ألياف يستخدم Laser ويناسب المسافات الطويلة جداً؟',o:['Single-mode','Multimode','Cat6','Coaxial'],a:0,e:'SMF قلبه رفيع ويحمل شعاع ضوئي واحد لمسافات كيلومترات.'},
+ {d:1,q:'ما البادئة الخاصة بعناوين IPv6 Link-Local؟',o:['FE80::/10','FC00::/7','FF00::/8','2000::/3'],a:0,e:'Link-local تبدأ بـ FE80 وتتولد تلقائياً.'},
+ {d:1,q:'ما الترتيب الصحيح لـ TCP 3-Way Handshake؟',o:['SYN → SYN-ACK → ACK','SYN → ACK → FIN','ACK → SYN → SYN-ACK','SYN → FIN → ACK'],a:0,e:'العميل يرسل SYN، السيرفر يرد SYN-ACK، العميل يؤكد بـ ACK.'},
+ {d:1,q:'أي بروتوكول من التالي يعتمد على UDP؟',o:['TFTP','SSH','HTTP','FTP'],a:0,e:'TFTP يعمل على UDP 69، والباقي على TCP.'},
+ {d:1,q:'ما الاختصار الصحيح لـ <code>2001:0DB8:0000:0000:0000:FF00:0042:8329</code>؟',o:['2001:DB8::FF00:42:8329','2001:DB8::FF00::42:8329','2001:DB8:0:0:FF00:42:8329::','2001:0DB8::FF:42:8329'],a:0,e:':: مرة وحدة فقط مع حذف الأصفار البادئة.'},
+ {d:1,q:'ما القنوات غير المتداخلة في نطاق 2.4GHz؟',o:['1, 6, 11','1, 5, 10','2, 7, 12','1, 4, 8'],a:0,e:'القنوات 1 و 6 و 11 هي الوحيدة غير المتداخلة.'},
+ {d:1,q:'ماذا يفعل السويتش بإطار عنوان MAC الوجهة فيه غير موجود بالجدول؟',o:['Flood لكل المنافذ في نفس VLAN ما عدا المصدر','يسقطه','يرسله للراوتر','يرسله لـ VLAN 1 فقط'],a:0,e:'Unknown unicast يُعمل له Flood.'},
+ {d:1,q:'ما المقصود بـ Type 1 Hypervisor؟',o:['يعمل مباشرة على العتاد Bare-metal','يعمل فوق نظام تشغيل','حاوية Container','جدول توجيه افتراضي VRF'],a:0,e:'مثل VMware ESXi.'},
+ {d:1,q:'أي معمارية مناسبة لداتا سنتر بحركة East-West كثيفة؟',o:['Spine-Leaf','Three-Tier','SOHO','Hub-and-Spoke WAN'],a:0,e:'Spine-Leaf يعطي عدد قفزات ثابت بين أي جهازين.'},
+ {d:1,q:'ما السبب الأكثر شيوعاً لظهور Late collisions على الواجهة؟',o:['Duplex mismatch','VLAN خاطئة','تعارض IP','فشل DNS'],a:0,e:'طرف Half وطرف Full Duplex.'},
+ {d:1,q:'ما قناع الشبكة المكافئ لـ <code>/26</code>؟',o:['255.255.255.192','255.255.255.224','255.255.255.128','255.255.255.240'],a:0,e:'26 bit = 255.255.255.11000000 = 192.'},
+ {d:1,q:'ما عنوان الشبكة للمضيف <code>192.168.10.77/28</code>؟',o:['192.168.10.64','192.168.10.72','192.168.10.48','192.168.10.80'],a:0,e:'Block size 16: الشبكات 64, 80... و 77 يقع في 64.'},
+ {d:2,q:'أي بروتوكول معياري مفتوح لتجميع EtherChannel؟',o:['LACP','PAgP','DTP','VTP'],a:0,e:'LACP هو IEEE 802.3ad.'},
+ {d:2,q:'أي تركيبة من أوضاع LACP تكوّن EtherChannel بنجاح؟',o:['active / passive','passive / passive','auto / auto','on / active'],a:0,e:'لازم طرف واحد على الأقل active.'},
+ {d:2,q:'كيف يتم اختيار الـ Root Bridge في STP؟',o:['أقل Bridge ID','أعلى Bridge ID','أعلى عنوان IP','أقل Port cost'],a:0,e:'Priority أولاً ثم أقل MAC عند التعادل.'},
+ {d:2,q:'ما الذي يميّز Native VLAN في 802.1Q؟',o:['تمر بدون Tag','تُوسَم دائماً','محظورة على الـ Trunk','للصوت فقط'],a:0,e:'إطارات الـ Native VLAN غير موسومة.'},
+ {d:2,q:'ما وظيفة BPDU Guard؟',o:['يحوّل المنفذ إلى err-disabled عند استقبال BPDU','يجعل المنفذ Root port','يسرّع التقارب فقط','يمنع الـ Broadcast'],a:0,e:'يحمي منافذ PortFast من توصيل سويتش غير مصرح.'},
+ {d:2,q:'CDP خاص بسيسكو، ما البروتوكول المعياري المكافئ له؟',o:['LLDP','LACP','STP','NTP'],a:0,e:'LLDP = IEEE 802.1AB.'},
+ {d:2,q:'ما البروتوكول المستخدم بين Lightweight AP و WLC؟',o:['CAPWAP','HSRP','SNMP','GRE'],a:0,e:'CAPWAP يبني نفق تحكم وبيانات.'},
+ {d:2,q:'أي وضع AP يسمح بتحويل الحركة محلياً في الفرع حتى لو انقطع الاتصال بـ WLC؟',o:['FlexConnect','Monitor','Sniffer','Local'],a:0,e:'FlexConnect مصمم للفروع عبر WAN.'},
+ {d:2,q:'قيمة STP Bridge Priority يجب أن تكون من مضاعفات:',o:['4096','1024','256','8192'],a:0,e:'لأن 12 bit محجوزة لـ Extended System ID.'},
+ {d:2,q:'في RSTP، أي دور منفذ يمثل بديلاً جاهزاً للـ Root port؟',o:['Alternate','Designated','Backup','Disabled'],a:0,e:'Alternate = مسار بديل للـ Root. Backup = بديل لـ Designated على نفس الـ Segment.'},
+ {d:2,q:'منفذان متصلان، كلاهما <code>dynamic auto</code>. ما النتيجة؟',o:['يبقيان Access','يصبحان Trunk','err-disabled','EtherChannel'],a:0,e:'لا أحد يبادر بالتفاوض.'},
+ {d:2,q:'أي أمر يضبط VLAN 20 كـ Voice VLAN على منفذ Access؟',o:['switchport voice vlan 20','switchport access vlan 20 voice','vlan voice 20','switchport trunk voice 20'],a:0,e:'الأمر الصحيح switchport voice vlan.'},
+ {d:2,q:'أي وسيلة إدارة عن بعد تشفّر الجلسة؟',o:['SSH','Telnet','HTTP','TFTP'],a:0,e:'SSH على TCP 22 مشفر بالكامل.'},
+ {d:3,q:'ما قيمة Administrative Distance لـ OSPF؟',o:['110','90','120','1'],a:0,e:'EIGRP 90، RIP 120، Static 1.'},
+ {d:3,q:'الراوتر لديه المسارات التالية، أيها يُستخدم للوصول إلى <code>10.1.1.5</code>؟',o:['10.1.1.0/24','10.1.0.0/16','10.0.0.0/8','0.0.0.0/0'],a:0,e:'Longest prefix match.'},
+ {d:3,q:'ما هو الـ Floating Static Route؟',o:['مسار ثابت بـ AD أعلى يعمل كاحتياطي','مسار افتراضي','مسار لمضيف واحد','مسار تعلمه الراوتر ديناميكياً'],a:0,e:'يظهر في الجدول فقط عند سقوط المسار الأساسي.'},
+ {d:3,q:'كيف يُنتخب الـ DR في OSPF؟',o:['أعلى Priority ثم أعلى Router ID','أقل Priority ثم أقل Router ID','أقل Router ID فقط','أعلى Cost'],a:0,e:'Priority 0 تعني عدم المشاركة.'},
+ {d:3,q:'ما مؤقتات Hello/Dead الافتراضية في OSPF على شبكات Ethernet؟',o:['10 / 40','30 / 120','5 / 15','3 / 10'],a:0,e:'NBMA تستخدم 30/120.'},
+ {d:3,q:'لم يُضبط Router ID يدوياً ولا توجد Loopback. ما الذي يُستخدم؟',o:['أعلى IP لواجهة فيزيائية Up','أقل IP','عنوان MAC','0.0.0.0'],a:0,e:'الترتيب: يدوي ← Loopback ← فيزيائية.'},
+ {d:3,q:'ما الحالة النهائية لجارين OSPF متجاورين بالكامل؟',o:['Full','2-Way','Exchange','Loading'],a:0,e:'Full تعني تزامن الـ LSDB.'},
+ {d:3,q:'مع Reference bandwidth الافتراضي، ما تكلفة OSPF لواجهة GigabitEthernet؟',o:['1','10','4','100'],a:0,e:'100 ÷ 1000 أقل من 1 فتُقرّب إلى 1.'},
+ {d:3,q:'ما الكود في جدول التوجيه لشبكة متصلة مباشرة؟',o:['C','S','O','D'],a:0,e:'C = Connected و L = Local /32.'},
+ {d:3,q:'أي أمر يضيف Default route في IPv4؟',o:['ip route 0.0.0.0 0.0.0.0 10.0.0.1','ip default-route 10.0.0.1','route add default','ip route 0.0.0.0 255.255.255.255 10.0.0.1'],a:0,e:'الشبكة والقناع كلها أصفار.'},
+ {d:3,q:'أي FHRP معيار مفتوح وليس خاصاً بسيسكو؟',o:['VRRP','HSRP','GLBP','CDP'],a:0,e:'VRRP = RFC 5798.'},
+ {d:3,q:'أي FHRP يوفر Load balancing بشكل أصلي؟',o:['GLBP','HSRP','VRRP','RSTP'],a:0,e:'GLBP يوزع عبر عدة Virtual MACs.'},
+ {d:3,q:'الراوتر تعلّم نفس الـ Prefix من EIGRP و OSPF. أيهما يُثبَّت؟',o:['EIGRP لأن AD أقل (90)','OSPF لأن AD أقل','الاثنين معاً','حسب الـ Metric'],a:0,e:'المقارنة بين بروتوكولين تكون بالـ AD.'},
+ {d:3,q:'أي من التالي يجب أن يتطابق لتكوين OSPF Adjacency؟',o:['Area ID و Hello/Dead timers','Router ID','Priority','Hostname'],a:0,e:'Router ID يجب أن يكون مختلفاً.'},
+ {d:4,q:'PAT يُعرف أيضاً باسم:',o:['NAT Overload','Static NAT','Dynamic NAT','NAT64'],a:0,e:'كلمة overload في الأمر تفعّل PAT.'},
+ {d:4,q:'ما المقصود بـ Inside Global؟',o:['العنوان العام الذي يمثل الجهاز الداخلي','العنوان الخاص للجهاز الداخلي','عنوان الخادم الخارجي','عنوان البوابة الافتراضية'],a:0,e:'هو العنوان الذي يراه العالم الخارجي.'},
+ {d:4,q:'ما الترتيب الصحيح لرسائل DHCP؟',o:['Discover, Offer, Request, Ack','Request, Offer, Discover, Ack','Discover, Request, Offer, Ack','Offer, Discover, Ack, Request'],a:0,e:'DORA.'},
+ {d:4,q:'أي أمر يجعل الراوتر يمرر طلبات DHCP لخادم في شبكة أخرى؟',o:['ip helper-address','ip dhcp relay','dhcp forward','ip relay-agent'],a:0,e:'يُطبق على الواجهة المتصلة بالعملاء.'},
+ {d:4,q:'ما اسم مستوى Syslog رقم 4؟',o:['Warning','Error','Notice','Critical'],a:0,e:'3 Error، 4 Warning، 5 Notice.'},
+ {d:4,q:'أي إصدار SNMP يوفر المصادقة والتشفير؟',o:['SNMPv3','SNMPv1','SNMPv2c','كل الإصدارات'],a:0,e:'v3 مع authPriv.'},
+ {d:4,q:'ما قيمة DSCP الموصى بها لحركة الصوت؟',o:['EF (46)','AF41','CS0','AF11'],a:0,e:'Expedited Forwarding.'},
+ {d:4,q:'ما الفرق بين Shaping و Policing؟',o:['Shaping يخزن الزائد ويؤخره، Policing يسقطه أو يعيد وسمه','Policing يخزن و Shaping يسقط','لا فرق بينهما','كلاهما يسقط الحركة'],a:0,e:'Shaping يسبب Delay، Policing يسبب Loss.'},
+ {d:4,q:'أي مصدر NTP أدق؟',o:['Stratum 1','Stratum 3','Stratum 10','Stratum 16'],a:0,e:'رقم أقل = أقرب للساعة المرجعية. 16 = غير متزامن.'},
+ {d:4,q:'أي بروتوكول نقل ملفات يعمل على UDP 69 بدون مصادقة؟',o:['TFTP','FTP','SFTP','SCP'],a:0,e:'Trivial FTP.'},
+ {d:4,q:'أي رسالة SNMP يرسلها الـ Agent بدون طلب ودون انتظار تأكيد؟',o:['Trap','Get','Set','Inform'],a:0,e:'Inform مثلها لكن تنتظر تأكيد.'},
+ {d:5,q:'أين يُفضّل وضع Standard ACL؟',o:['أقرب ما يمكن للوجهة','أقرب ما يمكن للمصدر','على واجهة WAN دائماً','لا يهم'],a:0,e:'لأنها تفحص المصدر فقط فقد تمنع حركة مشروعة لو وُضعت قرب المصدر.'},
+ {d:5,q:'ما الـ Wildcard mask المقابل لـ <code>255.255.255.240</code>؟',o:['0.0.0.15','0.0.0.16','0.0.0.240','255.255.255.15'],a:0,e:'255 − 240 = 15.'},
+ {d:5,q:'ماذا يحدث لحزمة لا تطابق أي سطر في ACL؟',o:['تُرفض بسبب implicit deny','تُقبل','تُسجَّل فقط','تُعاد للمرسل'],a:0,e:'كل ACL تنتهي بـ deny any ضمنياً.'},
+ {d:5,q:'ما وضع المخالفة الافتراضي في Port Security؟',o:['Shutdown','Restrict','Protect','Disable'],a:0,e:'المنفذ يتحول إلى err-disabled.'},
+ {d:5,q:'Dynamic ARP Inspection يعتمد على:',o:['جدول DHCP Snooping Binding','جدول CDP','جدول MAC فقط','جدول التوجيه'],a:0,e:'يتحقق من تطابق IP-MAC.'},
+ {d:5,q:'ما الذي يميز TACACS+ عن RADIUS؟',o:['يعمل على TCP 49 ويشفر الحزمة كاملة','يعمل على UDP ويشفر كلمة السر فقط','معيار مفتوح','لا يدعم Authorization'],a:0,e:'TACACS+ يفصل وظائف AAA.'},
+ {d:5,q:'ما الآلية التي يستخدمها WPA3 Personal؟',o:['SAE','PSK مع TKIP','WEP','802.1X فقط'],a:0,e:'Simultaneous Authentication of Equals.'},
+ {d:5,q:'رسالة بريد مزيفة تطلب من الموظف إدخال كلمة سره في موقع وهمي. ما نوع الهجوم؟',o:['Phishing','DDoS','MAC Flooding','ARP Spoofing'],a:0,e:'هندسة اجتماعية عبر البريد.'},
+ {d:5,q:'أي مما يلي يعتبر MFA؟',o:['كلمة سر + رمز يصل للجوال','كلمتي سر مختلفتين','PIN + كلمة سر','سؤال أمان + كلمة سر'],a:0,e:'لازم فئات مختلفة: شيء تعرفه + شيء تملكه.'},
+ {d:5,q:'أي أمر يشفّر كلمات السر النصية في الإعدادات بتشفير Type 7 الضعيف؟',o:['service password-encryption','enable secret','crypto key generate rsa','login local'],a:0,e:'يمنع النظر العابر فقط، ويمكن كسره بسهولة.'},
+ {d:5,q:'في DHCP Snooping، أي المنافذ تُضبط كـ Trusted؟',o:['المتصلة بخادم DHCP الشرعي أو الـ Uplinks','منافذ المستخدمين','كل المنافذ','لا شيء'],a:0,e:'الافتراضي: كل المنافذ Untrusted.'},
+ {d:6,q:'ما HTTP verb المستخدم لإنشاء مورد جديد في REST API؟',o:['POST','GET','DELETE','HEAD'],a:0,e:'POST = Create.'},
+ {d:6,q:'أي عبارة صحيحة عن Ansible؟',o:['Agentless ويستخدم SSH وملفات YAML','يحتاج Agent على كل جهاز','يستخدم Ruby Manifests','يعمل بنموذج Pull'],a:0,e:'Ansible = Push + Agentless.'},
+ {d:6,q:'الـ Northbound API في SDN تربط بين:',o:['الـ Controller والتطبيقات','الـ Controller والأجهزة','السويتشات ببعضها','الراوتر والإنترنت'],a:0,e:'Southbound هي نحو الأجهزة.'},
+ {d:6,q:'ما مسؤولية الـ Control Plane؟',o:['بناء جداول التوجيه عبر بروتوكولات مثل OSPF','تمرير الحزم فعلياً','جلسات SSH للإدارة','تشفير البيانات'],a:0,e:'تمرير الحزم = Data plane، SSH = Management plane.'},
+ {d:6,q:'أي من التالي JSON صحيح؟',o:['{"vlan": 10, "name": "Sales"}',"{'vlan': 10, 'name': 'Sales'}",'{vlan = 10, name = Sales}','[vlan: 10, name: Sales]'],a:0,e:'المفاتيح والنصوص بعلامات تنصيص مزدوجة.'},
+ {d:6,q:'ماذا يعني رمز الحالة HTTP 404؟',o:['Not Found','Unauthorized','Created','Internal Server Error'],a:0,e:'المورد غير موجود.'},
+ {d:6,q:'ما الذي يجمع Puppet و Chef؟',o:['كلاهما يعتمد Agent ونموذج Pull','كلاهما Agentless','كلاهما يستخدم YAML','كلاهما يعمل عبر SNMP'],a:0,e:'ويستخدمان Ruby.'},
+ {d:6,q:'أي مما يلي أمثلة على Southbound APIs؟',o:['OpenFlow و NETCONF','REST نحو التطبيقات','JSON و YAML','Python و Bash'],a:0,e:'هذه بروتوكولات تتحدث مع الأجهزة.'},
+ {d:6,q:'ما المقصود بالـ Overlay في SD-Access؟',o:['شبكة منطقية من الأنفاق (VXLAN) فوق الشبكة الفيزيائية','الكابلات والسويتشات الفيزيائية','لوحة تحكم الـ Controller','بروتوكول توجيه'],a:0,e:'Underlay = الفيزيائية.'},
+];
+
+/* ================ QUICK-FIRE POOLS ================ */
+const OSI_ITEMS=[['HTTP',7],['DNS',7],['SSH',7],['DHCP',7],['FTP',7],['SMTP',7],['JPEG',6],['ASCII',6],['تشفير/ضغط البيانات',6],['إدارة الجلسات',5],['NetBIOS',5],['TCP',4],['UDP',4],['Segment',4],['أرقام المنافذ Ports',4],['IP',3],['Router',3],['Packet',3],['ICMP',3],['OSPF',3],['Switch',2],['MAC Address',2],['Frame',2],['Ethernet / 802.1Q',2],['NIC',2],['Hub',1],['Bits',1],['Cable / Fiber',1],['Repeater',1],['RJ-45',1]];
+const LAYER_NAMES={7:'Application',6:'Presentation',5:'Session',4:'Transport',3:'Network',2:'Data Link',1:'Physical'};
+const LAYER_COL={7:'#ef4444',6:'#f97316',5:'#f59e0b',4:'#10b981',3:'#06b6d4',2:'#6366f1',1:'#a855f7'};
+const PORTS=[['FTP','20/21'],['SSH','22'],['Telnet','23'],['SMTP','25'],['TACACS+','49'],['DNS','53'],['DHCP','67/68'],['TFTP','69'],['HTTP','80'],['POP3','110'],['NTP','123'],['IMAP','143'],['SNMP','161/162'],['BGP','179'],['HTTPS','443'],['Syslog','514'],['RADIUS','1812/1813'],['RDP','3389']];
+const ADS=[['Connected','0'],['Static','1'],['eBGP','20'],['EIGRP (Internal)','90'],['OSPF','110'],['IS-IS','115'],['RIP','120'],['EIGRP (External)','170'],['iBGP','200'],['Unknown / Unusable','255']];
+const SYSLOG=[['Emergency','0'],['Alert','1'],['Critical','2'],['Error','3'],['Warning','4'],['Notice','5'],['Informational','6'],['Debugging','7']];
+const HTTPC=[['200','OK'],['201','Created'],['204','No Content'],['400','Bad Request'],['401','Unauthorized'],['403','Forbidden'],['404','Not Found'],['500','Internal Server Error']];
+
+const LABS=[
+ {id:'subnet',icon:'🧮',name:'تحدي الـ Subnetting',desc:'عنوان عشوائي… أوجد الشبكة والبث والمدى',col:'#6366f1'},
+ {id:'binary',icon:'💻',name:'سباق الـ Binary',desc:'حوّل أكبر عدد من الأرقام خلال 60 ثانية',col:'#8b5cf6'},
+ {id:'root',icon:'👑',name:'انتخاب Root Bridge',desc:'مين يفوز في انتخابات STP؟',col:'#06b6d4'},
+ {id:'osi',icon:'🍰',name:'صنّف على طبقات OSI',desc:'كل بروتوكول/جهاز في طبقته الصحيحة',col:'#ef4444'},
+ {id:'ports',icon:'🚪',name:'أرقام المنافذ',desc:'Telnet؟ NTP؟ Syslog؟ اختبر ذاكرتك',col:'#10b981'},
+ {id:'ad',icon:'⚖️',name:'Administrative Distance',desc:'قيمة AD لكل مصدر توجيه',col:'#f59e0b'},
+ {id:'syslog',icon:'📜',name:'مستويات Syslog',desc:'من Emergency إلى Debugging',col:'#f97316'},
+ {id:'wild',icon:'🎭',name:'الـ Wildcard Masks',desc:'حوّل قناع الشبكة إلى Wildcard',col:'#ec4899'},
+ {id:'http',icon:'🌍',name:'رموز HTTP',desc:'200، 401، 404… وش معناها؟',col:'#a855f7'},
+];
+
+const LEVELS=['مبتدئ شبكات 🐣','مستكشف الحزم 📦','صديق الكابلات 🔌','سيد السويتشات 🔀','فارس الراوترات 🧭','خبير OSPF 🛰️','حارس الأمن 🛡️','ساحر الأتمتة 🤖','أسطورة CCNA 🏆'];
+const BADGES=[
+ {id:'l1',i:'📖',n:'أول درس',c:s=>cnt(s.lessons)>=1},
+ {id:'lall',i:'🎓',n:'أنهيت كل الدروس',c:s=>cnt(s.lessons)>=TOTAL_LESSONS},
+ {id:'q1',i:'📝',n:'أول اختبار',c:s=>s.quiz.taken>=1},
+ {id:'qace',i:'🏆',n:'علامة كاملة',c:s=>s.quiz.perfect},
+ {id:'sub10',i:'🧮',n:'10 Subnetting صح',c:s=>(s.subOK||0)>=10},
+ {id:'c20',i:'🃏',n:'حفظت 20 بطاقة',c:s=>cnt(s.cards)>=20},
+ {id:'st3',i:'🔥',n:'3 أيام متتالية',c:s=>s.streak>=3},
+ {id:'xp500',i:'⚡',n:'500 XP',c:s=>s.xp>=500},
+ {id:'xp2000',i:'💎',n:'2000 XP',c:s=>s.xp>=2000},
+ {id:'labs',i:'🧪',n:'جرّبت كل المختبرات',c:s=>LABS.every(l=>s.labs[l.id]!==undefined)},
+ {id:'bin',i:'💻',n:'10+ في سباق Binary',c:s=>(s.labs.binary||0)>=10},
+ {id:'root5',i:'👑',n:'5 انتخابات صحيحة',c:s=>(s.rootOK||0)>=5},
+];
+
+/* ========================= STATE ========================= */
+const TOTAL_LESSONS=Object.values(LESSONS).reduce((a,b)=>a+b.length,0);
+function cnt(o){return Object.keys(o||{}).length}
+const S=(()=>{let d={xp:0,lessons:{},cards:{},quiz:{taken:0,best:0,perfect:false,ans:0,ok:0},labs:{},badges:[],streak:0,last:'',qotd:'',subOK:0,rootOK:0};
+ try{const s=JSON.parse(localStorage.getItem('ccna_ar_v1'));if(s)d=Object.assign(d,s)}catch(e){}return d})();
+function save(){try{localStorage.setItem('ccna_ar_v1',JSON.stringify(S))}catch(e){}}
+(function streak(){const t=new Date().toDateString();if(S.last!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=(S.last===y)?S.streak+1:1;S.last=t;save()}})();
+
+/* ========================= UTILS ========================= */
+const $=s=>document.querySelector(s);
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dom=id=>DOMAINS.find(d=>d.id==id);
+let timers=[];function clearTimers(){timers.forEach(clearInterval);timers=[]}
+function toast(msg,col='#10b981'){const t=document.createElement('div');t.className='toast';t.style.background=col;t.style.color='#fff';t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function confetti(n=70){const c=['#6366f1','#06b6d4','#f59e0b','#10b981','#ef4444','#a855f7','#ec4899'];for(let i=0;i<n;i++){const e=document.createElement('div');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+function lvl(){return Math.floor(S.xp/150)}
+function addXP(n,msg){const before=lvl();S.xp+=n;toast(`+${n} XP ${msg?'• '+msg:''}`);if(lvl()>before){setTimeout(()=>{confetti(120);toast(`🎉 مستوى جديد: ${LEVELS[Math.min(lvl(),LEVELS.length-1)]}`,'#6366f1')},700)}checkBadges();save();header()}
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges.includes(b.id)&&b.c(S)){S.badges.push(b.id);setTimeout(()=>{confetti(50);toast(`🏅 وسام جديد: ${b.i} ${b.n}`,'#f59e0b')},1200)}});save()}
+function header(){const l=lvl();$('#lvlName').textContent=`Lv.${l+1} • ${LEVELS[Math.min(l,LEVELS.length-1)]}`;const p=S.xp%150;$('#xpTxt').textContent=`${p}/150 XP`;$('#xpBar').style.width=(p/150*100)+'%';$('#streak').textContent=S.streak;$('#xpTotal').textContent=S.xp}
+function ring(pct,col,size=64,label){const r=size/2-6,C=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size/4.5}" font-weight="800" fill="currentColor">${label??Math.round(pct)+'%'}</text></svg>`}
+function domProg(id){const L=LESSONS[id];return L.filter((_,i)=>S.lessons[id+'-'+i]).length/L.length*100}
+
+/* ========================= TABS ========================= */
+const TABS=[['home','🏠 الرئيسية'],['lessons','📚 الدروس'],['cards','🃏 البطاقات'],['labs','🧪 المختبرات'],['quiz','📝 الاختبار'],['cheat','⚡ الملخص السريع']];
+let tab='home';
+function nav(t,arg){tab=t;clearTimers();$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tabbtn ${k===t?'on':''}" onclick="nav('${k}')">${n}</button>`).join('');
+ ({home:renderHome,lessons:renderLessons,cards:renderCards,labs:renderLabs,quiz:renderQuiz,cheat:renderCheat})[t](arg);window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ========================= HOME ========================= */
+function renderHome(){
+ const today=new Date();const qi=(today.getFullYear()*372+today.getMonth()*31+today.getDate())%QS.length;const q=QS[qi];
+ const done=cnt(S.lessons);const acc=S.quiz.ans?Math.round(S.quiz.ok/S.quiz.ans*100):0;
+ $('#app').innerHTML=`
+ <section class="grad rounded-3xl p-5 sm:p-8 relative overflow-hidden pop">
+  <div class="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-white/10"></div>
+  <div class="absolute left-24 -bottom-16 w-40 h-40 rounded-full bg-white/10"></div>
+  <div class="relative flex flex-col sm:flex-row sm:items-center gap-5">
+   <div class="flex-1">
+    <div class="text-sm opacity-90">أهلاً بك يا بطل الشبكات 👋</div>
+    <h1 class="text-2xl sm:text-4xl font-extrabold mt-1 leading-tight">جاهز تكسر امتحان CCNA؟</h1>
+    <p class="opacity-90 mt-2 max-w-xl text-sm sm:text-base">مراجعة شاملة لـ <b>6 مجالات</b> في امتحان <span class="ltr">200-301</span>: دروس مركزة، بطاقات، مختبرات تفاعلية، وبنك أسئلة. اجمع النقاط، ارفع مستواك، واجمع الأوسمة!</p>
+    <div class="flex flex-wrap gap-2 mt-4">
+     <button class="bg-white text-indigo-700 font-bold px-5 py-2.5 rounded-xl hover:scale-105 transition" onclick="nav('lessons')">ابدأ المراجعة 🚀</button>
+     <button class="bg-white/15 border border-white/40 font-bold px-5 py-2.5 rounded-xl hover:bg-white/25 transition" onclick="nav('quiz')">اختبر نفسك 📝</button>
+    </div>
+   </div>
+   <div class="text-7xl sm:text-8xl floaty select-none text-center">🧑‍💻</div>
+  </div>
+ </section>
+
+ <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+  ${[['📚','الدروس المنجزة',`${done}/${TOTAL_LESSONS}`],['🃏','بطاقات محفوظة',`${cnt(S.cards)}/${CARDS.length}`],['🎯','دقة الإجابات',acc+'%'],['🏅','الأوسمة',`${S.badges.length}/${BADGES.length}`]].map(([i,n,v])=>`
+  <div class="card p-4 pop"><div class="text-2xl">${i}</div><div class="text-xs muted mt-1">${n}</div><div class="text-xl font-extrabold mono">${v}</div></div>`).join('')}
+ </section>
+
+ <h2 class="text-lg font-extrabold mt-7 mb-3">🗺️ خريطة الامتحان</h2>
+ <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+  ${DOMAINS.map(d=>`
+  <button onclick="nav('lessons',${d.id})" class="card p-4 flex items-center gap-4 text-right hover:-translate-y-1 transition group" style="border-top:4px solid ${d.c}">
+   <div style="color:${d.c}">${ring(domProg(d.id),d.c,62)}</div>
+   <div class="flex-1 min-w-0">
+    <div class="text-2xl">${d.icon}</div>
+    <div class="font-bold">${d.name}</div>
+    <div class="text-xs muted ltr">${d.en}</div>
+   </div>
+   <div class="text-center"><div class="text-xl font-extrabold" style="color:${d.c}">${d.w}%</div><div class="text-[12px] muted">من الامتحان</div></div>
+  </button>`).join('')}
+ </section>
+
+ <section class="grid lg:grid-cols-2 gap-4 mt-7">
+  <div class="card p-5">
+   <div class="flex items-center justify-between mb-3"><h2 class="font-extrabold">☀️ سؤال اليوم</h2><span class="text-xs px-2 py-1 rounded-full" style="background:${dom(q.d).c}22;color:${dom(q.d).c}">${dom(q.d).name}</span></div>
+   <div class="font-semibold mb-3">${q.q}</div>
+   <div id="qotd" class="space-y-2">${S.qotd===today.toDateString()?`<div class="text-sm p-3 rounded-xl" style="background:#10b98122">✅ جاوبت سؤال اليوم! الجواب: <b>${q.o[q.a]}</b><br><span class="muted">${q.e}</span></div>`:
+    shuffle(q.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class="opt" onclick="answerQotd(this,${i},${q.a},${qi})">${o}</button>`).join('')}</div>
+  </div>
+  <div class="card p-5">
+   <h2 class="font-extrabold mb-3">🏅 الأوسمة</h2>
+   <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+    ${BADGES.map(b=>{const on=S.badges.includes(b.id);return `<div class="rounded-xl p-2 text-center border border-[var(--border)] ${on?'':'opacity-35 grayscale'}" title="${b.n}"><div class="text-2xl">${b.i}</div><div class="text-[12px] leading-tight mt-1">${b.n}</div></div>`}).join('')}
+   </div>
+  </div>
+ </section>
+
+ <section class="card p-5 mt-4">
+  <h2 class="font-extrabold mb-2">🧠 خطة مذاكرة مقترحة</h2>
+  <div class="grid sm:grid-cols-4 gap-3 text-sm">
+   ${[['1','اقرأ الدرس','افتح المجال واقرأ النقاط والنصيحة الذهبية'],['2','احفظ بالبطاقات','قلّب البطاقات وعلّم اللي تعرفه'],['3','طبّق بالمختبر','Subnetting و STP والمنافذ لين تصير تلقائية'],['4','اختبر نفسك','وضع الامتحان المؤقت لمحاكاة الضغط الحقيقي']].map(([n,t,d])=>`
+   <div class="flex gap-3"><div class="grad w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-bold">${n}</div><div><div class="font-bold">${t}</div><div class="muted text-xs">${d}</div></div></div>`).join('')}
+  </div>
+ </section>`;
+}
+function answerQotd(el,i,a,qi){const q=QS[qi];const box=$('#qotd');[...box.children].forEach(b=>b.classList.add('lock'));
+ if(i===a){el.classList.add('ok');confetti(40);S.quiz.ok++;addXP(10,'سؤال اليوم')}else{el.classList.add('bad','shake');toast('قريب! ركّز على الشرح 👇','#ef4444')}
+ S.quiz.ans++;S.qotd=new Date().toDateString();save();
+ box.insertAdjacentHTML('beforeend',`<div class="text-sm p-3 rounded-xl mt-2" style="background:#6366f122">الجواب الصحيح: <b>${q.o[a]}</b><br><span class="muted">${q.e}</span></div>`);
+ box.querySelectorAll('button').forEach(b=>{b.onclick=null;if(b.textContent===q.o[a])b.classList.add('ok')})}
+
+/* ========================= LESSONS ========================= */
+let curDom=1;
+function renderLessons(id){if(id)curDom=id;const d=dom(curDom);const L=LESSONS[curDom];
+ $('#app').innerHTML=`
+ <div class="flex gap-2 scroll-x pb-2">${DOMAINS.map(x=>`<button class="chip ${x.id===curDom?'on':''}" onclick="renderLessons(${x.id})">${x.icon} ${x.name}</button>`).join('')}</div>
+ <section class="rounded-3xl p-5 sm:p-6 mt-3 text-white relative overflow-hidden pop" style="background:linear-gradient(135deg,${d.c},${d.c}aa)">
+  <div class="absolute -left-8 -bottom-8 text-[120px] opacity-20 select-none">${d.icon}</div>
+  <div class="relative flex items-center gap-4 flex-wrap">
+   <div class="flex-1 min-w-[200px]">
+    <div class="text-xs opacity-90">المجال ${d.id} • <span class="ltr">${d.en}</span></div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">${d.icon} ${d.name}</h1>
+    <div class="text-sm opacity-90 mt-1">يمثل <b>${d.w}%</b> من الامتحان • ${L.length} دروس</div>
+   </div>
+   <div class="text-white">${ring(domProg(d.id),'#fff',80)}</div>
+  </div>
+ </section>
+ <div class="space-y-3 mt-4">
+ ${L.map((l,i)=>{const k=curDom+'-'+i;const ok=S.lessons[k];return `
+  <details class="card overflow-hidden pop" ${i===0&&!ok?'open':''}>
+   <summary class="p-4 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold shrink-0" style="background:${d.c}22;color:${d.c}">${ok?'✓':i+1}</div>
+    <div class="flex-1 font-bold">${l.t}</div>
+    ${ok?'<span class="text-xs px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-500">مكتمل</span>':''}
+    <span class="chev muted text-xl">‹</span>
+   </summary>
+   <div class="px-4 pb-4">
+    <ul class="space-y-2.5">${l.p.map(p=>`<li class="flex gap-2 leading-7"><span style="color:${d.c}">◆</span><span>${p}</span></li>`).join('')}</ul>
+    <div class="mt-4 p-3 rounded-xl text-sm flex gap-2" style="background:${d.c}18;border-right:4px solid ${d.c}"><span>💡</span><span><b>النصيحة الذهبية:</b> ${l.tip}</span></div>
+    <div class="mt-4 flex gap-2 flex-wrap">
+     ${ok?`<span class="muted text-sm">✅ أنهيت هذا الدرس</span>`:`<button class="btn" style="background:${d.c};color:#fff" onclick="doneLesson('${k}')">فهمته ✓ (+15 XP)</button>`}
+    </div>
+   </div>
+  </details>`}).join('')}
+ </div>
+ <div class="card p-5 mt-4 flex items-center gap-4 flex-wrap">
+  <div class="text-3xl">🎯</div><div class="flex-1"><div class="font-bold">خلصت قراءة ${d.name}؟</div><div class="muted text-sm">اختبر نفسك بأسئلة هذا المجال فقط</div></div>
+  <button class="btn" onclick="nav('quiz');setTimeout(()=>startQuiz(${d.id},10,false),50)">ابدأ اختبار المجال</button>
+ </div>`}
+function doneLesson(k){S.lessons[k]=1;addXP(15,'درس مكتمل');const [d]=k.split('-');if(domProg(d)===100){confetti(100);toast(`🎉 أنهيت مجال ${dom(d).name}!`,dom(d).c)}renderLessons()}
+
+/* ========================= FLASHCARDS ========================= */
+let cardF=0,deck=[],ci=0;
+function buildDeck(){deck=shuffle(CARDS.map((c,i)=>i).filter(i=>(cardF==0||CARDS[i][0]==cardF)));ci=0}
+function renderCards(){if(!deck.length)buildDeck();
+ const d=deck[ci]!==undefined?CARDS[deck[ci]]:null;const D=d?dom(d[0]):null;
+ $('#app').innerHTML=`
+ <div class="flex gap-2 scroll-x pb-2"><button class="chip ${cardF==0?'on':''}" onclick="cardF=0;buildDeck();renderCards()">🌈 الكل</button>${DOMAINS.map(x=>`<button class="chip ${x.id==cardF?'on':''}" onclick="cardF=${x.id};buildDeck();renderCards()">${x.icon} ${x.name}</button>`).join('')}</div>
+ <div class="max-w-xl mx-auto mt-4">
+  <div class="flex justify-between text-sm muted mb-2"><span>البطاقة ${Math.min(ci+1,deck.length)} من ${deck.length}</span><span>محفوظة: ${cnt(S.cards)} 🧠</span></div>
+  <div class="bar mb-4"><i style="width:${deck.length?ci/deck.length*100:0}%"></i></div>
+  ${d?`
+  <div class="flip pop" id="fc" onclick="this.classList.toggle('flipped')">
+   <div class="flip-inner">
+    <div class="face" style="background:linear-gradient(135deg,${D.c},${D.c}bb);color:#fff">
+     <div class="text-xs opacity-80 mb-2">${D.icon} ${D.name}</div>
+     <div class="text-2xl sm:text-3xl font-extrabold leading-snug">${d[1]}</div>
+     <div class="text-xs opacity-80 mt-6">👆 اضغط للقلب</div>
+    </div>
+    <div class="face back card" style="border:2px solid ${D.c}">
+     <div class="text-xs muted mb-2">الجواب</div>
+     <div class="text-xl sm:text-2xl font-bold leading-relaxed">${d[2]}</div>
+     ${S.cards[deck[ci]]?'<div class="text-xs mt-4 text-emerald-500">✅ سبق وحفظتها</div>':''}
+    </div>
+   </div>
+  </div>
+  <div class="grid grid-cols-2 gap-3 mt-4">
+   <button class="btn2" onclick="cardAns(false)">🔁 راجعها لاحقاً</button>
+   <button class="btn" onclick="cardAns(true)">✅ أعرفها</button>
+  </div>
+  <div class="text-center mt-3"><button class="text-sm muted hover:underline" onclick="buildDeck();renderCards()">🔀 خلط من جديد</button></div>`:`
+  <div class="card p-8 text-center pop"><div class="text-6xl mb-3">🎉</div><div class="text-xl font-extrabold">خلصت المجموعة!</div><div class="muted mt-1">البطاقات اللي اخترت "راجعها" رجعت لآخر المجموعة.</div><button class="btn mt-4" onclick="buildDeck();renderCards()">جولة جديدة</button></div>`}
+ </div>`}
+function cardAns(k){const id=deck[ci];if(k){if(!S.cards[id]){S.cards[id]=1;addXP(3,'بطاقة')}ci++}else{deck.push(deck.splice(ci,1)[0]);if(deck.length===1)ci++}
+ save();renderCards()}
+
+/* ========================= QUIZ ========================= */
+let Q=null;
+function renderQuiz(){if(Q&&Q.running)return renderQ();
+ $('#app').innerHTML=`
+ <section class="card p-5 sm:p-7 max-w-2xl mx-auto pop">
+  <div class="text-center"><div class="text-5xl mb-2">📝</div><h1 class="text-2xl font-extrabold">اختبر معلوماتك</h1><p class="muted text-sm mt-1">${QS.length} سؤال في البنك • أفضل نتيجة: <b>${S.quiz.best}%</b> • اختبارات: <b>${S.quiz.taken}</b></p></div>
+  <div class="mt-5"><div class="font-bold text-sm mb-2">المجال</div>
+   <div class="flex flex-wrap gap-2" id="qd"><button class="chip on" data-v="0">🌈 شامل</button>${DOMAINS.map(d=>`<button class="chip" data-v="${d.id}">${d.icon} ${d.name}</button>`).join('')}</div></div>
+  <div class="mt-4"><div class="font-bold text-sm mb-2">عدد الأسئلة</div>
+   <div class="flex flex-wrap gap-2" id="qn">${[10,20,30,'الكل'].map((n,i)=>`<button class="chip ${i==0?'on':''}" data-v="${n==='الكل'?999:n}">${n}</button>`).join('')}</div></div>
+  <label class="mt-4 flex items-center gap-3 p-3 rounded-xl border border-[var(--border)] cursor-pointer">
+   <input type="checkbox" id="qt" class="w-5 h-5 accent-[var(--primary)]">
+   <div><div class="font-bold text-sm">⏱️ وضع الامتحان</div><div class="muted text-xs">مؤقت بمعدل 75 ثانية للسؤال، والشرح يظهر في النهاية فقط</div></div>
+  </label>
+  <button class="btn w-full mt-5 text-lg" onclick="startQuiz(+$('#qd .on').dataset.v,+$('#qn .on').dataset.v,$('#qt').checked)">يلا نبدأ 🚀</button>
+ </section>`;
+ ['#qd','#qn'].forEach(g=>$(g).querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$(g).querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')}))}
+function startQuiz(d,n,timed){clearTimers();
+ const pool=shuffle(QS.filter(q=>d==0||q.d==d)).slice(0,n).map(q=>{const idx=shuffle([0,1,2,3]);return{...q,opts:idx.map(i=>q.o[i]),ans:idx.indexOf(q.a),pick:null}});
+ Q={list:pool,i:0,d,timed,running:true,time:pool.length*75,streak:0};
+ if(timed){timers.push(setInterval(()=>{Q.time--;const el=$('#qtime');if(el){el.textContent=fmt(Q.time);if(Q.time<60)el.style.color='#ef4444'}if(Q.time<=0)finishQuiz()},1000))}
+ renderQ()}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function renderQ(){const q=Q.list[Q.i];const D=dom(q.d);const L=['أ','ب','ج','د'];
+ $('#app').innerHTML=`
+ <section class="max-w-2xl mx-auto">
+  <div class="flex items-center justify-between mb-2 text-sm">
+   <span class="font-bold">سؤال ${Q.i+1} / ${Q.list.length}</span>
+   <span class="flex gap-2 items-center">${Q.streak>=2?`<span class="chip !cursor-default">🔥 ${Q.streak} متتالية</span>`:''}${Q.timed?`<span class="chip !cursor-default mono">⏱️ <span id="qtime">${fmt(Q.time)}</span></span>`:''}</span>
+  </div>
+  <div class="bar mb-4"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+  <div class="card p-5 sm:p-6 pop" style="border-top:4px solid ${D.c}">
+   <span class="text-xs px-2 py-1 rounded-full" style="background:${D.c}22;color:${D.c}">${D.icon} ${D.name}</span>
+   <h2 class="text-lg sm:text-xl font-bold mt-3 leading-8">${q.q}</h2>
+   <div class="space-y-2 mt-4" id="opts">
+    ${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})"><span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold shrink-0" style="background:${D.c}22;color:${D.c}">${L[i]}</span><span class="${/^[\x00-\x7F]+$/.test(o)?'mono ltr':''}">${o}</span></button>`).join('')}
+   </div>
+   <div id="expl"></div>
+  </div>
+  <div class="flex justify-between mt-3"><button class="text-sm muted hover:underline" onclick="if(confirm('إنهاء الاختبار؟'))finishQuiz()">إنهاء الاختبار</button></div>
+ </section>`}
+function pick(i){const q=Q.list[Q.i];if(q.pick!==null)return;q.pick=i;const ok=i===q.ans;S.quiz.ans++;if(ok){S.quiz.ok++;Q.streak++}else Q.streak=0;save();
+ const btns=[...$('#opts').children];btns.forEach(b=>b.classList.add('lock'));
+ const last=Q.i===Q.list.length-1;
+ if(Q.timed){btns[i].style.borderColor='var(--primary)';setTimeout(()=>{if(last)finishQuiz();else{Q.i++;renderQ()}},350);return}
+ btns[q.ans].classList.add('ok');if(!ok){btns[i].classList.add('bad','shake')}else if(Q.streak>=3&&Q.streak%3===0){confetti(40);toast(`🔥 ${Q.streak} إجابات صحيحة متتالية!`,'#f59e0b')}
+ $('#expl').innerHTML=`<div class="mt-4 p-4 rounded-xl pop" style="background:${ok?'#10b98118':'#ef444418'}"><div class="font-bold">${ok?'✅ إجابة صحيحة! ممتاز':'❌ إجابة خاطئة'}</div><div class="text-sm mt-1 leading-7">💡 ${q.e}</div></div>
+ <button class="btn w-full mt-3" onclick="${last?'finishQuiz()':'Q.i++;renderQ()'}">${last?'عرض النتيجة 🏁':'السؤال التالي ←'}</button>`}
+function finishQuiz(){clearTimers();if(!Q||!Q.running)return;Q.running=false;
+ const ans=Q.list.filter(q=>q.pick!==null);const ok=Q.list.filter(q=>q.pick===q.ans).length;const tot=Q.list.length;const pct=Math.round(ok/tot*100);
+ S.quiz.taken++;S.quiz.best=Math.max(S.quiz.best,pct);if(pct===100&&tot>=10)S.quiz.perfect=true;
+ const xp=ok*5+(pct===100?50:pct>=80?20:0);
+ const msg=pct>=90?['🏆','أسطوري! أنت جاهز للامتحان']:pct>=80?['🎉','ممتاز! قريب جداً من الاحتراف']:pct>=60?['💪','جيد! راجع الأخطاء وارجع أقوى']:['📚','لا بأس، المراجعة هي الطريق. ارجع للدروس'];
+ if(pct>=80)confetti(140);
+ const col=pct>=80?'#10b981':pct>=60?'#f59e0b':'#ef4444';
+ const wrong=Q.list.filter(q=>q.pick!==q.ans);
+ const perDom=DOMAINS.map(d=>{const l=Q.list.filter(q=>q.d===d.id);return l.length?{d,ok:l.filter(q=>q.pick===q.ans).length,n:l.length}:null}).filter(Boolean);
+ $('#app').innerHTML=`
+ <section class="max-w-2xl mx-auto">
+  <div class="card p-6 text-center pop">
+   <div class="text-5xl">${msg[0]}</div>
+   <div class="flex justify-center my-3" style="color:${col}">${ring(pct,col,140)}</div>
+   <div class="text-xl font-extrabold">${msg[1]}</div>
+   <div class="muted mt-1">${ok} صحيحة من ${tot} • ${ans.length<tot?`(${tot-ans.length} بدون إجابة) • `:''}+${xp} XP</div>
+   ${Q.timed?`<div class="text-xs muted mt-1">${pct>=82?'✅ نتيجة تعادل تقريباً درجة النجاح (≈825/1000)':'🎯 النجاح الفعلي يقارب 82–85%'}</div>`:''}
+   <div class="flex gap-2 justify-center mt-4 flex-wrap"><button class="btn" onclick="startQuiz(${Q.d},${tot},${Q.timed})">إعادة 🔁</button><button class="btn2" onclick="Q=null;renderQuiz()">إعدادات جديدة</button></div>
+  </div>
+  ${perDom.length>1?`<div class="card p-5 mt-3"><div class="font-bold mb-3">📊 الأداء حسب المجال</div>${perDom.map(x=>`<div class="mb-2"><div class="flex justify-between text-sm"><span>${x.d.icon} ${x.d.name}</span><span class="mono">${x.ok}/${x.n}</span></div><div class="bar"><i style="width:${x.ok/x.n*100}%;background:${x.d.c}"></i></div></div>`).join('')}</div>`:''}
+  ${wrong.length?`<div class="card p-5 mt-3"><div class="font-bold mb-3">🔍 راجع أخطاءك (${wrong.length})</div><div class="space-y-3">${wrong.map(q=>`<div class="p-3 rounded-xl border border-[var(--border)]"><div class="font-semibold text-sm leading-7">${q.q}</div>${q.pick!==null?`<div class="text-sm mt-1 text-red-500">إجابتك: ${q.opts[q.pick]}</div>`:''}<div class="text-sm text-emerald-500">الصحيح: ${q.opts[q.ans]}</div><div class="text-xs muted mt-1">💡 ${q.e}</div></div>`).join('')}</div></div>`:''}
+ </section>`;
+ addXP(xp,'اختبار')}
+
+/* ========================= LABS ========================= */
+function renderLabs(id){if(id)return openLab(id);
+ $('#app').innerHTML=`
+ <div class="mb-4"><h1 class="text-2xl font-extrabold">🧪 المختبرات والألعاب</h1><p class="muted text-sm">تدرّب بالتكرار السريع — هنا تتحول المعلومة لشي تلقائي</p></div>
+ <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+ ${LABS.map(l=>`<button class="card p-5 text-right hover:-translate-y-1 transition relative overflow-hidden pop" onclick="openLab('${l.id}')">
+   <div class="absolute -left-4 -top-4 text-7xl opacity-10">${l.icon}</div>
+   <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style="background:${l.col}22">${l.icon}</div>
+   <div class="font-extrabold mt-3">${l.name}</div><div class="muted text-sm">${l.desc}</div>
+   <div class="text-xs mt-3" style="color:${l.col}">${S.labs[l.id]!==undefined?`🏅 أفضل نتيجة: ${S.labs[l.id]}`:'✨ جديد – جرّبه'}</div>
+  </button>`).join('')}
+ </div>`}
+function labShell(l,inner){return `<button class="text-sm muted hover:underline mb-3" onclick="clearTimers();renderLabs()">→ رجوع للمختبرات</button>
+ <section class="card p-5 sm:p-6 max-w-3xl mx-auto pop" style="border-top:4px solid ${l.col}"><div class="flex items-center gap-3 mb-4"><div class="text-3xl">${l.icon}</div><div><h1 class="text-xl font-extrabold">${l.name}</h1><div class="muted text-sm">${l.desc}</div></div></div><div id="lab">${inner}</div></section>`}
+function setBest(id,v){S.labs[id]=Math.max(S.labs[id]||0,v);checkBadges();save()}
+function openLab(id){clearTimers();const l=LABS.find(x=>x.id===id);
+ if(id==='subnet')return subnetLab(l);if(id==='binary')return binaryLab(l);if(id==='root')return rootLab(l);
+ const cfg={
+  osi:{pool:OSI_ITEMS.map(([a,b])=>({p:a,a:String(b)})),all:['7','6','5','4','3','2','1'],ask:'في أي طبقة؟'},
+  ports:{pool:PORTS.map(([a,b])=>({p:a,a:b})),ask:'ما رقم المنفذ؟'},
+  ad:{pool:ADS.map(([a,b])=>({p:a,a:b})),ask:'ما قيمة AD؟'},
+  syslog:{pool:SYSLOG.map(([a,b])=>({p:a,a:b})),ask:'ما رقم المستوى؟',rev:true},
+  http:{pool:HTTPC.map(([a,b])=>({p:a,a:b})),ask:'ماذا يعني هذا الرمز؟'},
+  wild:{gen:()=>{const p=rand(8,30);const m=maskOf(p);const w=(~m)>>>0;const mk=x=>intToIp(x);const others=new Set();while(others.size<3){const q=rand(8,30);if(q!==p)others.add(mk((~maskOf(q))>>>0))}return{p:mk(m)+' (/'+p+')',a:mk(w),ch:shuffle([mk(w),...others])}},ask:'ما الـ Wildcard mask؟'}
+ }[id];
+ quickFire(l,cfg)}
+
+/* --- generic quick fire --- */
+function quickFire(l,cfg){let round=0,score=0;const R=10;let order=cfg.pool?shuffle(cfg.pool):null;
+ const next=()=>{if(round>=R)return end();let it;
+  if(cfg.gen)it=cfg.gen();else{it=order[round%order.length];if(cfg.all)it.ch=cfg.all;else{let ch=new Set([it.a]);const ans=shuffle(cfg.pool.map(x=>x.a));for(const a of ans){if(ch.size>=4)break;ch.add(a)}it.ch=shuffle([...ch])}}
+  const isOSI=!!cfg.all;
+  $('#lab').innerHTML=`<div class="flex justify-between text-sm mb-2"><span>جولة ${round+1}/${R}</span><span>النتيجة: <b>${score}</b></span></div><div class="bar mb-5"><i style="width:${round/R*100}%"></i></div>
+   <div class="text-center"><div class="muted text-sm">${cfg.ask}</div><div class="text-3xl sm:text-4xl font-extrabold my-4 ${/^[\x00-\x7F() /.+-]+$/.test(it.p)?'mono ltr':''} pop">${it.p}</div></div>
+   <div class="${isOSI?'space-y-1.5 max-w-sm mx-auto':'grid grid-cols-2 gap-2'}" id="qf">
+   ${it.ch.map(c=>isOSI?`<div class="layer" data-a="${c}" style="background:${LAYER_COL[c]}">L${c} • ${LAYER_NAMES[c]}</div>`:`<button class="opt justify-center mono" data-a="${c}">${c}</button>`).join('')}</div><div id="qfx" class="text-center mt-3 min-h-[28px] text-sm"></div>`;
+  $('#qf').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if($('#qf').dataset.lock)return;$('#qf').dataset.lock=1;const ok=b.dataset.a===it.a;
+   if(ok){score++;b.classList.add('ok');b.style.outline='3px solid #10b981';$('#qfx').innerHTML='<span class="text-emerald-500 font-bold">✅ صح!</span>'}
+   else{b.classList.add('bad','shake');b.style.outline='3px solid #ef4444';const c=$('#qf').querySelector(`[data-a="${it.a}"]`);c.classList.add('ok');c.style.outline='3px solid #10b981';$('#qfx').innerHTML=`<span class="text-red-500 font-bold">❌ الجواب: <span class="mono">${isOSI?'L'+it.a+' '+LAYER_NAMES[it.a]:it.a}</span></span>`}
+   round++;setTimeout(next,ok?650:1500)})};
+ const end=()=>{setBest(l.id,score);const xp=score*2;if(score>=8)confetti(80);
+  $('#lab').innerHTML=`<div class="text-center py-4 pop"><div class="text-6xl">${score>=9?'🏆':score>=7?'🎉':'💪'}</div><div class="text-2xl font-extrabold mt-2">${score} / ${R}</div><div class="muted">${score>=9?'حافظها صم!':score>=7?'ممتاز، شوية وتصير مثالي':'كرر اللعبة لين تثبت المعلومة'}</div>
+  <div class="flex gap-2 justify-center mt-4"><button class="btn" onclick="openLab('${l.id}')">العب مرة ثانية 🔁</button><button class="btn2" onclick="renderLabs()">مختبر آخر</button></div></div>`;addXP(xp,l.name)};
+ $('#app').innerHTML=labShell(l,'');next()}
+
+/* --- subnetting --- */
+const ipToInt=s=>s.split('.').reduce((a,o)=>(a*256)+(+o),0)>>>0;
+const intToIp=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+const maskOf=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
+const bin8=n=>n.toString(2).padStart(8,'0');
+let SN=null;
+function subnetLab(l){const p=rand(17,30);const ip=(rand(1,223)<<24|rand(0,255)<<16|rand(0,255)<<8|rand(1,254))>>>0;
+ const m=maskOf(p),net=(ip&m)>>>0,bc=(net|(~m>>>0))>>>0;SN={ip,p,m,net,bc,first:net+1,last:bc-1,hosts:Math.pow(2,32-p)-2};
+ const f=[['net','عنوان الشبكة Network','192.168.1.0'],['bc','عنوان البث Broadcast','192.168.1.255'],['first','أول مضيف First host','192.168.1.1'],['last','آخر مضيف Last host','192.168.1.254'],['hosts','عدد المضيفين القابلين للاستخدام','254'],['mask','قناع الشبكة Subnet mask','255.255.255.0']];
+ $('#app').innerHTML=labShell(l,`
+  <div class="text-center p-4 rounded-2xl" style="background:#6366f115"><div class="muted text-sm">العنوان المطلوب تحليله</div><div class="text-3xl sm:text-4xl font-extrabold mono ltr gradtxt my-1">${intToIp(ip)}/${p}</div><div class="text-xs muted">✅ صحيحة حتى الآن: ${S.subOK||0}</div></div>
+  <div class="grid sm:grid-cols-2 gap-3 mt-4">${f.map(([k,n,ph])=>`<label class="text-sm"><span class="font-semibold">${n}</span><input class="inp mt-1" id="sn_${k}" placeholder="${ph}" autocomplete="off"></label>`).join('')}</div>
+  <div class="flex gap-2 mt-4 flex-wrap"><button class="btn" onclick="checkSubnet()">تحقق ✓</button><button class="btn2" onclick="subHint()">💡 تلميح</button><button class="btn2" onclick="showSubnet()">👀 الحل</button><button class="btn2" onclick="openLab('subnet')">🔄 عنوان جديد</button></div>
+  <div id="snout" class="mt-4"></div>`);
+ $('#sn_net').focus()}
+function subnetAnswers(){return{net:intToIp(SN.net),bc:intToIp(SN.bc),first:intToIp(SN.first),last:intToIp(SN.last),hosts:String(SN.hosts),mask:intToIp(SN.m)}}
+function checkSubnet(){const A=subnetAnswers();let all=true;for(const k in A){const el=$('#sn_'+k);const v=el.value.trim().replace(/^\//,'');const ok=v===A[k]||(k==='mask'&&v===String(SN.p));el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');if(!ok)all=false}
+ if(all){if(!SN.done){SN.done=1;S.subOK=(S.subOK||0)+1;setBest('subnet',S.subOK);addXP(20,'Subnet صحيح');confetti(70)}showSubnet(true)}else{toast('في خانات حمراء، راجعها 🔍','#ef4444')}}
+function subHint(){const i=SN.p%8===0?SN.p/8-1:Math.floor(SN.p/8);const mo=(SN.m>>>(24-8*i))&255;const blk=256-mo;
+ $('#snout').innerHTML=`<div class="p-4 rounded-xl text-sm leading-7 pop" style="background:#f59e0b18">💡 القناع <span class="mono">/${SN.p}</span> = <span class="mono">${intToIp(SN.m)}</span><br>الأوكتت المهم هو رقم <b>${i+1}</b>، قيمته في القناع <b>${mo}</b> ← Magic number = 256 − ${mo} = <b>${blk}</b><br>الشبكات تمشي بقفزات ${blk} في هذا الأوكتت. أوجد أكبر مضاعف لـ ${blk} ≤ <b>${(SN.ip>>>(24-8*i))&255}</b>.<br>عدد المضيفين = 2^${32-SN.p} − 2.</div>`}
+function showSubnet(win){const A=subnetAnswers();const ipb=[24,16,8,0].map(s=>bin8((SN.ip>>>s)&255)).join('');const mb=[24,16,8,0].map(s=>bin8((SN.m>>>s)&255)).join('');
+ const col=str=>str.split('').map((c,i)=>`${i&&i%8===0?'<span class="muted">.</span>':''}<span style="color:${i<SN.p?'#6366f1':'#f59e0b'};font-weight:${i<SN.p?700:400}">${c}</span>`).join('');
+ $('#snout').innerHTML=`<div class="p-4 rounded-xl pop" style="background:${win?'#10b98118':'var(--background)'};border:1px solid var(--border)">
+  ${win?'<div class="font-bold text-emerald-500 mb-2">🎉 كل الإجابات صحيحة!</div>':''}
+  <div class="scroll-x"><div class="mono text-[13px] leading-7 whitespace-nowrap" dir="ltr">IP&nbsp;&nbsp;&nbsp;: ${col(ipb)}<br>Mask&nbsp;: ${col(mb)}</div></div>
+  <div class="text-xs muted mt-1"><span style="color:#6366f1">■</span> بتات الشبكة (${SN.p}) &nbsp; <span style="color:#f59e0b">■</span> بتات المضيف (${32-SN.p})</div>
+  <table class="t mt-3"><tbody>${[['Network',A.net],['Broadcast',A.bc],['First host',A.first],['Last host',A.last],['Usable hosts',A.hosts],['Mask',A.mask+' (/'+SN.p+')']].map(([a,b])=>`<tr><td>${a}</td><td class="mono" dir="ltr" style="text-align:left">${b}</td></tr>`).join('')}</tbody></table>
+  ${win?`<button class="btn w-full mt-3" onclick="openLab('subnet')">العنوان التالي ←</button>`:''}</div>`}
+
+/* --- binary sprint --- */
+function binaryLab(l){$('#app').innerHTML=labShell(l,`<div class="text-center"><p class="muted">اضغط على البتات لتكوين الرقم العشري المطلوب. عندك <b>60 ثانية</b>!</p><div class="text-sm mt-1">أفضل نتيجة: <b>${S.labs.binary||0}</b></div><button class="btn mt-4 text-lg" onclick="binStart()">ابدأ السباق ⏱️</button></div>`)}
+function binStart(){let score=0,t=60,target=rand(1,255),val=0;
+ const draw=()=>{$('#lab').innerHTML=`<div class="flex justify-between mb-2"><span class="chip !cursor-default">⏱️ <b id="bt" class="mono">${t}</b></span><span class="chip !cursor-default">✅ <b>${score}</b></span></div><div class="bar mb-4"><i id="bbar" style="width:${t/60*100}%"></i></div>
+  <div class="text-center"><div class="muted text-sm">كوّن الرقم</div><div class="text-6xl font-extrabold gradtxt my-2 mono pop">${target}</div></div>
+  <div class="flex justify-center gap-1.5 flex-wrap mt-3" dir="ltr">${[128,64,32,16,8,4,2,1].map(b=>`<div class="text-center"><div class="text-[12px] muted mb-1 mono">${b}</div><button class="bit ${val&b?'on':''}" data-b="${b}">${val&b?1:0}</button></div>`).join('')}</div>
+  <div class="text-center mt-4 mono text-lg">= <b>${val}</b></div><div class="text-center mt-2"><button class="text-sm muted hover:underline" id="bskip">تخطي ⏭</button></div>`;
+  $('#lab').querySelectorAll('.bit').forEach(x=>x.onclick=()=>{val^=+x.dataset.b;if(val===target){score++;toast('✅ +1','#6366f1');target=rand(1,255);val=0}draw()});
+  $('#bskip').onclick=()=>{target=rand(1,255);val=0;draw()}};
+ draw();
+ timers.push(setInterval(()=>{t--;const e=$('#bt');if(e){e.textContent=t;$('#bbar').style.width=(t/60*100)+'%'}if(t<=0){clearTimers();setBest('binary',score);if(score>=8)confetti(90);
+  $('#lab').innerHTML=`<div class="text-center py-4 pop"><div class="text-6xl">${score>=10?'🚀':score>=6?'🎉':'💪'}</div><div class="text-3xl font-extrabold mt-2">${score} رقم</div><div class="muted">${score>=10?'سرعة خيالية! الـ Subnetting صار سهل عليك':'كل ما زادت سرعتك، صار الـ Subnetting أسرع'}</div><div class="flex gap-2 justify-center mt-4"><button class="btn" onclick="binStart()">مرة ثانية 🔁</button><button class="btn2" onclick="renderLabs()">مختبر آخر</button></div></div>`;addXP(score*3,'Binary')}},1000))}
+
+/* --- root bridge --- */
+function rootLab(l){const same=Math.random()<.5;const pri=[4096,8192,24576,28672,32768,32768,32768,61440];
+ const hex=()=>Array.from({length:12},()=>'0123456789abcdef'[rand(0,15)]).join('');
+ const sw=[1,2,3,4].map(n=>{const m=hex();return{n,p:(same?32768:pri[rand(0,pri.length-1)])+1,mac:`${m.slice(0,4)}.${m.slice(4,8)}.${m.slice(8)}`}});
+ const root=[...sw].sort((a,b)=>a.p-b.p||(a.mac<b.mac?-1:1))[0];
+ const pos=[[90,60],[410,60],[90,250],[410,250]];
+ const links=[[0,1],[0,2],[1,3],[2,3],[0,3]];
+ $('#app').innerHTML=labShell(l,`<p class="text-sm muted mb-2">كل السويتشات في VLAN 1 (لذلك Priority = القيمة + 1). <b>اضغط على السويتش اللي راح يصير Root Bridge</b> 👇 &nbsp; ✅ صحيحة: ${S.rootOK||0}</p>
+  <div class="scroll-x"><svg viewBox="0 0 500 320" class="w-full min-w-[440px] max-w-[560px] mx-auto block" id="rsvg">
+   ${links.map(([a,b])=>`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>`).join('')}
+   ${sw.map((s,i)=>`<g class="node" data-i="${i}"><rect x="${pos[i][0]-78}" y="${pos[i][1]-38}" width="156" height="76" rx="14" fill="var(--card)" stroke="#06b6d4" stroke-width="2"/><text x="${pos[i][0]}" y="${pos[i][1]-14}" text-anchor="middle" font-weight="800" font-size="15" fill="currentColor">🔀 SW${s.n}</text><text x="${pos[i][0]}" y="${pos[i][1]+6}" text-anchor="middle" font-size="12" fill="currentColor" font-family="monospace">Pri: ${s.p}</text><text x="${pos[i][0]}" y="${pos[i][1]+24}" text-anchor="middle" font-size="12" fill="currentColor" font-family="monospace">${s.mac}</text></g>`).join('')}
+  </svg></div><div id="rout" class="mt-3"></div>`);
+ document.querySelectorAll('#rsvg .node').forEach(g=>g.onclick=()=>{if($('#rsvg').dataset.lock)return;$('#rsvg').dataset.lock=1;const s=sw[+g.dataset.i];const ok=s===root;
+  const ri=sw.indexOf(root);const rr=document.querySelector(`#rsvg .node[data-i="${ri}"] rect`);rr.setAttribute('stroke','#10b981');rr.setAttribute('stroke-width','5');
+  document.querySelector(`#rsvg .node[data-i="${ri}"]`).insertAdjacentHTML('beforeend',`<text x="${pos[ri][0]}" y="${pos[ri][1]-46}" text-anchor="middle" font-size="24">👑</text>`);
+  if(!ok){const r=g.querySelector('rect');r.setAttribute('stroke','#ef4444');r.setAttribute('stroke-width','5')}
+  if(ok){S.rootOK=(S.rootOK||0)+1;setBest('root',S.rootOK);addXP(10,'Root Bridge');confetti(50)}else save();
+  $('#rout').innerHTML=`<div class="p-4 rounded-xl text-sm leading-7 pop" style="background:${ok?'#10b98118':'#ef444418'}"><b>${ok?'✅ صح! ':'❌ لا، '}الـ Root Bridge هو SW${root.n}</b><br>${same?`كل السويتشات لها نفس الـ Priority (<span class="mono">${root.p}</span>)، فالتعادل يُكسر بـ <b>أقل MAC</b>: <span class="mono">${root.mac}</span>`:`المقارنة الأولى بالـ Priority، والأقل هو <span class="mono">${root.p}</span>${sw.filter(x=>x.p===root.p).length>1?' – وبما إن فيه تعادل، فاز صاحب أقل MAC':''}`}.<br>💡 كل منافذ الـ Root Bridge تكون <b>Designated</b>.</div><button class="btn w-full mt-3" onclick="openLab('root')">جولة جديدة ←</button>`})}
+
+/* ========================= CHEAT SHEET ========================= */
+function tbl(h,rows){return `<div class="scroll-x"><table class="t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0||/^[\x00-\x7F]+$/.test(c)?'mono':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function renderCheat(){const box=(t,c,col)=>`<div class="card p-4 break-inside-avoid mb-4 pop" style="border-top:3px solid ${col}"><h3 class="font-extrabold mb-2">${t}</h3>${c}</div>`;
+ const subRows=[];for(let p=24;p<=32;p++){const m=maskOf(p);subRows.push(['/'+p,intToIp(m),String(256-((m)&255)||256),String(p>=31?(p===31?'2 (P2P)':'1'):Math.pow(2,32-p)-2)])}
+ $('#app').innerHTML=`<div class="mb-4"><h1 class="text-2xl font-extrabold">⚡ الملخص السريع</h1><p class="muted text-sm">كل الأرقام والجداول اللي لازم تكون في راسك يوم الامتحان</p></div>
+ <div class="columns-1 md:columns-2 lg:columns-3 gap-4">
+ ${box('⚖️ Administrative Distance',tbl(['المصدر','AD'],ADS),'#f59e0b')}
+ ${box('🚪 المنافذ المهمة',tbl(['البروتوكول','المنفذ'],PORTS),'#10b981')}
+ ${box('🧮 جدول الـ Subnetting',tbl(['Prefix','Mask','Block','Hosts'],subRows),'#6366f1')}
+ ${box('📜 Syslog',tbl(['المستوى','الرقم'],SYSLOG)+'<div class="text-xs muted mt-2">Every Awesome Cisco Engineer Will Need Ice-cream Daily</div>','#f97316')}
+ ${box('🌐 أنواع عناوين IPv6',tbl(['النوع','البادئة'],[['Global Unicast','2000::/3'],['Unique Local','FC00::/7'],['Link-Local','FE80::/10'],['Multicast','FF00::/8'],['Loopback','::1/128'],['Unspecified','::/128'],['All nodes','FF02::1'],['All routers','FF02::2']]),'#6366f1')}
+ ${box('🛰️ OSPF',`<div class="text-sm leading-7"><b>الحالات:</b> Down → Init → 2-Way → ExStart → Exchange → Loading → Full<br><b>Hello/Dead:</b> 10/40 (Broadcast, P2P) • 30/120 (NBMA)<br><b>Cost:</b> 100Mbps ÷ BW<br><b>DR:</b> أعلى Priority ← أعلى RID<br><b>RID:</b> يدوي ← Loopback ← فيزيائي<br><b>Multicast:</b> <code>224.0.0.5</code> / <code>224.0.0.6</code></div>`,'#f59e0b')}
+ ${box('🌲 STP',tbl(['السرعة','Cost'],[['10 Mbps','100'],['100 Mbps','19'],['1 Gbps','4'],['10 Gbps','2']])+`<div class="text-sm leading-7 mt-2">Root: أقل Priority ← أقل MAC<br>Priority: مضاعفات 4096 (افتراضي 32768)<br>802.1D: Blocking → Listening → Learning → Forwarding<br>RSTP: Discarding / Learning / Forwarding</div>`,'#06b6d4')}
+ ${box('🔗 EtherChannel',tbl(['البروتوكول','الأوضاع'],[['LACP (IEEE)','active / passive'],['PAgP (Cisco)','desirable / auto'],['Static','on']])+'<div class="text-xs muted mt-2">❌ passive+passive • auto+auto • on+أي تفاوض</div>','#06b6d4')}
+ ${box('🔀 DTP',tbl(['','auto','desirable','trunk','access'],[['auto','Access','Trunk','Trunk','Access'],['desirable','Trunk','Trunk','Trunk','Access'],['trunk','Trunk','Trunk','Trunk','⚠️'],['access','Access','Access','⚠️','Access']]),'#06b6d4')}
+ ${box('🛡️ ACLs و AAA',`<div class="text-sm leading-7">Standard: 1–99, 1300–1999 ← قرب <b>الوجهة</b><br>Extended: 100–199, 2000–2699 ← قرب <b>المصدر</b><br>Wildcard = <code>255.255.255.255 − Mask</code><br>RADIUS: UDP 1812/1813، يشفر كلمة السر<br>TACACS+: TCP 49، يشفر كل الحزمة</div>`,'#ef4444')}
+ ${box('📶 الأمن اللاسلكي',tbl(['المعيار','التشفير'],[['WEP','RC4 ❌'],['WPA','TKIP'],['WPA2','AES-CCMP'],['WPA3','GCMP + SAE']]),'#ef4444')}
+ ${box('🤖 REST و الأدوات',tbl(['CRUD','HTTP'],[['Create','POST'],['Read','GET'],['Update','PUT / PATCH'],['Delete','DELETE']])+tbl(['الأداة','الخصائص'],[['Ansible','Agentless, Push, YAML'],['Puppet','Agent, Pull, Ruby DSL'],['Chef','Agent, Pull, Ruby']]),'#a855f7')}
+ ${box('💻 أوامر show الأساسية',`<div class="space-y-1 text-[13px]">${['show ip interface brief','show running-config','show ip route','show vlan brief','show interfaces trunk','show spanning-tree','show etherchannel summary','show ip ospf neighbor','show cdp neighbors detail','show lldp neighbors','show mac address-table','show ip nat translations','show port-security interface','show ip dhcp binding','show standby brief','show access-lists'].map(c=>`<div><code>${c}</code></div>`).join('')}</div>`,'#8b5cf6')}
+ </div>`}
+
+/* ========================= INIT ========================= */
+header();checkBadges();nav('home');
+</script>
+</body>
+</html>
