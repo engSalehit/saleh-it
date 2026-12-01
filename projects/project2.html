@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site-to-Site IPsec VPN Lab on Cisco IOS routers by Saleh Tayeh.">
+  <title>Site-to-Site IPsec VPN Lab | Saleh Tayeh</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">saleh<span>.</span>it</a>
+      <nav class="case-nav">
+        <a href="../index.html#projects">← All projects</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section case-hero">
+      <div class="container">
+        <p class="eyebrow mono">Networking · Cisco IOS · Packet Tracer</p>
+        <h1 class="case-title">Site-to-Site IPsec VPN Lab</h1>
+        <p class="intro">Configured an encrypted Site-to-Site IPsec VPN tunnel between two Cisco routers (R1 and R2) to securely connect two private branch networks across a public WAN link.</p>
+
+        <div class="chips case-tags">
+          <span>Cisco IOS</span>
+          <span>ISAKMP (IKE Phase 1)</span>
+          <span>IPsec ESP (Phase 2)</span>
+          <span>AES-256 &amp; SHA</span>
+          <span>Extended ACLs</span>
+          <span>Static Routing</span>
+        </div>
+
+        <div class="case-block">
+          <h3>Network Topology</h3>
+          <div class="case-diagram">
+            <svg viewBox="0 0 760 150" width="100%" aria-label="Site-to-Site IPsec VPN topology between R1 and R2">
+              <g font-size="12" text-anchor="middle" font-family="Space Grotesk, sans-serif">
+                <rect x="10" y="45" width="140" height="54" rx="10" fill="#12151f" stroke="rgba(255,255,255,0.14)"/>
+                <text x="80" y="68" fill="#eef0f6" font-weight="600">LAN 1 (HQ)</text>
+                <text x="80" y="87" fill="#8b93a7" font-family="JetBrains Mono, monospace">192.168.1.0/24</text>
+
+                <circle cx="240" cy="72" r="34" fill="#12151f" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="240" y="77" fill="#5eead4" font-weight="700">R1</text>
+
+                <rect x="315" y="42" width="130" height="60" rx="30" fill="#07080d" stroke="#818cf8" stroke-dasharray="5 4" stroke-width="1.5"/>
+                <text x="380" y="69" fill="#818cf8" font-weight="700">IPsec Tunnel</text>
+                <text x="380" y="87" fill="#8b93a7" font-family="JetBrains Mono, monospace">73.0.0.0/8</text>
+
+                <circle cx="520" cy="72" r="34" fill="#12151f" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="520" y="77" fill="#5eead4" font-weight="700">R2</text>
+
+                <rect x="610" y="45" width="140" height="54" rx="10" fill="#12151f" stroke="rgba(255,255,255,0.14)"/>
+                <text x="680" y="68" fill="#eef0f6" font-weight="600">LAN 2 (Branch)</text>
+                <text x="680" y="87" fill="#8b93a7" font-family="JetBrains Mono, monospace">192.168.2.0/24</text>
+
+                <line x1="150" y1="72" x2="206" y2="72" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <line x1="274" y1="72" x2="315" y2="72" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <line x1="445" y1="72" x2="486" y2="72" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <line x1="554" y1="72" x2="610" y2="72" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+
+                <text x="178" y="128" fill="#8b93a7" font-family="JetBrains Mono, monospace" font-size="11">fa0/1 .1.1</text>
+                <text x="292" y="128" fill="#8b93a7" font-family="JetBrains Mono, monospace" font-size="11">fa0/0 73.0.0.1</text>
+                <text x="468" y="128" fill="#8b93a7" font-family="JetBrains Mono, monospace" font-size="11">fa0/0 73.0.0.2</text>
+                <text x="582" y="128" fill="#8b93a7" font-family="JetBrains Mono, monospace" font-size="11">fa0/1 .2.1</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <h3>Implementation Steps (R1 Example)</h3>
+          <ol class="case-list">
+            <li><strong>Interface Addressing:</strong> Configured LAN gateways (<code>192.168.1.1/24</code> on R1, <code>192.168.2.1/24</code> on R2) and outside WAN interfaces (<code>73.0.0.1/8</code> and <code>73.0.0.2/8</code>).</li>
+            <li><strong>IKE Phase 1 (ISAKMP Policy):</strong> Enabled ISAKMP with pre-shared key authentication, Diffie-Hellman Group 5, AES-256 encryption, SHA hashing, and a 3600-second lifetime matching on both peers.</li>
+            <li><strong>IKE Phase 2 (IPsec Transform Set):</strong> Defined tunnel-mode encryption using <code>esp-aes 256</code> and <code>esp-sha-hmac</code>.</li>
+            <li><strong>Interesting Traffic (ACL):</strong> Created mirrored Extended ACL 100 on each router to match LAN-to-LAN traffic for encryption.</li>
+            <li><strong>Crypto Map &amp; Routing:</strong> Bound the peer IP, ACL, and transform set into a crypto map applied to the outside WAN interface (<code>fa0/0</code>), then added static routes toward the remote subnet.</li>
+          </ol>
+
+          <pre class="case-code mono"><code>! Phase 1 — ISAKMP policy &amp; pre-shared key (R1)
+crypto isakmp enable
+crypto isakmp policy 1
+ authentication pre-share
+ group 5
+ encryption aes 256
+ hash sha
+ lifetime 3600
+crypto isakmp key cisco address 73.0.0.2
+
+! Phase 2 — Transform set, ACL &amp; crypto map (R1)
+crypto ipsec transform-set R1toR2 esp-aes 256 esp-sha-hmac
+ mode tunnel
+
+access-list 100 permit ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255
+
+crypto map R1toR2 1 ipsec-isakmp
+ set peer 73.0.0.2
+ match address 100
+ set transform-set R1toR2
+
+interface fastEthernet 0/0
+ crypto map R1toR2
+
+ip route 192.168.2.0 255.255.255.0 73.0.0.2</code></pre>
+        </div>
+
+        <div class="case-block">
+          <h3>Verification &amp; Troubleshooting</h3>
+          <p>After pinging across the LANs to trigger tunnel negotiation, verified both IKE Phase 1 and IPsec Phase 2 security associations using:</p>
+          <pre class="case-code mono"><code>show crypto isakmp policy
+show crypto ipsec transform-set
+show crypto map
+show crypto session
+show crypto engine connections active</code></pre>
+        </div>
+
+        <div class="case-actions">
+          <a href="../index.html#projects" class="btn btn-ghost">← Back to projects</a>
+          <a href="project1.html" class="btn btn-primary">View CCNA Study Guide →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container mono">© 2026 Saleh Tayeh · built by hand</div>
+  </footer>
+
+</body>
+</html>
