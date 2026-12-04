@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>إحصائيات الزوار والنقرات | saleh-it.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #12151f;
+      --surface-2: #181c29;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef0f6;
+      --muted: #8b93a7;
+      --accent: #5eead4;
+      --accent-2: #818cf8;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 28px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.45rem; }
+    .brand a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    button {
+      font-family: inherit; cursor: pointer; border-radius: 10px;
+      padding: 9px 16px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary { background: var(--accent); color: #07080d; border-color: var(--accent); }
+
+    /* Login card */
+    .login-box {
+      max-width: 420px; margin: 90px auto; padding: 32px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      text-align: center;
+    }
+    .login-box h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .login-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .login-box input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      font-size: 1rem; margin-bottom: 14px; outline: none; text-align: center;
+    }
+    .login-box input:focus { border-color: var(--accent); }
+    .login-box button { width: 100%; padding: 12px; }
+    .error-msg { color: var(--danger); font-size: 0.88rem; margin-top: 12px; min-height: 22px; }
+
+    /* KPIs */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .kpi span { display: block; color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+    .kpi strong { font-size: 2rem; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 24px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .panel h2 { font-size: 1.1rem; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .panel h2 small { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+
+    /* Bars */
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; gap: 8px; }
+    .bar-meta .cnt { color: var(--accent); font-family: "JetBrains Mono", monospace; font-weight: 600; }
+    .bar-track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 99px; }
+
+    /* Visitors timeline */
+    .visitors { display: grid; gap: 12px; }
+    .visitor-card {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .visitor-head {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+      justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px;
+    }
+    .visitor-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.8rem;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--text);
+    }
+    .pill.accent { border-color: rgba(94,234,212,0.35); color: var(--accent); }
+    .time { color: var(--muted); font-size: 0.82rem; }
+    .clicks-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .click-chip {
+      font-size: 0.82rem; padding: 5px 11px; border-radius: 8px;
+      background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.35);
+      color: var(--text);
+    }
+    .no-clicks { color: var(--muted); font-size: 0.84rem; }
+    .empty { color: var(--muted); text-align: center; padding: 24px 0; font-size: 0.92rem; }
+
+    @media (max-width: 860px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>📊 إحصائيات <span class="mono">saleh-it.com</span></h1>
+        <a href="/" class="mono">← الموقع</a>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <button onclick="loadStats()" class="primary">تحديث ↻</button>
+        <button onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <section id="loginView" class="login-box">
+      <h2>🔒 لوحة الإحصائيات الخاصة</h2>
+      <p>أدخل كلمة السر اللي ضبطتها في <strong>Cloudflare</strong> (<span class="mono">STATS_KEY</span>) عشان تشوف الزوار وشو كبس كل واحد.</p>
+      <form id="loginForm">
+        <input id="keyInput" type="password" placeholder="أدخل الرمز السري" autocomplete="current-password" required>
+        <button type="submit" class="primary">دخول</button>
+      </form>
+      <div id="loginError" class="error-msg"></div>
+    </section>
+
+    <section id="dashView" hidden>
+      <div class="kpis">
+        <div class="kpi"><span>إجمالي الزيارات</span><strong id="kVisits">0</strong></div>
+        <div class="kpi"><span>الزوار الفريدين</span><strong id="kUnique">0</strong></div>
+        <div class="kpi"><span>زيارات آخر 24 ساعة</span><strong id="kToday">0</strong></div>
+        <div class="kpi"><span>إجمالي النقرات</span><strong id="kClicks">0</strong></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>🖱️ أكثر الأزرار والمشاريع نقراً <small>Top Clicks</small></h2>
+          <div id="topClicks"></div>
+        </div>
+        <div class="panel">
+          <h2>🌍 الدول <small>Top Countries</small></h2>
+          <div id="topCountries"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>👥 آخر الزوار وشو كبس كل واحد <small>آخر 40 زيارة</small></h2>
+        <div id="recentVisitors" class="visitors"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const KEY_STORAGE = 'saleh_stats_key';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function flag(code) {
+      if (!code || code.length !== 2 || code === 'XX') return '🌐';
+      return code.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+    }
+
+    function fmtTime(iso) {
+      try {
+        return new Intl.DateTimeFormat('ar-JO', {
+          dateStyle: 'medium', timeStyle: 'short'
+        }).format(new Date(iso));
+      } catch {
+        return iso;
+      }
+    }
+
+    async function loadStats(keyOverride) {
+      const key = keyOverride || sessionStorage.getItem(KEY_STORAGE) || '';
+      const errEl = document.getElementById('loginError');
+      if (!key) {
+        showLogin();
+        return;
+      }
+
+      errEl.textContent = 'جاري التحميل...';
+      try {
+        const res = await fetch('/api/stats', {
+          headers: { 'x-stats-key': key }
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          if (res.status === 401) {
+            sessionStorage.removeItem(KEY_STORAGE);
+            showLogin('الرمز السري غير صحيح، جرّب مرة ثانية.');
+          } else {
+            showLogin(data.error || 'تعذّر الاتصال بقاعدة البيانات.');
+          }
+          return;
+        }
+
+        sessionStorage.setItem(KEY_STORAGE, key);
+        errEl.textContent = '';
+        renderDashboard(data);
+      } catch (e) {
+        showLogin('حدث خطأ بالاتصال، تأكد إن الموقع مرفوع على Cloudflare Pages.');
+      }
+    }
+
+    function showLogin(msg = '') {
+      document.getElementById('loginView').hidden = false;
+      document.getElementById('dashView').hidden = true;
+      document.getElementById('controls').hidden = true;
+      document.getElementById('loginError').textContent = msg;
+    }
+
+    function logout() {
+      sessionStorage.removeItem(KEY_STORAGE);
+      document.getElementById('keyInput').value = '';
+      showLogin();
+    }
+
+    function renderBars(containerId, items, labelFn) {
+      const el = document.getElementById(containerId);
+      if (!items.length) {
+        el.innerHTML = '<div class="empty">لا يوجد بيانات بعد.</div>';
+        return;
+      }
+      const max = Math.max(...items.map(i => i.count), 1);
+      el.innerHTML = items.map(item => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${labelFn(item)}</span>
+            <span class="cnt">${item.count}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round(item.count / max * 100)}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function renderDashboard(data) {
+      document.getElementById('loginView').hidden = true;
+      document.getElementById('dashView').hidden = false;
+      document.getElementById('controls').hidden = false;
+
+      document.getElementById('kVisits').textContent = data.summary.totalVisits;
+      document.getElementById('kUnique').textContent = data.summary.uniqueVisitors;
+      document.getElementById('kToday').textContent = data.summary.todayVisits;
+      document.getElementById('kClicks').textContent = data.summary.totalClicks;
+
+      renderBars('topClicks', data.topClicks, i => esc(i.label));
+      renderBars('topCountries', data.topCountries, i => `${flag(i.country)} ${esc(i.country)}`);
+
+      const listEl = document.getElementById('recentVisitors');
+      if (!data.recentVisitors.length) {
+        listEl.innerHTML = '<div class="empty">ما في زيارات مسجلة بعد — افتح موقعك وجرّب تكبس كم زر!</div>';
+        return;
+      }
+
+      listEl.innerHTML = data.recentVisitors.map(v => {
+        const loc = [v.country, v.city].filter(Boolean).join(' · ');
+        const devIcon = v.device === 'Mobile' ? '📱' : '💻';
+        const clicksHtml = v.clicks.length
+          ? `<div class="clicks-list">${v.clicks.map(c => `<span class="click-chip">🖱️ ${esc(c.label)}</span>`).join('')}</div>`
+          : '<div class="no-clicks">تصفح الصفحة بدون نقرات على الروابط</div>';
+
+        return `
+          <div class="visitor-card">
+            <div class="visitor-head">
+              <div class="visitor-meta">
+                <span class="pill accent">${flag(v.country)} ${esc(loc || 'Unknown')}</span>
+                <span class="pill">${devIcon} ${esc(v.device || 'Desktop')}</span>
+                <span class="pill mono">${esc(v.page)}</span>
+                ${v.referrer ? `<span class="pill">من: ${esc(v.referrer)}</span>` : ''}
+              </div>
+              <span class="time">${fmtTime(v.created_at)}</span>
+            </div>
+            ${clicksHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      loadStats(document.getElementById('keyInput').value.trim());
+    });
+
+    if (sessionStorage.getItem(KEY_STORAGE)) {
+      loadStats();
+    }
+  </script>
+</body>
+</html>

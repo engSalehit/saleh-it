@@ -114,3 +114,100 @@ document.querySelectorAll('[data-count]').forEach(el => {
 
   requestAnimationFrame(draw);
 })();
+
+// Visitor counter & click analytics (Cloudflare Pages Functions + D1)
+(() => {
+  if (location.protocol === 'file:') return;
+
+  let visitorId = '';
+  try {
+    visitorId = sessionStorage.getItem('saleh_vid');
+    if (!visitorId) {
+      visitorId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+      sessionStorage.setItem('saleh_vid', visitorId);
+    }
+  } catch {
+    visitorId = 'v_' + Math.random().toString(36).slice(2);
+  }
+
+  const counterWrap = document.getElementById('visit-counter');
+  const counterNum = document.getElementById('visit-count');
+
+  function showCount(total) {
+    if (!counterWrap || !counterNum || typeof total !== 'number') return;
+    counterNum.textContent = total.toLocaleString();
+    counterWrap.hidden = false;
+  }
+
+  let alreadyCounted = false;
+  try { alreadyCounted = sessionStorage.getItem('saleh_counted') === '1'; } catch {}
+
+  if (!alreadyCounted) {
+    let ref = '';
+    try {
+      if (document.referrer) {
+        const u = new URL(document.referrer);
+        if (u.hostname !== location.hostname) ref = u.hostname;
+      }
+    } catch {}
+
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'visit',
+        visitorId,
+        page: location.pathname || '/',
+        referrer: ref
+      })
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.ok && data.configured) {
+          try { sessionStorage.setItem('saleh_counted', '1'); } catch {}
+          showCount(data.totalVisits);
+        }
+      })
+      .catch(() => {});
+  } else {
+    fetch('/api/track')
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.ok && data.configured) showCount(data.totalVisits);
+      })
+      .catch(() => {});
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a, button');
+    if (!el || el.classList.contains('menu-toggle')) return;
+
+    const label = (
+      el.getAttribute('data-track') ||
+      el.getAttribute('aria-label') ||
+      el.textContent ||
+      ''
+    ).replace(/\s+/g, ' ').trim().slice(0, 100);
+
+    if (!label) return;
+
+    const payload = JSON.stringify({
+      type: 'click',
+      visitorId,
+      page: location.pathname || '/',
+      label,
+      target: el.getAttribute('href') || ''
+    });
+
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    }
+  });
+})();
