@@ -48,12 +48,13 @@ export async function onRequestGet({ request, env }) {
   if (!env.DB) {
     return json({ ok: false, error: 'Database (DB) is not bound yet in Cloudflare Pages.' }, 503);
   }
-  if (!env.STATS_KEY) {
+  const statsKey = env.STATS_KEY || env['STATS-KEY'];
+  if (!statsKey) {
     return json({ ok: false, error: 'STATS_KEY secret is not configured yet in Cloudflare Pages.' }, 503);
   }
 
   const providedKey = request.headers.get('x-stats-key') || '';
-  if (!timingSafeEqual(providedKey, env.STATS_KEY)) {
+  if (!timingSafeEqual(providedKey, statsKey)) {
     return json({ ok: false, error: 'Invalid passphrase' }, 401);
   }
 
