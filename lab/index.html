@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saleh's Home Lab | lab.saleh-it.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07080d;--surface:#12151f;--line:rgba(255,255,255,.09);--text:#eef0f6;--muted:#8b93a7;--accent:#5eead4;--accent2:#818cf8}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px;line-height:1.6}
+    .mono{font-family:"JetBrains Mono",monospace}
+    .card{max-width:760px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:36px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.35);color:var(--accent);font-size:.82rem;margin-bottom:20px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:12px}
+    h1 span{color:var(--accent)}
+    .lead{color:var(--muted);margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+    .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .box small{display:block;color:var(--accent2);font-size:.75rem;margin-bottom:4px}
+    .box strong{font-size:.95rem}
+    .btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#07080d;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge mono"><span class="dot"></span>LIVE · UBUNTU SERVER 24.04 LTS</div>
+    <h1>Saleh's <span>Linux &amp; Networking</span> Home Lab</h1>
+    <p class="lead">This page is served live from my self-hosted Ubuntu Server running Nginx, hardened with UFW Firewall (default deny incoming), and published securely to the internet through Cloudflare Tunnel with zero open router ports.</p>
+    <div class="grid">
+      <div class="box"><small class="mono">OPERATING SYSTEM</small><strong>Ubuntu Server 24.04</strong></div>
+      <div class="box"><small class="mono">WEB SERVER</small><strong>Nginx (Port 80)</strong></div>
+      <div class="box"><small class="mono">FIREWALL</small><strong>UFW Active</strong></div>
+      <div class="box"><small class="mono">INGRESS</small><strong>Cloudflare Tunnel</strong></div>
+    </div>
+    <a class="btn" href="https://saleh-it.com">← Back to saleh-it.com</a>
+  </main>
+</body>
+</html>
