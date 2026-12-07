@@ -20,21 +20,27 @@
     .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
     .box small{display:block;color:var(--accent2);font-size:.75rem;margin-bottom:4px}
     .box strong{font-size:.95rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
     .btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#07080d;font-weight:700;text-decoration:none}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .btn-ghost:hover{border-color:var(--accent)}
   </style>
 </head>
 <body>
   <main class="card">
     <div class="badge mono"><span class="dot"></span>LIVE · UBUNTU SERVER 24.04 LTS</div>
     <h1>Saleh's <span>Linux &amp; Networking</span> Home Lab</h1>
-    <p class="lead">This page is served live from my self-hosted Ubuntu Server running Nginx, hardened with UFW Firewall (default deny incoming), and published securely to the internet through Cloudflare Tunnel with zero open router ports.</p>
+    <p class="lead">This page is served live from my self-hosted Ubuntu Server running Nginx, Docker (Uptime Kuma), and UFW Firewall — published securely to the internet through a multi-host Cloudflare Tunnel with zero open router ports.</p>
     <div class="grid">
       <div class="box"><small class="mono">OPERATING SYSTEM</small><strong>Ubuntu Server 24.04</strong></div>
       <div class="box"><small class="mono">WEB SERVER</small><strong>Nginx (Port 80)</strong></div>
-      <div class="box"><small class="mono">FIREWALL</small><strong>UFW Active</strong></div>
-      <div class="box"><small class="mono">INGRESS</small><strong>Cloudflare Tunnel</strong></div>
+      <div class="box"><small class="mono">MONITORING</small><strong>Docker · Uptime Kuma</strong></div>
+      <div class="box"><small class="mono">INGRESS &amp; SECURITY</small><strong>UFW + CF Tunnel</strong></div>
     </div>
-    <a class="btn" href="https://saleh-it.com">← Back to saleh-it.com</a>
+    <div class="actions">
+      <a class="btn" href="https://saleh-it.com">← Back to saleh-it.com</a>
+      <a class="btn btn-ghost" href="https://status.saleh-it.com">Live Status Page →</a>
+    </div>
   </main>
 </body>
 </html>
