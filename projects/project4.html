@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Self-hosted Ubuntu Server 24.04 LTS home lab with Nginx, UFW Firewall, and Cloudflare Tunnel by Saleh Tayeh.">
+  <title>Ubuntu Server Home Lab | Saleh Tayeh</title>
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">saleh<span>.</span>it</a>
+      <nav class="case-nav">
+        <a href="../index.html#projects">← All projects</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section case-hero">
+      <div class="container">
+        <p class="eyebrow mono">Linux · Nginx · UFW · Cloudflare Tunnel</p>
+        <h1 class="case-title">Ubuntu Server Home Lab (lab.saleh-it.com)</h1>
+        <p class="intro">Built, hardened, and published a self-hosted Ubuntu Server 24.04 LTS web server from scratch — managed over SSH, protected by UFW Firewall, and exposed over HTTPS via Cloudflare Tunnel without opening any inbound ports on the home router.</p>
+
+        <div class="chips case-tags">
+          <span>Ubuntu Server 24.04 LTS</span>
+          <span>Nginx</span>
+          <span>UFW Firewall</span>
+          <span>SSH Administration</span>
+          <span>Cloudflare Tunnel</span>
+          <span>systemd</span>
+        </div>
+
+        <div class="case-block">
+          <h3>Architecture</h3>
+          <div class="case-diagram">
+            <svg viewBox="0 0 760 150" width="100%" aria-label="Ubuntu Home Lab Cloudflare Tunnel architecture">
+              <g font-size="12" text-anchor="middle" font-family="Space Grotesk, sans-serif">
+                <rect x="10" y="45" width="135" height="56" rx="10" fill="#12151f" stroke="rgba(255,255,255,0.14)"/>
+                <text x="77" y="69" fill="#eef0f6" font-weight="600">Visitor Browser</text>
+                <text x="77" y="88" fill="#5eead4" font-family="JetBrains Mono, monospace">HTTPS (443)</text>
+
+                <rect x="190" y="42" width="150" height="62" rx="12" fill="#12151f" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="265" y="68" fill="#818cf8" font-weight="700">Cloudflare Edge</text>
+                <text x="265" y="88" fill="#8b93a7" font-family="JetBrains Mono, monospace">lab.saleh-it.com</text>
+
+                <rect x="385" y="42" width="150" height="62" rx="30" fill="#07080d" stroke="#5eead4" stroke-dasharray="5 4" stroke-width="1.5"/>
+                <text x="460" y="68" fill="#5eead4" font-weight="700">Cloudflare Tunnel</text>
+                <text x="460" y="88" fill="#8b93a7" font-family="JetBrains Mono, monospace">Outbound Only</text>
+
+                <rect x="580" y="38" width="170" height="70" rx="12" fill="#12151f" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="665" y="62" fill="#eef0f6" font-weight="700">Ubuntu 24.04 VM</text>
+                <text x="665" y="80" fill="#8b93a7" font-family="JetBrains Mono, monospace">UFW + Nginx (:80)</text>
+                <text x="665" y="96" fill="#5eead4" font-family="JetBrains Mono, monospace">cloudflared service</text>
+
+                <line x1="145" y1="73" x2="190" y2="73" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                <line x1="340" y1="73" x2="385" y2="73" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                <line x1="535" y1="73" x2="580" y2="73" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+                <text x="460" y="132" fill="#8b93a7" font-size="11">Zero inbound router port forwarding · Encrypted outbound tunnel managed by systemd</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <h3>Implementation Highlights</h3>
+          <ol class="case-list">
+            <li><strong>Server Provisioning &amp; SSH:</strong> Deployed Ubuntu Server 24.04 LTS in a local VMware environment, applied all system &amp; security updates, and managed the host remotely via SSH from Windows PowerShell.</li>
+            <li><strong>Web Server Setup:</strong> Installed and verified <code>nginx</code> as a systemd service serving a custom status landing page from <code>/var/www/html/index.html</code>.</li>
+            <li><strong>Host Firewall Hardening (UFW):</strong> Configured <code>ufw</code> with default-deny incoming policy, permitting only <code>OpenSSH (22/tcp)</code> and <code>Nginx Full (80,443/tcp)</code>.</li>
+            <li><strong>Secure Public Access (Cloudflare Tunnel):</strong> Installed <code>cloudflared</code>, authenticated to <code>saleh-it.com</code>, created tunnel <code>saleh-lab</code>, routed DNS automatically to <code>lab.saleh-it.com</code>, and installed it as an auto-starting <code>systemd</code> daemon.</li>
+          </ol>
+
+          <pre class="case-code mono"><code># Firewall hardening
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+sudo ufw status verbose
+
+# Cloudflare Tunnel setup &amp; systemd persistence
+cloudflared tunnel login
+cloudflared tunnel create saleh-lab
+cloudflared tunnel route dns saleh-lab lab.saleh-it.com
+sudo cloudflared service install
+sudo systemctl enable --now cloudflared</code></pre>
+        </div>
+
+        <div class="case-block">
+          <h3>What I Learned</h3>
+          <ul class="case-list">
+            <li>Hands-on Linux administration: package management (<code>apt</code>), <code>systemd</code> services, file permissions, and remote SSH workflows.</li>
+            <li>Defense-in-depth networking: applying least-privilege firewall rules with UFW and eliminating home router exposure using outbound-only Zero Trust tunnels.</li>
+            <li>End-to-end DNS routing and HTTPS termination between Cloudflare's edge and a self-hosted origin server.</li>
+          </ul>
+        </div>
+
+        <div class="case-actions">
+          <a href="../index.html#projects" class="btn btn-ghost">← Back to projects</a>
+          <a href="https://lab.saleh-it.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-track="External: lab.saleh-it.com">Visit live lab (lab.saleh-it.com) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container mono">© 2026 Saleh Tayeh · built by hand</div>
+  </footer>
+
+  <script src="../script.js?v=2"></script>
+</body>
+</html>
